@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://smartkidsgame.com/games/train-sort/">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none;
       -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   html,body { height:100%; overflow:hidden; }
@@ -194,7 +194,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228"></script>
+<script src="../shared/kidfun.js?v=20261227b"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -374,11 +374,13 @@ function computeCW(n){
 
 /* ===== 遊戲狀態 ===== */
 let lvl=0, items=[], slots=[], busy=false, fails=0, sceneNow=-1;
+const BACKS = ["meadow","beach","forest","snow"];
+KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 const SCENES = [
-  [["tree",6,0,38],["bush",24,6,14],["tree",44,0,34],["tree",66,2,40],["bush",82,14,12],["tree",96,0,36],["balloon",95,62,17,"float"],["🦋",30,80,6,"float"]],
-  [["palm",5,0,42],["palm",48,0,38],["⛵",70,30,14,"float"],["palm",94,0,44],["☁️",30,76,10,"float"],["🐳",60,2,14,"float"]],
-  [["pine",4,0,40],["pine",18,0,34],["pine",38,0,42],["pine",60,0,36],["pine",80,0,44],["pine",95,0,36],["🦉",28,74,7,"float"]],
-  [["snowpine",5,0,40],["snowman",24,10,22],["snowpine",46,0,38],["snowpine",70,0,42],["snowman",86,10,20],["snowpine",97,0,36],["❄️",16,74,7,"float"],["❄️",58,80,6,"float"]],
+  [["tree",5,0,34],["bush",26,8,13],["tree",94,0,32],["balloon",84,46,26,"float"]],
+  [["palm",5,0,40],["palm",95,0,42],["umbrella",74,10,24]],
+  [["pine",4,0,38],["mushroom",28,10,13],["pine",95,0,38],["mushroom",74,8,12]],
+  [["snowpine",5,0,38],["snowman",26,8,22],["snowpine",95,0,38]],
 ];
 
 function render(){
@@ -387,7 +389,7 @@ function render(){
   computeCW(n);
   const sc=Math.floor(lvl/3)%4;
   $("gameScreen").className = "screen show sc"+sc;
-  if(sc!==sceneNow){ sceneNow=sc; KidFun.scene($("trainArea"), $("train"), SCENES[sc]); }
+  if(sc!==sceneNow){ sceneNow=sc; KidFun.backdrop($("gameScreen"), BACKS[sc], 58); KidFun.scene($("trainArea"), $("train"), SCENES[sc]); }
   // 每 3 站有份禮物
   $("route").innerHTML = LEVELS.map((_,i)=> i===lvl?'<i class="here">🚂</i>' : i<lvl?'<i class="done"></i>' : (i%3===2?'<i class="gift">🎁</i>':'<i></i>')).join("");
   $("station").textContent = "第 "+(lvl+1)+" 站";
@@ -571,7 +573,7 @@ function startLevel(){
   items = buildItems(LEVELS[0]);
   showScreen("gameScreen"); render(); enterTrain(); speak(LEVELS[0].prompt);
 }
-function win(){ showScreen("winScreen"); sfx.win(); KidFun.confetti(60); speak("嘩！你排好晒所有火車，好叻呀！"); }
+function win(){ KidFun.endSkin($("winScreen"), { img:"train", title:"到達終點站！" }); showScreen("winScreen"); sfx.win(); KidFun.confetti(60); speak("嘩！你排好晒所有火車，好叻呀！"); }
 
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 

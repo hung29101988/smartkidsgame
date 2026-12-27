@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://smartkidsgame.com/games/literacy-warrior/">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   html,body { height:100%; overflow:hidden; }
   body {
@@ -409,7 +409,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228"></script>
+<script src="../shared/kidfun.js?v=20261227b"></script>
 <script>
 "use strict";
 
@@ -826,14 +826,16 @@ function burstFx(centerEl, emoji, n=6){
 }
 
 /* ================= 場景佈置（每關唔同）================= */
+const BACKS = ["meadow","beach","forest","volcano","cave","space"];
 const SCENES = [
-  [["house",60,41,17],["tree",30,40,21],["tree",96,40,20],["bush",45,39,7],["flower",50,6,9],["tulip",56,14,8],["flower",36,24,7],["🦋",42,62,6,"float"]],
-  [["palm",31,42,27],["umbrella",58,40,16],["🐚",48,8,6],["🦀",60,16,7,"cheer"],["⛵",44,58,9,"float"],["palm",97,40,24]],
-  [["pine",30,57,26],["pine",42,58,20],["pine",60,58,22],["pine",96,56,27],["mushroom",50,8,9],["mushroom",56,18,6],["🦉",68,72,7,"float"],["bush",38,50,8]],
-  [["volcano",50,48,30],["rock",34,24,7],["rock",60,10,9],["rock",95,34,8]],
-  [["crystal",33,46,16],["crystal",60,10,12],["lamp",44,48,22],["🦇",50,80,7,"float"],["crystal",96,44,14]],
-  [["crystal",32,48,20],["crystal",45,46,13],["crystal",96,44,18],["🌟",52,82,6,"float"],["🪐",64,74,11,"float"],["crystal",61,6,11]],
+  [["bush",40,34,8],["flower",50,6,10],["tulip",57,14,8],["flower",36,26,7],["tulip",92,33,7],["🦋",42,62,6,"float"]],
+  [["umbrella",60,30,17],["🐚",48,8,6],["🦀",60,14,7,"cheer"],["palm",36,34,26]],
+  [["mushroom",50,8,11],["mushroom",57,20,7],["🦉",68,72,7,"float"],["bush",38,34,9],["mushroom",95,34,7]],
+  [["rock",38,30,8],["rock",58,10,10],["rock",95,34,8]],
+  [["crystal",60,10,13],["lamp",44,34,22],["🦇",50,80,7,"float"],["crystal",95,34,13]],
+  [["crystal",40,32,13],["🌟",52,82,6,"float"],["crystal",60,8,12],["🛸",36,74,8,"float"]],
 ];
+KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 // 每關件裝備有自己嘅招式
 const ATTACKS = ["⭐","🗡️","🌟","💫","⚡","🔥"];
 const combo = KidFun.streak($("plyHpPanel"));
@@ -854,6 +856,7 @@ async function startBattle(){
   const arena = $("arena");
   arena.classList.remove("s0","s1","s2","s3","s4","s5");
   arena.classList.add("s" + Math.min(state.level, 5));
+  KidFun.backdrop(arena, BACKS[Math.min(state.level,5)], 60);
   KidFun.scene(arena, $("oppPlatform"), SCENES[Math.min(state.level,5)]);
   KidFun.reach("literacy", state.level);
   combo.miss();
@@ -1052,7 +1055,7 @@ async function loseBattle(){
 }
 
 function showResult(won){
-  $("resultEmoji").textContent = won ? "🏆" : "💪";
+  KidFun.endSkin($("resultScreen"), { lose:!won, img:"hero", title:won?"識字冠軍！":"再試一次！" });
   $("resultStars").textContent = "⭐".repeat(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://smartkidsgame.com/games/english-fighter/">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   html,body { height:100%; overflow:hidden; }
   body { font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#2a2238; }
@@ -264,7 +264,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228"></script>
+<script src="../shared/kidfun.js?v=20261227b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -492,7 +492,7 @@ async function startBattle(){
   state.oppMaxHp=lv.hp; state.oppHp=lv.hp; state.plyHp=MAX_PLY_HP;
   state.queue=shuffle(lv.pool);
   showScreen("gameScreen");
-  const arena=$("arena"); arena.classList.remove("stage0","stage1","stage2","stage3"); arena.classList.add("stage"+(state.level%4));
+  const arena=$("arena"); arena.classList.remove("stage0","stage1","stage2","stage3"); arena.classList.add("stage"+(state.level%4)); KidFun.backdrop(arena, BACKS[state.level%4], 70);
   KidFun.scene(arena, arena.querySelector(".floor"), shuffle(FANS).map((f,i)=>[f, 5+i*10, 25.5, 9, "cheer"]));
   combo.miss();
   $("bubble").classList.remove("show");
@@ -613,7 +613,10 @@ async function loseBattle(){
   showResult(false);
 }
 
+const BACKS=["dojo","bamboo","pier","city"];
+KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 function showResult(won){
+  KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:"kungfu", title:won?"YOU WIN!":"TRY AGAIN!" });
   const scr = won ? "winScreen" : "overScreen";
   $(won?"winScore":"overScore").textContent = won ? "★ "+state.learned.size : "★ "+state.learned.size;
   document.querySelector("#"+scr+" .endStars").textContent = won ? "⭐".repeat(state.levels.length) : "⭐".repeat(state.level);

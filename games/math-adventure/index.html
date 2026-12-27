@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://smartkidsgame.com/games/math-adventure/">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   html,body { height:100%; overflow:hidden; }
   body { font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#8ed0f0; }
@@ -287,7 +287,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228"></script>
+<script src="../shared/kidfun.js?v=20261227b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -579,6 +579,8 @@ const SCENES = [
 const FRUITS = ["🍎","🍓","🍊","🐥","⭐","🌸","🍪","🐟"];
 const combo = KidFun.streak($("hud"));
 let sceneNow = -1;
+const BACKS = ["meadow","desert","forest","dusk","night"];
+KidFun.preload(BACKS.flatMap(b=>["back-"+b,"gnd-"+b]));
 
 function renderHud(){
   $("hearts").textContent = "❤️".repeat(state.hearts) + "🤍".repeat(3-state.hearts);
@@ -587,7 +589,7 @@ function renderHud(){
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc;
-  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); } }
+  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
 function propsGo(on){ const s=$("world").querySelector(".kfScene"); if(s) s.classList.toggle("go",on); }
 
 function burstFx(centerEl, emoji, n=6){
@@ -876,12 +878,14 @@ async function gameOver(){
   sfx.lose();
   await wait(1100);
   $("overScore").textContent = "🚩 " + state.idx + "/10";
+  KidFun.endSkin($("overScreen"), { lose:true, img:"runner", title:"再試一次！" });
   showScreen("overScreen");
 }
 
 function showWin(){
   $("winScore").innerHTML = `🚩 10/10 ・ <i class="coinIco"></i> ${state.coins}`;
   sfx.win(); KidFun.confetti(60);
+  KidFun.endSkin($("winScreen"), { img:"runner", title:"計數冠軍！" });
   showScreen("winScreen");
 }
 

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="canonical" href="https://smartkidsgame.com/games/castle-defense/">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
   html,body { height:100%; overflow:hidden; }
   body { font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#7ec8e3; }
@@ -355,7 +355,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228"></script>
+<script src="../shared/kidfun.js?v=20261227b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1311,13 +1311,15 @@ async function answer(btn){
 }
 
 /* ================= 場景佈置（每關唔同）================= */
+const BACKS = ["meadow","forest","desert","snow","night","candy"];
+KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 const SCENES = [
-  [["house",52,36,17],["tree",38,34,22],["tree",80,35,20],["bush",66,33,7],["flower",45,19,7],["tulip",72,19,7],["balloon",62,66,17,"float"]],
-  [["pine",36,34,24],["pine",50,38,19],["pine",68,35,25],["pine",90,34,22],["mushroom",58,19,8],["🦉",78,70,6,"float"]],
-  [["cactus",42,34,17],["rock",58,33,7],["palm",74,33,27],["cactus",92,33,14],["🐪",50,20,10]],
-  [["snowpine",38,34,22],["snowman",54,32,14],["snowpine",72,35,25],["snowpine",92,33,20]],
-  [["lamp",40,18,27],["crystal",56,32,12],["lamp",72,18,27],["🦇",60,72,6,"float"],["crystal",90,32,14]],
-  [["crystal",40,32,14],["mushroom",54,32,13],["🦄",68,33,13,"float"],["crystal",86,32,17],["flower",60,19,7]],
+  [["house",56,33,18],["tree",38,31,20],["tree",84,32,20],["flower",46,3,8],["tulip",74,3,8],["bush",70,30,8],["balloon",66,64,20,"float"]],
+  [["pine",40,31,22],["mushroom",54,28,9],["pine",90,31,22],["mushroom",72,3,8],["bush",66,30,8]],
+  [["cactus",42,30,18],["rock",58,29,8],["palm",74,30,27],["cactus",93,30,14],["rock",50,2,6]],
+  [["snowpine",38,30,21],["snowman",56,28,15],["snowpine",90,31,23],["rock",72,2,6]],
+  [["lamp",40,20,25],["crystal",57,29,12],["lamp",76,20,25],["🦇",60,72,6,"float"]],
+  [["crystal",42,30,13],["mushroom",55,29,12],["🦄",70,30,13,"float"],["flower",88,28,10]],
 ];
 const combo = KidFun.streak($("hud"), $("monLeft"));
 // 關卡地圖：記住去到邊關
@@ -1339,6 +1341,7 @@ function startLevel(i){
   S.soldiers=[];
   S.busy=false;
   const ar=$("arena"); ar.className=""; ar.classList.add("st"+i);
+  KidFun.backdrop(ar, BACKS[i], 64);
   KidFun.scene(ar, $("castle"), SCENES[i]);
   KidFun.reach("castle", i); combo.miss();
   $("castle").innerHTML=castleSVG(i);
@@ -1404,6 +1407,7 @@ function showWin(){
   const box=$("learnedWords"); box.innerHTML="";
   S.learned.forEach((icon,word)=>{ const c=document.createElement("div"); c.className="learnedChip";
     c.innerHTML=picHTML(word)+"<span>"+word+"</span>"; c.addEventListener("click",()=>speakEn(word)); box.appendChild(c); });
+  KidFun.endSkin($("winScreen"), { img:"castle", title:"You are a hero!" });
   showScreen("winScreen");
   sfx.win(); speakEn("Amazing! You saved the castle! You are a hero!");
   fireworksOn($("winScreen"));
@@ -1414,7 +1418,7 @@ function defeat(){
   stopLevel();
   $("bubble").classList.remove("show");
   sfx.lose();
-  setTimeout(()=>{ showScreen("overScreen"); speakEn("So close! Try again, you can do it!"); },600);
+  setTimeout(()=>{ KidFun.endSkin($("overScreen"), { lose:true, img:"castle", title:"So close!" }); showScreen("overScreen"); speakEn("So close! Try again, you can do it!"); },600);
 }
 
 function newGame(i){

@@ -112,6 +112,98 @@ css.textContent = `
 /* 遊戲場景：加返光影，唔好咁平 */
 .kfLight{ position:absolute; inset:0; pointer-events:none; background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(rgba(20,20,80,0) 55%,rgba(20,20,80,.16)); }
 .kfScene i{ filter:drop-shadow(0 .5vmin .5vmin rgba(20,30,70,.22)); } .kfScene.roll i{ filter:none; }
+
+/* ================= 遊戲中嘅商業級外觀 ================= */
+body{ --ink:#2b2f6b; --tray1:#4f8cf0; --tray2:#2a55c4; }
+body[data-kf=math]{ --tray1:#ff9a4a; --tray2:#e2591f; } body[data-kf=english]{ --tray1:#f0587a; --tray2:#a81f5c; }
+body[data-kf=castle]{ --tray1:#9a78f0; --tray2:#5a3cc0; } body[data-kf=train]{ --tray1:#3cc8b8; --tray2:#148a94; }
+.kfBack,.kfFloor{ position:absolute; left:0; right:0; pointer-events:none; z-index:0; background-repeat:no-repeat; background-size:cover; }
+.kfBack{ top:0; background-position:50% 100%; } .kfFloor{ bottom:0; background-position:50% 0; }
+.kfScene i img{ height:100%; width:auto; max-width:none; display:block; } .kfLight{ background:linear-gradient(rgba(20,20,80,0) 60%,rgba(20,20,80,.2)); }
+#arena .cloud,#arena .deco-trees,#stageDeco,#arena .floor,#world .cloud,#arena #ground{ display:none !important; } #arena #deco{ background:none !important; }
+
+/* 掣 */
+.kfBtn,#homeBtn{ border:.7vmin solid #fff !important; background:linear-gradient(#fff,#dcebff) !important; box-shadow:0 .8vmin 0 #8aa6dc,0 1.4vmin 2vmin rgba(20,20,70,.35) !important; }
+.kfBook{ background:linear-gradient(#fff6c8,#ffd65c) !important; box-shadow:0 .8vmin 0 #d6952a,0 1.4vmin 2vmin rgba(20,20,70,.3) !important; }
+.kfBtn:active,#homeBtn:active{ transform:translateY(.5vmin); }
+
+/* 答案托盤 */
+#choices{ position:relative; z-index:6; background:radial-gradient(rgba(255,255,255,.13) 0 1.1vmin,transparent 1.2vmin) 0 0/6vmin 6vmin,linear-gradient(var(--tray1),var(--tray2)) !important; border-top:.9vmin solid #fff; box-shadow:0 -.8vmin 2.4vmin rgba(20,20,70,.3); }
+#choices .choice{ color:var(--ink); border-radius:5vmin; box-shadow:0 1.3vmin 0 var(--e,rgba(0,0,0,.2)),0 2.2vmin 2.4vmin rgba(20,15,70,.35); }
+#choices .choice:nth-child(1){ background:linear-gradient(#fff 0,#ffe3e8 46%,#ffc4cf 100%); --e:#d9607a; } #choices .choice:nth-child(2){ background:linear-gradient(#fff 0,#e0f0ff 46%,#b4dafe 100%); --e:#4f8fd6; }
+#choices .choice:nth-child(3){ background:linear-gradient(#fff 0,#e6fadf 46%,#bcebaa 100%); --e:#5fae4c; } #choices .choice:nth-child(4){ background:linear-gradient(#fff 0,#fff3cf 46%,#ffdc85 100%); --e:#d69a2a; }
+#choices .choice.right{ --e:#13803a; background:linear-gradient(#9df5a8,#35cc62 50%,#22ad4e) !important; } #choices .choice.wrong{ --e:#5c6270; }
+
+/* 血條、分數牌 */
+#battleScreen .hpPanel{ background:linear-gradient(#4a5ad0,#2c3694); border:.7vmin solid #fff; box-shadow:0 .9vmin 0 #1c2468,0 1.8vmin 2.4vmin rgba(20,20,70,.35); }
+#battleScreen .lvBadge{ background:linear-gradient(#ffe27a,#ff9d1f); color:#6b2c00; border:.5vmin solid #fff; border-radius:50%; min-width:6.4vmin; height:6.4vmin; line-height:5.4vmin; padding:0; text-align:center; margin:-1.4vmin 0 -1.4vmin -.4vmin; box-shadow:0 .5vmin 0 rgba(0,0,0,.25); }
+.hpBarOuter,#hud .hpbar,#hud .wb{ background:#171b4a !important; border:.5vmin solid rgba(255,255,255,.9) !important; border-radius:50vmax !important; box-shadow:inset 0 .5vmin .5vmin rgba(0,0,0,.4); }
+.hpBarInner,.hpfill,.wb i{ border-radius:50vmax !important; box-shadow:inset 0 .9vmin 0 rgba(255,255,255,.45),inset 0 -.6vmin 0 rgba(0,0,0,.14); }
+.hpBarOuter{ height:4vmin !important; }
+.kfStreak{ background:rgba(20,20,80,.6); border:.4vmin solid rgba(255,255,255,.75); }
+#hearts,#plyHearts{ filter:drop-shadow(0 .4vmin 0 rgba(60,0,30,.35)); }
+#gameScreen #progress,#gameScreen #coins,#gameScreen #lvBadge,#gameScreen #monLeft{ border:.5vmin solid #fff; border-radius:50vmax; }
+#gameScreen #progress{ background:linear-gradient(#7ddc5a,#3a9a3a); box-shadow:0 .7vmin 0 #246b28; } #gameScreen #coins{ background:linear-gradient(#fff3b0,#ffcf4a); box-shadow:0 .7vmin 0 #c98a1c; }
+#gameScreen #lvBadge{ background:linear-gradient(#ffe27a,#ff9d1f); color:#6b2c00; box-shadow:0 .6vmin 0 #b8640a; } #gameScreen #monLeft{ background:linear-gradient(#4a5ad0,#2c3694); color:#fff; box-shadow:0 .6vmin 0 #1c2468; }
+body[data-kf=castle] #hud{ background:linear-gradient(#8a68e8,#5a3cc0); border-bottom:.8vmin solid #fff; box-shadow:0 .8vmin 2vmin rgba(20,20,70,.35); }
+#hud .portrait{ border:.8vmin solid #fff; border-radius:3vmin; background:linear-gradient(#ffe9a8,#ff9d4a) !important; box-shadow:0 .8vmin 0 rgba(20,10,60,.55); } #hud #oppPortrait{ background:linear-gradient(#7a6af0,#33208a) !important; }
+#hud .hpname{ font-family:'Baloo 2',sans-serif; font-size:3.8vmin; -webkit-text-stroke:.9vmin #2a1c5c; paint-order:stroke fill; } #hud .hpbar{ height:4.6vmin; }
+#hud #vs{ font-family:'Baloo 2',sans-serif; font-size:8.6vmin; line-height:1; padding-top:1vmin; color:#ffe14d; -webkit-text-stroke:1.4vmin #b3182f; paint-order:stroke fill; text-shadow:0 1vmin 0 #5c0b2c; transform:rotate(-8deg); }
+
+/* 對話框 */
+#bubble,#qBubble{ background:linear-gradient(#fff 55%,#e4f0ff) !important; border-color:var(--ink) !important; box-shadow:0 1.1vmin 0 var(--ink),0 2.4vmin 3.4vmin rgba(20,20,70,.35) !important; }
+#bubbleTail path[stroke]{ stroke:var(--ink); } #qBubble::after,#bubble::after{ border-top-color:var(--ink) !important; } #qText,#bubbleWord{ color:var(--ink) !important; }
+#speakBtn{ background:linear-gradient(#ffe88a,#ffb52e) !important; box-shadow:0 .6vmin 0 #c87a12 !important; }
+#arena .platform{ background:radial-gradient(closest-side,rgba(20,15,60,.42),rgba(20,15,60,.16) 72%,rgba(20,15,60,0)) !important; }
+#plySprite svg,#oppSprite svg{ filter:drop-shadow(.35vmin 0 0 #fff) drop-shadow(-.35vmin 0 0 #fff) drop-shadow(0 -.35vmin 0 #fff) drop-shadow(0 1vmin 1vmin rgba(20,15,60,.35)); }
+
+/* 橫向闖關 */
+#world #bgFar{ width:100%; height:80%; bottom:20%; opacity:1; background-repeat:repeat-x; background-size:124vh 100%; background-position:0 100%; animation:kfFar 26s linear infinite paused; } #world #bgFar.scroll{ animation-play-state:running; }
+@keyframes kfFar{ to{ background-position:-124vh 100%; } }
+#world #ground{ border-top:none; background-repeat:repeat-x; background-size:49.6vh 100%; background-position:0 0; animation:kfGnd 2.2s linear infinite paused; } #world #ground.scroll{ animation:kfGnd 2.2s linear infinite; }
+@keyframes kfGnd{ to{ background-position:-49.6vh 0; } }
+
+/* 火車：彩色車卡 */
+body[data-kf=train] #topbar,body[data-kf=train] #yard{ position:relative; z-index:3; }
+body[data-kf=train] #prompt{ background:linear-gradient(#fff,#e6f2ff); border:.6vmin solid #fff; color:var(--ink); box-shadow:0 .9vmin 0 #8aa6dc,0 1.6vmin 2vmin rgba(20,20,70,.25); }
+body[data-kf=train] #station{ background:linear-gradient(#ffe27a,#ff9d1f); color:#6b2c00; border:.5vmin solid #fff; box-shadow:0 .7vmin 0 #b8640a; }
+body[data-kf=train] #sayBtn{ border:.6vmin solid #fff; background:linear-gradient(#9df5a8,#22ad4e); box-shadow:0 .8vmin 0 #13803a; }
+body[data-kf=train] #yard{ background:radial-gradient(rgba(255,255,255,.13) 0 1.1vmin,transparent 1.2vmin) 0 0/6vmin 6vmin,linear-gradient(var(--tray1),var(--tray2)); border-top:.9vmin solid #fff; box-shadow:0 -.8vmin 2.4vmin rgba(20,20,70,.3); }
+.carriage{ --c1:#ffb04a; --c2:#e8741c; } .carriage:nth-child(3n){ --c1:#62b4ff; --c2:#2a74dc; } .carriage:nth-child(3n+1){ --c1:#7ede72; --c2:#2f9e48; }
+.carriage .cbody{ border:1.1vmin solid var(--c2) !important; background:#fff linear-gradient(rgba(43,47,107,.13),rgba(43,47,107,.03)); box-shadow:0 0 0 .5vmin #fff,0 1.6vmin 0 .3vmin var(--c2),inset 0 0 0 .5vmin var(--c1),0 2.4vmin 2.6vmin rgba(20,20,70,.3) !important; }
+.carriage.filled .cbody{ background:#fff; } .carriage.good .cbody{ border-color:#22ad4e !important; } .carriage.dragover .cbody{ background:#e2ffe0; }
+.carriage .cnum{ position:static; font-size:9vmin; line-height:1; color:var(--c2); opacity:.5; }
+.carriage .wheels{ margin-top:.9vmin; position:relative; } .wheels i{ background:radial-gradient(#ffe08a 0 26%,#3a3f63 30% 58%,#1d2145 62%); border:.5vmin solid #fff; }
+body[data-kf=train] .card{ border-radius:3.4vmin; border:.8vmin solid #fff; box-shadow:0 0 0 .5vmin rgba(43,47,107,.25),0 1.5vmin 0 #0d6470,0 2.4vmin 2.6vmin rgba(10,30,60,.35); }
+
+/* 結算畫面 */
+.kfEnd{ background:radial-gradient(circle at 50% 38%,#fffbe0 0,#ffe07a 40%,#ff9d3c 100%) !important; gap:2vmin !important; overflow:hidden; }
+.kfEnd.lose{ background:radial-gradient(circle at 50% 38%,#e6f6ff 0,#8cc8ff 42%,#3f6fdc 100%) !important; }
+.kfEnd > *{ position:relative; z-index:1; } .kfEnd .kfRays{ position:absolute; z-index:0; left:50%; top:38%; width:200vmax; height:200vmax; margin:-100vmax 0 0 -100vmax; background:repeating-conic-gradient(rgba(255,255,255,.35) 0 10deg,transparent 10deg 20deg); animation:kfSpin 40s linear infinite; }
+.kfRibbon{ font-family:'Baloo 2','Chiron GoRound TC',"PingFang HK",sans-serif; font-weight:900; font-size:9vmin; line-height:1.25; color:#fff; padding:.8vmin 9vmin 1vmin; white-space:nowrap; text-shadow:0 .6vmin 0 rgba(90,0,40,.45);
+  background:linear-gradient(#ff6f94,#e0265e); border:.8vmin solid #fff; border-radius:3vmin; box-shadow:0 1.1vmin 0 #9c1240,0 2.4vmin 3vmin rgba(90,20,40,.35); }
+.kfEnd.lose .kfRibbon{ background:linear-gradient(#8a7af5,#5238c8); box-shadow:0 1.1vmin 0 #33208a,0 2.4vmin 3vmin rgba(30,20,90,.35); }
+.kfHero{ display:flex; align-items:flex-end; justify-content:center; font-size:15vmin; line-height:1; animation:kfBob 1.6s ease-in-out infinite; } .kfHero img{ height:25vmin; width:auto; } .kfHero span{ margin-left:-3vmin; filter:drop-shadow(0 .8vmin .6vmin rgba(60,30,0,.3)); }
+.kfEnd .endScore,.kfEnd #resultScore,.kfEnd .sub{ font-size:5.4vmin !important; color:var(--ink) !important; background:linear-gradient(#fff,#eef5ff) !important; border:.6vmin solid #fff; border-radius:50vmax !important; padding:.5vmin 5vmin !important; box-shadow:0 .9vmin 0 rgba(120,50,0,.28) !important; }
+.kfEnd #resultStars,.kfEnd .endStars{ font-size:7.4vmin; line-height:1; min-height:0; letter-spacing:.6vmin; filter:drop-shadow(0 .7vmin 0 rgba(160,70,0,.35)); }
+.kfEnd #learnedWords{ max-height:17vmin; padding:.6vmin 1vmin 1.2vmin; flex:0 1 auto; } .kfEnd .learnedChip{ font-size:3.8vmin; color:var(--ink); }
+.kfEnd .endBtn,.kfEnd #againBtn,#nextBtn,.kfEnd .replay{ border:1vmin solid #fff; color:#7a3b00; background:linear-gradient(#ffee95 0,#ffd23f 48%,#ffb81f 52%,#ff9d0a 100%) !important; box-shadow:0 1.2vmin 0 #c26a00,0 2.4vmin 3vmin rgba(20,20,70,.35) !important; }
+.kfEnd .endBtn,.kfEnd #againBtn{ flex:none; width:16vmin; height:16vmin; font-size:8vmin; font-weight:900; }
+#victoryBadge{ background:linear-gradient(#ff6f94,#e0265e) !important; box-shadow:0 1.1vmin 0 #9c1240,0 2.4vmin 3vmin rgba(90,20,40,.35) !important; font-family:'Baloo 2','Chiron GoRound TC',"PingFang HK",sans-serif; }
+.explainInner{ border:1vmin solid #fff !important; background:linear-gradient(#fff,#eaf3ff) !important; box-shadow:0 1.6vmin 0 #8aa6dc,0 4vmin 6vmin rgba(20,20,70,.4) !important; } #explainWord,#explainDesc{ color:var(--ink) !important; }
+@media (prefers-reduced-motion: reduce){ .kfEnd .kfRays,.kfHero{ animation:none; } }
+#plySprite svg ellipse[fill^="rgba(0,0,0"],#oppSprite svg ellipse[fill^="rgba(0,0,0"]{ display:none; }
+body[data-kf=english] #plySprite{ width:28vmin; height:31.5vmin; }
+body[data-kf=castle] #bubble::after{ bottom:-4.6vmin; } #qBubble::after{ bottom:-4.4vmin !important; }
+body[data-kf=train] #train{ gap:1.8vmin; }
+.kfEnd > .fwd{ position:absolute; } .kfEnd > *{ flex:none; } .kfEnd #learnedWords{ max-height:18.6vmin; }
+#resultScreen .kfHero img{ height:18vmin; } #resultScreen .kfHero{ font-size:12vmin; }
+.kfEnd .endSub{ color:#fff !important; font-size:4.8vmin !important; text-shadow:0 .4vmin 0 #2a48a8; }
+.kfEnd .partyRow{ max-width:min(94vw,130vmin); gap:.6vmin 1vmin; } .kfEnd .partyGuy{ height:8vmin; } #winScreen.kfEnd .partyRow + .endScore{ margin-top:-.6vmin; }
+body[data-kf=castle] .kfHero img{ height:20vmin; }
+#clearTitle{ font-family:'Baloo 2',sans-serif; color:#ffe14d; -webkit-text-stroke:1.2vmin #b3182f; paint-order:stroke fill; text-shadow:0 1vmin 0 #5c0b2c; }
+#clearScreen{ background:url(/assets/art/back-night.webp?v=20261227b) center/cover !important; } #clearSub{ text-shadow:0 .4vmin 0 #101a4a; opacity:1; }
+#nextBtn{ font-size:0; position:relative; } #nextBtn::before{ content:""; position:absolute; left:54%; top:50%; transform:translate(-50%,-50%); border-left:5.6vmin solid #7a3b00; border-top:3.6vmin solid transparent; border-bottom:3.6vmin solid transparent; }
 @media (prefers-reduced-motion: reduce){ .kfLogo, .kfStage img{ animation:none !important; } .kfScene i, .kfOver .rays, .kfGift, .kfMap button{ animation:none !important; } .kfScene i{ transform:translateX(-50%); } }
 `;
 document.head.appendChild(css);
@@ -232,8 +324,8 @@ function levelMap(parent, before, o){
 /* ================= 封面式開始畫面 =================
    screen 入面：標題圖 → 左角色 + 開始掣 + 右角色 → 關卡地圖 */
 function cover(screen, o){
-  const A="/assets/art/", q=".webp?v=20261228";
-  screen.classList.add("kfCover"); screen.style.backgroundImage=`url(${A}bg-${o.id}${q})`;
+  const A="/assets/art/", q=".webp?v=20261227b";
+  document.body.dataset.kf=o.id; screen.classList.add("kfCover"); screen.style.backgroundImage=`url(${A}bg-${o.id}${q})`;
   const t=screen.querySelector(".logo,.stitle"), name=t.textContent.trim();
   t.innerHTML=`<img class="kfLogo" src="${A}logo-${o.id}${q}" alt="${name}">`;
   const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+"spr-"+n+q; e.alt=""; return e; };
@@ -243,33 +335,29 @@ function cover(screen, o){
 }
 
 /* ================= 場景佈置（自畫 SVG）================= */
-const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
-const PROP = {
-  tree:S(80,110,`<rect x="34" y="66" width="12" height="44" rx="4" fill="#9a6a3c"/><circle cx="24" cy="50" r="21" fill="#4fa047"/><circle cx="56" cy="50" r="21" fill="#459340"/><circle cx="40" cy="30" r="26" fill="#62b556"/><circle cx="31" cy="22" r="9" fill="#86d077" opacity=".7"/><circle cx="22" cy="50" r="4" fill="#ff5d5d"/><circle cx="52" cy="38" r="4" fill="#ff5d5d"/><circle cx="58" cy="58" r="4" fill="#ff5d5d"/>`),
-  pine:S(70,120,`<rect x="30" y="94" width="10" height="26" rx="3" fill="#7e5530"/><path d="M35 40 L66 98 H4 Z" fill="#2f7a44"/><path d="M35 20 L59 70 H11 Z" fill="#3a8c50"/><path d="M35 2 L52 42 H18 Z" fill="#4aa462"/>`),
-  snowpine:S(70,120,`<rect x="30" y="94" width="10" height="26" rx="3" fill="#7e5530"/><path d="M35 40 L66 98 H4 Z" fill="#4d8f86"/><path d="M35 20 L59 70 H11 Z" fill="#5da59b"/><path d="M35 2 L52 42 H18 Z" fill="#f7fcff"/><path d="M16 60 L11 70 H59 L54 60 Q46 68 38 61 Q26 69 16 60 Z M12 84 L4 98 H66 L58 84 Q48 94 38 86 Q24 95 12 84 Z" fill="#f7fcff"/>`),
-  palm:S(110,130,`<path d="M52 130 Q46 82 60 44 L68 46 Q58 86 64 130 Z" fill="#b98350"/><path d="M50 108 h13 M49 92 h12 M51 76 h12 M55 61 h11" stroke="#96653a" stroke-width="2.4"/><g fill="#3fa75a"><path d="M64 44 Q38 20 6 40 Q36 36 64 44Z"/><path d="M64 44 Q92 18 108 46 Q86 36 64 44Z"/><path d="M64 44 Q60 8 28 6 Q52 20 64 44Z"/><path d="M64 44 Q76 8 102 12 Q78 22 64 44Z"/><path d="M64 44 Q36 46 24 74 Q44 54 64 44Z"/><path d="M64 44 Q92 50 96 78 Q82 56 64 44Z"/></g><circle cx="58" cy="50" r="6" fill="#8a5a30"/><circle cx="70" cy="51" r="6" fill="#7a4d27"/>`),
-  bush:S(100,50,`<circle cx="24" cy="34" r="20" fill="#58ab4c"/><circle cx="76" cy="34" r="20" fill="#4c9c43"/><circle cx="50" cy="26" r="25" fill="#69bd5b"/><rect x="6" y="36" width="88" height="14" rx="7" fill="#4c9c43"/><circle cx="38" cy="20" r="4" fill="#ffd1e0"/><circle cx="62" cy="28" r="4" fill="#ffd1e0"/><circle cx="24" cy="34" r="4" fill="#ffd1e0"/>`),
-  flower:S(40,60,`<path d="M20 60 V28" stroke="#3f8f3a" stroke-width="4"/><path d="M20 48 Q6 46 6 36 Q18 36 20 48Z" fill="#58ab4c"/><g fill="#ff7fa8"><circle cx="20" cy="9" r="8"/><circle cx="31" cy="17" r="8"/><circle cx="27" cy="29" r="8"/><circle cx="13" cy="29" r="8"/><circle cx="9" cy="17" r="8"/></g><circle cx="20" cy="20" r="6.5" fill="#ffd34d"/>`),
-  tulip:S(30,60,`<path d="M15 60 V26" stroke="#3f8f3a" stroke-width="4"/><path d="M15 52 Q28 48 27 34 Q16 38 15 52Z" fill="#58ab4c"/><path d="M3 6 L9 13 L15 3 L21 13 L27 6 V20 Q27 30 15 30 Q3 30 3 20Z" fill="#ffb02e"/>`),
-  mushroom:S(60,60,`<path d="M21 30 H39 L42 58 Q30 62 18 58Z" fill="#fff1d8"/><path d="M2 34 Q4 4 30 4 Q56 4 58 34 Q30 42 2 34Z" fill="#e8483f"/><circle cx="18" cy="20" r="5.5" fill="#fff"/><circle cx="38" cy="14" r="4.5" fill="#fff"/><circle cx="46" cy="27" r="4" fill="#fff"/>`),
-  cactus:S(70,100,`<rect x="26" y="8" width="18" height="92" rx="9" fill="#4d9e58"/><path d="M26 62 H14 Q8 62 8 54 V40" stroke="#4d9e58" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M44 50 H56 Q62 50 62 42 V30" stroke="#4d9e58" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M31 18 V92 M39 18 V92" stroke="#3b8346" stroke-width="2"/><circle cx="35" cy="8" r="6" fill="#ff7fa8"/>`),
-  rock:S(90,50,`<path d="M4 50 Q4 22 28 18 Q42 2 62 14 Q86 20 86 50Z" fill="#9a93a6"/><path d="M28 18 Q42 2 62 14 Q50 22 28 18Z" fill="#b9b3c4"/>`),
-  crystal:S(70,90,`<path d="M35 2 L52 28 L46 88 H24 L18 28Z" fill="#a98bff"/><path d="M35 2 L35 88 H24 L18 28Z" fill="#cbb8ff"/><path d="M10 44 L20 56 L20 88 H6 L2 58Z" fill="#7fd6ff"/><path d="M58 40 L68 54 L64 88 H50 L50 54Z" fill="#7fd6ff"/>`),
-  volcano:S(160,110,`<path d="M2 110 L58 22 H102 L158 110Z" fill="#7b3a33"/><path d="M58 22 L102 22 L94 40 L104 66 L88 54 L80 78 L70 50 L60 60 Z" fill="#ff8a2b"/><path d="M62 22 H98 L88 34 H72Z" fill="#ffd34d"/><circle cx="70" cy="10" r="8" fill="#e9b7a4" opacity=".7"/><circle cx="88" cy="4" r="11" fill="#e9b7a4" opacity=".55"/>`),
-  house:S(100,90,`<rect x="14" y="40" width="72" height="50" fill="#fff3da"/><path d="M4 44 L50 6 L96 44Z" fill="#ee6f5c"/><rect x="42" y="58" width="18" height="32" rx="3" fill="#a8693c"/><rect x="21" y="52" width="14" height="14" rx="2" fill="#9bd8f5" stroke="#c79a64" stroke-width="2"/><rect x="67" y="52" width="14" height="14" rx="2" fill="#9bd8f5" stroke="#c79a64" stroke-width="2"/>`),
-  umbrella:S(90,90,`<path d="M45 30 L50 90" stroke="#b98350" stroke-width="4"/><path d="M3 40 Q12 4 45 4 Q78 4 87 40 Q45 28 3 40Z" fill="#ff6f6f"/><path d="M26 33 Q30 8 45 4 Q60 8 64 33 Q45 29 26 33Z" fill="#fff"/>`),
-  snowman:S(70,90,`<circle cx="35" cy="64" r="25" fill="#fff"/><circle cx="35" cy="28" r="18" fill="#fff"/><circle cx="29" cy="25" r="2.4" fill="#333"/><circle cx="41" cy="25" r="2.4" fill="#333"/><path d="M35 29 L48 32 L35 34Z" fill="#ff8a2b"/><path d="M18 42 Q35 52 52 42 L52 48 Q35 58 18 48Z" fill="#e8483f"/><circle cx="35" cy="62" r="2.6" fill="#333"/><circle cx="35" cy="73" r="2.6" fill="#333"/>`),
-  lamp:S(40,120,`<rect x="17" y="30" width="6" height="90" fill="#4a4668"/><circle cx="20" cy="22" r="19" fill="#ffe9a0" opacity=".35"/><circle cx="20" cy="22" r="11" fill="#ffe08a"/><rect x="10" y="114" width="20" height="6" rx="2" fill="#4a4668"/>`),
-  balloon:S(70,100,`<path d="M35 2 Q66 4 64 36 Q60 58 42 70 H28 Q10 58 6 36 Q4 4 35 2Z" fill="#ff7b7b"/><path d="M35 2 Q50 14 48 40 Q46 58 40 70 H30 Q24 58 22 40 Q20 14 35 2Z" fill="#ffd34d"/><path d="M29 70 L31 84 M41 70 L39 84" stroke="#8a5a30" stroke-width="2"/><rect x="27" y="84" width="16" height="13" rx="3" fill="#b0733f"/>`),
-};
+const ART="/assets/art/", Q=".webp?v=20261227b", art=n=>`url(${ART}${n}${Q})`;
+// 有圖嘅佈置（SVG 原稿喺 assets/art/src/props.js）
+const PROP=new Set("tree pine snowpine palm bush flower tulip mushroom cactus rock crystal volcano house umbrella snowman lamp balloon".split(" "));
+/* 手繪背景：天空遠景 + 地面；horizon = 地平線喺由上數落嚟幾多 % */
+function backdrop(box, name, horizon){
+  box.querySelectorAll(":scope > .kfBack, :scope > .kfFloor").forEach(e=>e.remove());
+  const b=mk("kfBack"), f=mk("kfFloor"); b.style.height=horizon+"%"; f.style.height=(100-horizon)+"%"; b.style.backgroundImage=art("back-"+name); f.style.backgroundImage=art("floor-"+name); box.prepend(b,f);
+}
+// 開始畫面時預先載入，入到遊戲唔會閃
+function preload(names){ const go=()=>names.forEach(n=>{ new Image().src=ART+n+Q; }); document.readyState==="complete"?setTimeout(go,300):addEventListener("load",()=>setTimeout(go,300)); }
+/* 結算畫面：彩帶標題 + 角色 + 光芒 */
+function endSkin(screen, o){
+  screen.classList.add("kfEnd"); screen.classList.toggle("lose",!!o.lose); screen.querySelectorAll(":scope > .kfRays, :scope > .kfRibbon, :scope > .kfHero").forEach(e=>e.remove());
+  screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
+  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}spr-${o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
+}
 /* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 就當 emoji */
 function scene(box, before, items, o){
   box.querySelectorAll(":scope > .kfScene").forEach(e=>e.remove());
   const el=mk("kfScene"+(o&&o.roll?" roll":"")); const half=o&&o.roll;
   mk("kfLight","",el);
   (half?[0,1]:[0]).forEach(k=>items.forEach(([n,x,b,h,mv],i)=>{
-    const p=document.createElement("i"); if(PROP[n]) p.innerHTML=PROP[n]; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
+    const p=document.createElement("i"); if(PROP.has(n)) p.innerHTML=`<img src="${ART}prop-${n}${Q}" alt="">`; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
     p.className = mv || (/tree|pine|palm|flower|tulip|bush/.test(n)?"sway":""); p.style.transform="translateX(-50%)";
     p.style.left=(half?(x+100*k)/2:x)+"%"; p.style.bottom=b+"%"; p.style.height=h+"vmin"; p.style.animationDelay=(-(i*.73)%4)+"s"; el.appendChild(p); }));
   box.insertBefore(el,before||null); return el;
@@ -329,5 +417,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, backdrop, art, preload, endSkin, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();
