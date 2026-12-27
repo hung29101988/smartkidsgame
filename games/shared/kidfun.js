@@ -84,7 +84,35 @@ css.textContent = `
 .kfGrid button{ aspect-ratio:1/1; border:none; border-radius:16px; background:#f4ecd6; font-size:clamp(34px,9vw,46px); line-height:1; padding:0; cursor:pointer; }
 .kfGrid button:disabled{ cursor:default; } .kfGrid button:disabled span{ filter:brightness(0); opacity:.13; }
 .kfGrid button:not(:disabled):active{ transform:scale(1.15) rotate(6deg); }
-@media (prefers-reduced-motion: reduce){ .kfScene i, .kfOver .rays, .kfGift, .kfMap button{ animation:none !important; } .kfScene i{ transform:translateX(-50%); } }
+/* 封面式開始畫面 */
+.screen.kfCover{ background-position:center bottom !important; background-size:cover !important; background-repeat:no-repeat !important; justify-content:center; gap:2.4vmin !important; padding-top:13vmin; }
+.kfCover > #titleHero, .kfCover > #startHero{ display:none !important; }
+.kfCover .kfLogo{ display:block; width:min(92vmin,900px); height:auto; animation:kfLogoIn .7s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes kfLogoIn{ from{ transform:scale(.6); } }
+.kfCover .logo, .kfCover .stitle{ text-shadow:none; line-height:0; }
+.kfStage{ position:relative; display:flex; align-items:flex-end; justify-content:center; gap:4vmin; width:100%; }
+.kfStage img{ height:36vmin; width:auto; max-width:36vmin; object-fit:contain; object-position:50% 100%; animation:kfBob 2.4s ease-in-out infinite; }
+.kfStage img:last-child{ animation-delay:-1.2s; }
+@keyframes kfBob{ 50%{ transform:translateY(-1.6vmin); } }
+.kfStage.wide{ flex-direction:column; align-items:center; gap:2vmin; } .kfStage.wide img{ height:auto; width:min(68vmin,640px); max-width:none; }
+.screen.kfCover #playBtn{ flex:none; width:21vmin; height:21vmin; margin-bottom:6vmin; color:transparent; font-size:0; padding:0; position:relative; border:1.1vmin solid #fff;
+  background:linear-gradient(#ffee95 0,#ffd23f 48%,#ffb81f 52%,#ff9d0a 100%); box-shadow:0 1.4vmin 0 #c26a00,0 2.6vmin 4vmin rgba(20,20,70,.4); }
+.kfStage.wide #playBtn{ margin-bottom:1.6vmin; width:19vmin; height:19vmin; }
+#playBtn::before{ content:""; position:absolute; left:54%; top:50%; transform:translate(-50%,-50%); border-left:7.4vmin solid #7a3b00; border-top:4.8vmin solid transparent; border-bottom:4.8vmin solid transparent; }
+.kfMap button:not(:disabled){ background:linear-gradient(#fff,#ffeeb0); box-shadow:0 .9vmin 0 rgba(20,20,70,.35); }
+
+/* 答案掣：立體糖果感 */
+#choices .choice{ position:relative; border:.9vmin solid #fff; box-shadow:0 1.2vmin 0 var(--e,rgba(0,0,0,.2)),0 1.8vmin 2.4vmin rgba(40,30,80,.18); }
+#choices .choice:nth-child(1){ background:linear-gradient(#fff0f2,#ffc2cb); --e:#e58b9a; } #choices .choice:nth-child(2){ background:linear-gradient(#eef7ff,#b5dcff); --e:#7fb4e6; }
+#choices .choice:nth-child(3){ background:linear-gradient(#f1fdec,#bdeeae); --e:#84c572; } #choices .choice:nth-child(4){ background:linear-gradient(#fffaea,#ffdf95); --e:#e0b24e; }
+#choices .choice:active{ box-shadow:0 .4vmin 0 var(--e); }
+#choices .choice.right, #choices .choice.hint{ --e:#1c8a40; background:linear-gradient(#6fe68f,#2fbf5b) !important; } #choices .choice.wrong{ --e:#6d7278; }
+#choices{ background:linear-gradient(#fff9ea,#ffeec6) !important; }
+
+/* 遊戲場景：加返光影，唔好咁平 */
+.kfLight{ position:absolute; inset:0; pointer-events:none; background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(rgba(20,20,80,0) 55%,rgba(20,20,80,.16)); }
+.kfScene i{ filter:drop-shadow(0 .5vmin .5vmin rgba(20,30,70,.22)); } .kfScene.roll i{ filter:none; }
+@media (prefers-reduced-motion: reduce){ .kfLogo, .kfStage img{ animation:none !important; } .kfScene i, .kfOver .rays, .kfGift, .kfMap button{ animation:none !important; } .kfScene i{ transform:translateX(-50%); } }
 `;
 document.head.appendChild(css);
 
@@ -201,6 +229,19 @@ function levelMap(parent, before, o){
   draw(); return { draw, current:()=>Math.min(reached(o.id),o.icons.length-1) };
 }
 
+/* ================= 封面式開始畫面 =================
+   screen 入面：標題圖 → 左角色 + 開始掣 + 右角色 → 關卡地圖 */
+function cover(screen, o){
+  const A="/assets/art/", q=".webp?v=20261228";
+  screen.classList.add("kfCover"); screen.style.backgroundImage=`url(${A}bg-${o.id}${q})`;
+  const t=screen.querySelector(".logo,.stitle"), name=t.textContent.trim();
+  t.innerHTML=`<img class="kfLogo" src="${A}logo-${o.id}${q}" alt="${name}">`;
+  const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+"spr-"+n+q; e.alt=""; return e; };
+  t.insertAdjacentElement("afterend",st);
+  if(o.wide){ st.append(im(o.wide),btn); } else st.append(im(o.left),btn,im(o.right));
+  const map=screen.querySelector(".kfMap"); if(map) st.insertAdjacentElement("afterend",map);
+}
+
 /* ================= 場景佈置（自畫 SVG）================= */
 const S=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
 const PROP = {
@@ -226,6 +267,7 @@ const PROP = {
 function scene(box, before, items, o){
   box.querySelectorAll(":scope > .kfScene").forEach(e=>e.remove());
   const el=mk("kfScene"+(o&&o.roll?" roll":"")); const half=o&&o.roll;
+  mk("kfLight","",el);
   (half?[0,1]:[0]).forEach(k=>items.forEach(([n,x,b,h,mv],i)=>{
     const p=document.createElement("i"); if(PROP[n]) p.innerHTML=PROP[n]; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
     p.className = mv || (/tree|pine|palm|flower|tulip|bush/.test(n)?"sway":""); p.style.transform="translateX(-50%)";
@@ -287,5 +329,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, scene, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();

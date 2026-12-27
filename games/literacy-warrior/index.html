@@ -409,7 +409,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227"></script>
+<script src="../shared/kidfun.js?v=20261228"></script>
 <script>
 "use strict";
 
@@ -1141,7 +1141,7 @@ $("titleHero").innerHTML = girlSVG(0);
 // 輸咗：重玩同一關；全部打贏：返開始畫面自己揀
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(map.current()); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); if(state.won){ map.draw(); showScreen("titleScreen"); } else newGame(state.level); });
-KidFun.scene($("titleScreen"), $("titleHero"), [["tree",12,44,27],["house",87,43,24],["tree",99,41,20],["bush",21,41,9],["flower",8,14,12],["tulip",17,8,11],["mushroom",82,10,11],["flower",93,20,12],["🦋",25,64,7,"float"]]);
+KidFun.cover($("titleScreen"), {id:"literacy",left:"hero",right:"devil"});
 KidFun.bookButton($("titleScreen"));
 KidFun.music("literacy");
 KidFun.tickle($("oppSprite"));

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="86" rx="33" ry="5" fill="rgba(0,0,0,.18)"/>
+      <!-- 鉸位喺右手面，蓋向上企起、開口向住左邊（女仔）-->
+      <g transform="rotate(112 79 47)"><path d="M19 47 Q19 26 50 26 Q81 26 81 47 Z" fill="#b87842" stroke="#7a4a24" stroke-width="2.5"/><rect x="44" y="30" width="12" height="17" fill="#e8b93c" stroke="#b8892a" stroke-width="1"/><path d="M24 38 Q36 30 50 30" stroke="rgba(255,255,255,.35)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+      <!-- 箱身 -->
+      <rect x="20" y="46" width="60" height="34" rx="5" fill="#a86a3a" stroke="#7a4a24" stroke-width="2.5"/>
+      <!-- 內部深色 + 金光 + 金幣 -->
+      <path d="M21 48 Q50 41 79 48 L79 53 Q50 46 21 53 Z" fill="#2a1c0e"/>
+      <ellipse class="glow" cx="50" cy="41" rx="28" ry="15" fill="#fff3a8"/>
+      <ellipse cx="50" cy="47" rx="24" ry="7" fill="#ffd34d"/>
+      <circle cx="41" cy="45" r="3.2" fill="#ffe98a"/><circle cx="55" cy="46" r="2.6" fill="#ffe98a"/><circle cx="48" cy="43" r="2.2" fill="#fff3c0"/>
+      <rect x="20" y="54" width="60" height="6" fill="#e8b93c"/>
+      <rect x="44" y="60" width="12" height="20" fill="#e8b93c" stroke="#b8892a" stroke-width="1"/>
+      <rect x="45" y="64" width="10" height="9" rx="1.5" fill="#8a5a2b"/><circle cx="50" cy="68.5" r="1.6" fill="#3a2511"/>
+    </svg>

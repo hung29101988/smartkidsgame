@@ -355,7 +355,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227"></script>
+<script src="../shared/kidfun.js?v=20261228"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1455,7 +1455,7 @@ if(inRest()) enterRest();
 $("startHero").innerHTML=heroSceneSVG();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(map.current()); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); fireworksOff(); map.draw(); showScreen("startScreen"); });   // 返開始畫面自己揀關
-KidFun.scene($("startScreen"), $("startHero"), [["tree",10,45,26],["pine",22,46,18],["house",86,45,22],["tree",98,43,20],["flower",8,14,12],["mushroom",18,8,11],["tulip",83,10,11],["flower",93,18,12],["balloon",78,70,18,"float"]]);
+KidFun.cover($("startScreen"), {id:"castle",left:"castle",right:"blue"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("castle");
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); startLevel(S.level); });  // 重試同一關

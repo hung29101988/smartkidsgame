@@ -287,7 +287,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227"></script>
+<script src="../shared/kidfun.js?v=20261228"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -916,7 +916,7 @@ $("startHero").innerHTML = girlSVG(0);
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(true); });
 $("world").addEventListener("pointerdown", hop);
-KidFun.scene($("startScreen"), $("startHero"), [["tree",10,44,28],["house",88,43,24],["bush",24,41,9],["flower",9,14,12],["mushroom",18,8,11],["tulip",83,10,11],["⭐",26,62,7,"float"],["⭐",74,66,7,"float"],["flower",93,14,12]]);
+KidFun.cover($("startScreen"), {id:"math",left:"runner",right:"green"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("math");
 KidFun.tickle($("monsterSprite"));

@@ -194,7 +194,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227"></script>
+<script src="../shared/kidfun.js?v=20261228"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -689,7 +689,7 @@ $("startHero").innerHTML = `<svg viewBox="0 0 260 152" xmlns="http://www.w3.org/
 /* ===== 事件 ===== */
 $("playBtn").addEventListener("click", ()=>{ if(inRest())return; ac(); engaged=true; lastTick=Date.now(); startLevel(); });
 $("replayBtn").addEventListener("click", ()=>{ if(inRest())return; startLevel(); });
-KidFun.scene($("startScreen"), $("startHero"), [["tree",9,44,28],["house",88,43,24],["bush",22,41,9],["tree",99,41,20],["flower",8,14,12],["tulip",18,8,11],["mushroom",82,10,11],["flower",93,18,12],["balloon",80,70,18,"float"]]);
+KidFun.cover($("startScreen"), {id:"train",wide:"train"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("train");
 $("sayBtn").addEventListener("click", (e)=>{ e.stopPropagation(); speak(LEVELS[lvl]?LEVELS[lvl].prompt:""); });

@@ -15,100 +15,64 @@
 <!-- 兒童網站：強制只出非個人化廣告（符合 COPPA）-->
 <script>(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;</script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Chiron+GoRound+TC:wght@500;700;900&display=swap');
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { min-height:100%; }
   body {
-    font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;
-    background: linear-gradient(#aee7ff 0, #d8f4ff 32vh, #c7eea0 32vh, #9fd96f 56vh);
-    background-color:#9fd96f; background-repeat:no-repeat;
+    font-family:"Chiron GoRound TC","PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:#fff6e3;
     min-height:100vh; min-height:100dvh;
     display:flex; flex-direction:column; align-items:center;
-    padding:5vmin 4vmin 8vmin; gap:4vmin; overflow-x:hidden;
+    padding:0 0 40px; gap:32px; overflow-x:hidden;
   }
 
-  /* 飄雲 */
-  .cloud { position:absolute; background:#fff; border-radius:50vmin; opacity:.8; z-index:0; pointer-events:none; }
-  .cloud::before{ content:""; position:absolute; background:#fff; border-radius:50%; }
-  .cl1{ width:18vmin; height:6vmin; top:6%; left:-20vmin; animation:drift 40s linear infinite; }
-  .cl1::before{ width:8vmin; height:8vmin; top:-3.5vmin; left:3vmin; }
-  .cl2{ width:13vmin; height:4.5vmin; top:16%; left:-20vmin; animation:drift 55s linear infinite 8s; }
-  .cl2::before{ width:6vmin; height:6vmin; top:-2.6vmin; left:2.5vmin; }
-  @keyframes drift { to { transform:translateX(130vw); } }
-
-  /* 品牌 logo（直立式）*/
-  header { z-index:1; text-align:center; }
-  .brandLogo { display:flex; flex-direction:column; align-items:center; }
-  .brandLogo .mascot { width:24vmin; max-width:130px; height:auto;
-    filter:drop-shadow(0 1vmin 0 rgba(0,0,0,.10)); }
-  .brandLogo .word { font-family:'Baloo 2',sans-serif; font-weight:800; line-height:.88;
-    font-size:clamp(40px,13vmin,76px); margin-top:.6vmin;
-    text-shadow:0 .5vmin 0 rgba(0,0,0,.08); }
-  .brandLogo .word .s1 { color:#f59e0b; }
-  .brandLogo .word .s2 { color:#5fbf3f; }
-  .brandLogo .game { font-family:'Baloo 2',sans-serif; font-weight:700; color:#fff;
-    background:#ff6f91; border-radius:50vmax; box-shadow:0 1vmin 0 #e04e72;
-    font-size:clamp(18px,5.6vmin,34px); letter-spacing:.34em;
-    padding:.06em .45em .12em .8em; margin-top:1.8vmin; display:inline-block; }
-  .tagline { margin-top:2.6vmin; font-size:4.4vmin; font-weight:700; color:#5b7a2e; }
+  /* 主視覺 */
+  header { position:relative; width:100%; min-height:clamp(430px,62vh,620px); overflow:hidden; text-align:center;
+    background:#74d2ff url(assets/art/home.webp?v=20261228) center bottom/cover; display:flex; flex-direction:column; align-items:center; padding:max(26px,env(safe-area-inset-top)) 16px 84px; }
+  header::after { content:""; position:absolute; left:-4%; right:-4%; bottom:-46px; height:92px; background:#fff6e3; border-radius:50% 50% 0 0/100% 100% 0 0; z-index:3; }
+  .brandLogo { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
+  .brandLogo .mascot { width:clamp(96px,17vmin,150px); height:auto; margin-bottom:-10px; filter:drop-shadow(0 6px 8px rgba(10,50,110,.3)); }
+  .brandLogo .word { font-family:'Baloo 2',sans-serif; font-weight:800; line-height:.95; font-size:clamp(56px,13.5vmin,118px); letter-spacing:-.01em;
+    paint-order:stroke fill; -webkit-text-stroke:.2em #fff; filter:drop-shadow(0 .035em 0 #1c5fae) drop-shadow(0 .05em 0 #1c5fae) drop-shadow(0 .1em .1em rgba(10,40,100,.35)); }
+  .brandLogo .word .s1 { color:#ff9d0a; } .brandLogo .word .s2 { color:#3fb23a; }
+  .tagline { position:relative; z-index:2; margin-top:10px; font-family:'Baloo 2',sans-serif; line-height:1.15; letter-spacing:.3em; font-size:clamp(22px,4.6vmin,38px); font-weight:800; color:#fff; background:#ef3f72; border-radius:50vmax; padding:4px 22px 4px 34px;
+    border:4px solid #fff; box-shadow:0 5px 0 #b3204c,0 10px 18px rgba(10,40,100,.25); }
+  .cast img { position:absolute; bottom:36px; width:auto; z-index:1; }
+  .cast .c1 { left:3%; height:min(42%,250px); } .cast .c2 { left:19%; height:min(27%,160px); bottom:52px; }
+  .cast .c3 { right:3%; height:min(42%,250px); } .cast .c4 { right:20%; height:min(27%,160px); bottom:52px; }
+  .bob { animation:bob 2.6s ease-in-out infinite; } .cast .c2 { animation-delay:-.8s; } .cast .c3 { animation-delay:-1.4s; } .cast .c4 { animation-delay:-2s; }
+  @keyframes bob { 50%{ transform:translateY(-10px); } }
 
   /* 貼紙簿 */
-  #stickerBtn { z-index:1; border:4px solid #fff; border-radius:50vmax; background:linear-gradient(#ffd96b,#f7ae2b); color:#6b3f05; cursor:pointer;
-    font-family:'Baloo 2',"PingFang HK",sans-serif; font-weight:800; font-size:clamp(20px,5vmin,28px); padding:10px 28px; min-height:56px; box-shadow:0 6px 0 #cb8411; }
-  #stickerBtn:active { transform:translateY(3px); box-shadow:0 3px 0 #cb8411; }
-  .stkCount { margin-top:6px; font-size:13px; font-weight:800; color:#b5651d; background:#ffefc2; border-radius:50vmax; padding:2px 12px; }
+  #stickerBtn { position:relative; z-index:4; margin-top:auto; border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
+    background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%);
+    font-family:inherit; font-weight:900; font-size:clamp(19px,3.4vmin,26px); padding:10px 30px 12px; min-height:60px; box-shadow:0 6px 0 #c97400,0 12px 20px rgba(10,40,100,.3); }
+  #stickerBtn:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
 
   /* 分類標題 */
-  .sectitle { z-index:1; width:100%; max-width:760px; margin:1vmin auto -1.5vmin;
-    padding-left:3vmin; font-weight:900; color:#4a6a1e; font-size:clamp(19px,5.2vmin,27px); }
+  .sectitle { width:100%; max-width:1080px; padding:0 20px; margin-bottom:-14px; font-weight:900; color:#3b2a68; font-size:clamp(26px,5vmin,38px); }
 
-  /* 遊戲卡輪播 (carousel) */
-  .carousel { position:relative; z-index:1; width:100%; max-width:760px;
-    --cardW:clamp(150px,56vw,210px); --cgap:clamp(12px,2vw,20px); }
-  .track {
-    display:flex; gap:var(--cgap); overflow-x:auto;
-    scroll-snap-type:x proximity; scroll-behavior:smooth;
-    padding:2vmin var(--cgap) 3vmin; scroll-padding-left:var(--cgap);
-    scrollbar-width:none; -webkit-overflow-scrolling:touch;
-  }
-  .track::-webkit-scrollbar { display:none; }
-  .carousel .card { flex:0 0 var(--cardW); scroll-snap-align:start; }
-  /* 導航箭咀（電腦玩家用）*/
-  .cbtn { position:absolute; top:46%; transform:translateY(-50%); z-index:4;
-    width:clamp(42px,13vmin,58px); height:clamp(42px,13vmin,58px); border:none; cursor:pointer;
-    border-radius:50%; background:#fffef6; color:#4a3a26;
-    font-size:clamp(22px,7vmin,32px); font-weight:700; line-height:1;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 4px 0 rgba(0,0,0,.18); transition:opacity .2s, transform .08s; }
-  .cbtn.prev { left:1vmin; padding-right:.12em; }
-  .cbtn.next { right:1vmin; padding-left:.12em; }
-  .cbtn:active { transform:translateY(-50%) scale(.9); box-shadow:0 2px 0 rgba(0,0,0,.18); }
-  .cbtn[disabled] { opacity:0; pointer-events:none; }
-  @media(max-width:640px){ .cbtn { display:none; } }
-  .card {
-    display:flex; flex-direction:column; align-items:center; text-decoration:none;
-    background:#fffef6; border-radius:clamp(16px,6vmin,24px); padding:clamp(14px,4vmin,20px) clamp(12px,3vmin,16px) clamp(12px,3.4vmin,18px);
-    box-shadow:0 8px 0 rgba(0,0,0,.14); cursor:pointer;
-    transition:transform .12s, box-shadow .12s; border:3px solid #fff;
-  }
-  .card:active { transform:translateY(.8vmin); box-shadow:0 .8vmin 0 rgba(0,0,0,.14); }
-  .thumb { width:100%; aspect-ratio:1/1; border-radius:clamp(12px,5vmin,18px); overflow:hidden;
-    display:flex; align-items:center; justify-content:center; }
-  .thumb svg { width:100%; height:100%; }
-  .card .name { margin-top:2.4vmin; font-size:clamp(16px,4vmin,26px); line-height:1.15;
-    font-weight:900; color:#4a3a26; text-align:center; white-space:nowrap; }
-  .playPill { margin-top:1.6vmin; display:inline-flex; align-items:center; justify-content:center;
-    width:clamp(42px,12vmin,54px); height:clamp(42px,12vmin,54px); border-radius:50%; padding-left:.15em;
-    background:linear-gradient(#8be78b,#2eaf5a); color:#fff;
-    font-size:clamp(19px,5.6vmin,25px); line-height:1;
-    box-shadow:0 5px 0 #1d7c3d; }
-
-  /* 即將推出 */
-  .card.soon { cursor:default; opacity:.92; }
-  .card.soon:active { transform:none; box-shadow:0 1.6vmin 0 rgba(0,0,0,.14); }
-  .thumb.coming { background:repeating-linear-gradient(45deg,#eef3e2 0 6vmin,#e4ecd2 6vmin 12vmin); }
-  .comingIcon { font-size:clamp(48px,18vmin,84px); opacity:.45; }
-  .card.soon .name { color:#9aa884; }
+  /* 遊戲封面卡 */
+  .games { width:100%; max-width:1080px; padding:0 20px; display:grid; gap:24px; grid-template-columns:repeat(6,1fr); }
+  .card { --c:#2a8cec; --d:#1560b0; grid-column:span 2; display:flex; flex-direction:column; text-decoration:none; color:#fff; border-radius:30px; overflow:hidden;
+    background:var(--c); border:5px solid #fff; box-shadow:0 8px 0 var(--d),0 18px 28px rgba(60,40,110,.22); transition:transform .15s,box-shadow .15s; }
+  .card.big { grid-column:span 3; }
+  @media(hover:hover){ .card:hover { transform:translateY(-6px); box-shadow:0 14px 0 var(--d),0 28px 36px rgba(60,40,110,.26); } .card:hover .cover { transform:scale(1.04); } }
+  .card:active { transform:translateY(5px); box-shadow:0 3px 0 var(--d); }
+  .thumb { position:relative; display:block; aspect-ratio:4/3; overflow:hidden; }
+  .cover { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s; }
+  .tag { position:absolute; bottom:12px; right:12px; background:#ef3f72; color:#fff; font-weight:900; font-size:14px; padding:4px 12px 5px; border-radius:50vmax; border:3px solid #fff; }
+  .info { display:flex; align-items:center; gap:12px; padding:14px 16px 18px; flex:1; }
+  .info > div { flex:1; min-width:0; }
+  .name { font-size:clamp(20px,3vmin,25px); font-weight:900; line-height:1.2; }
+  .meta { font-size:15px; font-weight:700; margin-top:3px; }
+  .stkCount { display:inline-block; margin-top:7px; font-size:14px; font-weight:900; color:#6b3503; background:#ffe27a; border-radius:50vmax; padding:2px 12px 3px; }
+  .playPill { flex:none; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:4px solid #fff;
+    background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%); box-shadow:0 5px 0 rgba(0,0,0,.25); }
+  .playPill::before { content:""; border-left:21px solid #7a3b00; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
+  @media(max-width:900px){ header { padding-bottom:215px; min-height:0; } #stickerBtn { margin-top:16px; } .cast .c1,.cast .c3 { height:165px; } .cast .c2,.cast .c4 { height:115px; } .cast .c2 { left:25%; } .cast .c4 { right:25%; } }
+  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } }
+  @media(prefers-reduced-motion:reduce){ .bob { animation:none; } .card,.cover { transition:none; } }
 
   /* 廣告位 */
   .ad-zone { z-index:1; width:100%; max-width:760px; }
@@ -120,384 +84,81 @@
   }
 
   /* 文字內容區（介紹／家長專區）*/
-  .panel { z-index:1; width:100%; max-width:760px;
-    background:rgba(255,255,255,.82); border-radius:5vmin; padding:5vmin 5vmin;
-    box-shadow:0 1.2vmin 0 rgba(0,0,0,.08); color:#42361f; line-height:1.75; }
-  .panel h2 { font-size:clamp(20px,5.4vmin,30px); color:#c47b06; margin-bottom:1.6vmin; }
-  .panel h3 { font-size:clamp(16px,4.2vmin,22px); color:#5b7a2e; margin:3vmin 0 1vmin; }
+  .panel { width:calc(100% - 40px); max-width:860px;
+    background:#fff; border-radius:30px; padding:clamp(22px,4vmin,40px);
+    box-shadow:0 14px 30px rgba(60,40,110,.1); color:#453a5c; line-height:1.75; }
+  .panel > p, .panel > ul { max-width:44em; }
+  .panel h2 { font-size:clamp(20px,5.4vmin,30px); color:#3b2a68; font-weight:900; margin-bottom:12px; }
+  .panel h3 { font-size:clamp(16px,4.2vmin,22px); color:#ef3f72; font-weight:900; margin:24px 0 8px; }
   .panel p { font-size:clamp(14px,3.7vmin,18px); margin:1.2vmin 0; }
   .panel ul { margin:1vmin 0 1vmin 5vmin; }
   .panel li { font-size:clamp(14px,3.7vmin,18px); margin:.8vmin 0; }
-  .panel .lead { font-weight:700; color:#3a4a8a; }
-
-  /* 卡片說明文字 */
-  .card .desc { margin-top:1.4vmin; font-size:clamp(12px,3vmin,15px); line-height:1.45;
-    font-weight:600; color:#7a6a4e; text-align:center; white-space:normal; }
-  .card .meta { margin-top:1vmin; font-size:clamp(11px,2.7vmin,13px); font-weight:800;
-    color:#2eaf5a; letter-spacing:.2vmin; }
+  .panel .lead { font-weight:900; color:#1c6fc4; }
 
   /* 文章列表 */
   .arts { display:grid; grid-template-columns:1fr; gap:2.4vmin; margin-top:2vmin; }
   @media(min-width:560px){ .arts { grid-template-columns:1fr 1fr; } }
-  .art { display:block; text-decoration:none; background:#fffef6; border:.5vmin solid #f0e6c8;
-    border-radius:4vmin; padding:3vmin 3.4vmin; color:#42361f; box-shadow:0 .9vmin 0 rgba(0,0,0,.06); }
+  .art { display:block; text-decoration:none; background:#f1f7ff; border-radius:20px; padding:18px 20px; color:#453a5c; }
   .art:active { transform:translateY(.5vmin); }
-  .art .t { font-size:clamp(15px,4vmin,19px); font-weight:900; color:#c47b06; }
-  .art .s { font-size:clamp(13px,3.3vmin,16px); color:#6a5d44; margin-top:.8vmin; line-height:1.5; }
+  .art .t { font-size:clamp(15px,4vmin,19px); font-weight:900; color:#1c6fc4; }
+  .art .s { font-size:clamp(13px,3.3vmin,16px); color:#5b5072; margin-top:6px; line-height:1.5; }
 
   /* 導覽 */
   .nav { z-index:1; display:flex; flex-wrap:wrap; gap:2vmin 3vmin; justify-content:center;
     font-size:clamp(13px,3.4vmin,16px); font-weight:800; }
-  .nav a { color:#5b7a2e; text-decoration:none; }
+  .nav a { color:#3b2a68; padding:10px 6px; text-decoration:none; }
 
-  footer { z-index:1; font-size:3.2vmin; color:#6f8c43; text-align:center; opacity:.85;
+  footer { z-index:1; font-size:14px; color:#6a5f80; text-align:center; padding:0 20px;
     max-width:760px; line-height:1.8; }
   footer a { color:#6f8c43; }
 </style>
 </head>
 <body>
 
-  <div class="cloud cl1"></div>
-  <div class="cloud cl2"></div>
-
   <header>
+    <div class="cast" aria-hidden="true"><img class="c1 bob" src="assets/art/spr-hero.webp?v=20261228" alt=""><img class="c2 bob" src="assets/art/spr-apple.webp?v=20261228" alt=""><img class="c4 bob" src="assets/art/spr-green.webp?v=20261228" alt=""><img class="c3 bob" src="assets/art/spr-devil.webp?v=20261228" alt=""></div>
     <div class="brandLogo">
-      <img class="mascot" src="assets/mascot.png?v=20260921" alt="Smart Kids Game 吉祥物" width="130" height="122">
+      <img class="mascot" src="assets/mascot.png?v=20260921" alt="Smart Kids Game 吉祥物" width="150" height="136">
       <div class="word"><span class="s1">Smart</span> <span class="s2">Kids</span></div>
-      <span class="game">GAME</span>
     </div>
-    <div class="tagline">遊戲樂園 · 揀一個遊戲，開始學習吧！</div>
+    <div class="tagline">GAME</div>
+    <button id="stickerBtn" hidden>📒 我的貼紙簿</button>
   </header>
 
-  <!-- 遊戲 -->
-  <button id="stickerBtn" hidden>📒 我的貼紙簿</button>
-
-  <h2 class="sectitle">🎮 遊戲</h2>
-  <section class="carousel" aria-label="遊戲">
-    <button class="cbtn prev" type="button" aria-label="上一個">❮</button>
-    <div class="track">
-
-    <!-- 識字小戰士 -->
-    <a class="card" href="games/literacy-warrior/">
-      <div class="thumb">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee7ff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
-            <linearGradient id="grs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ddb7e"/><stop offset="1" stop-color="#7cc95b"/></linearGradient>
-            <radialGradient id="sk" cx="42%" cy="35%" r="75%"><stop offset="0" stop-color="#ffeed8"/><stop offset="1" stop-color="#f5c694"/></radialGradient>
-            <radialGradient id="mb" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#b9e598"/><stop offset="1" stop-color="#8fd06e"/></radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#sky)"/>
-          <rect y="60" width="100" height="40" fill="url(#grs)"/>
-          <!-- 怪獸 -->
-          <g transform="translate(70 42)">
-            <ellipse cx="0" cy="20" rx="14" ry="2.5" fill="rgba(0,0,0,.12)"/>
-            <path d="M-9 4 L-13 -8 L-3 -2 Z" fill="#467431"/><path d="M9 4 L13 -8 L3 -2 Z" fill="#467431"/>
-            <circle cx="0" cy="4" r="13" fill="url(#mb)" stroke="#467431" stroke-width="1.4"/>
-            <circle cx="0" cy="2" r="5.5" fill="#fff" stroke="#467431" stroke-width="1"/>
-            <circle cx="0" cy="3" r="2.6" fill="#b3001b"/><circle cx="0" cy="3" r="1.1" fill="#160606"/>
-            <path d="M-7 -5 L7 -5" stroke="#467431" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M-5 10 Q0 14 5 10 Q0 12 -5 10 Z" fill="#5a1020"/>
-          </g>
-          <!-- 小女孩（揮劍） -->
-          <g transform="translate(28 50)">
-            <ellipse cx="0" cy="22" rx="13" ry="2.5" fill="rgba(0,0,0,.12)"/>
-            <circle cx="-9" cy="-3" r="4.5" fill="#5a3a22"/><circle cx="9" cy="-3" r="4.5" fill="#5a3a22"/>
-            <circle cx="0" cy="-6" r="11" fill="url(#sk)"/>
-            <path d="M-11 -2 L-11 -8 Q-11 -19 0 -19 Q11 -19 11 -8 L11 -2 Q6 -6 0 -3 Q-6 -6 -11 -2 Z" fill="#5a3a22"/>
-            <circle cx="-4" cy="-3" r="2.2" fill="#2b2b2b"/><circle cx="4" cy="-3" r="2.2" fill="#2b2b2b"/>
-            <path d="M-3 2 Q0 5 3 2" stroke="#c2502f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <path d="M-7 8 L7 8 L10 22 L-10 22 Z" fill="#ff7fa3" stroke="#d65580" stroke-width="1.2"/>
-            <g transform="rotate(20 13 6)">
-              <path d="M11 6 L11 -10 L13 -16 L15 -10 L15 6 Z" fill="#dde6ee" stroke="#90a4b8" stroke-width="1"/>
-              <rect x="8" y="6" width="10" height="2.6" rx="1.3" fill="#e8b93c"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-      <div class="name">識字小戰士</div>
-      <div class="meta">中文認字 · 6 個關卡</div>
-      <div class="desc">用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</div>
-      <span class="playPill">▶</span>
+  <h2 class="sectitle">揀個遊戲，一齊玩住學！</h2>
+  <section class="games" aria-label="遊戲">
+    <a class="card big" style="--c:#1f86ea;--d:#1258a6" href="games/literacy-warrior/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-literacy.webp?v=20261228" alt="" width="960" height="720"></span>
+      <span class="info"><div><div class="name">識字小戰士</div><div class="meta">中文認字 · 6 個關卡</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- 加減大冒險 -->
-    <a class="card" href="games/math-adventure/">
-      <div class="thumb">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe0ff"/><stop offset="1" stop-color="#d4f3ff"/></linearGradient>
-            <radialGradient id="msk" cx="55%" cy="38%" r="68%"><stop offset="0" stop-color="#ffe8d4"/><stop offset="1" stop-color="#ffd9b3"/></radialGradient>
-            <radialGradient id="mmb" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#b9e598"/><stop offset="1" stop-color="#8fd06e"/></radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#msky)"/>
-          <rect y="66" width="100" height="34" fill="#6cbd43"/><rect y="74" width="100" height="26" fill="#caa15e"/>
-          <!-- 怪獸（面向左）-->
-          <g transform="translate(74 54)">
-            <path d="M-2 -12 L-6 -22 L4 -14 Z" fill="#467431"/>
-            <circle cx="0" cy="0" r="13" fill="url(#mmb)" stroke="#467431" stroke-width="1.4"/>
-            <circle cx="-5" cy="-1" r="5" fill="#fff" stroke="#467431" stroke-width="1"/><circle cx="-7" cy="-1" r="2.3" fill="#b3001b"/>
-            <path d="M-12 9 Q-4 15 4 10 Q-4 12 -12 9 Z" fill="#5a1020"/>
-          </g>
-          <!-- 側面小女孩 -->
-          <g transform="translate(24 56)">
-            <circle cx="-6" cy="-8" r="10" fill="#5a3a22"/>
-            <circle cx="-2" cy="-8" r="8.6" fill="url(#msk)"/>
-            <path d="M-12 -8 Q-12 -20 -2 -20 Q8 -20 8 -8 Q4 -13 0 -10 Q-4 -14 -8 -10 Q-11 -12 -12 -8 Z" fill="#5a3a22"/>
-            <circle cx="3" cy="-8" r="2.4" fill="#2b2b2b"/>
-            <path d="M-9 2 L9 2 L12 17 L-12 17 Z" fill="#ff7fa3" stroke="#d65580" stroke-width="1.2"/>
-          </g>
-          <!-- 算式 -->
-          <text x="50" y="30" font-size="20" font-weight="900" text-anchor="middle" fill="#fff" stroke="#3a4a8a" stroke-width="1.2" font-family="Arial,sans-serif">＋－</text>
-        </svg>
-      </div>
-      <div class="name">加減大冒險</div>
-      <div class="meta">幼兒數學 · 橫向冒險</div>
-      <div class="desc">孖寶兄弟式嘅橫向闖關遊戲，一邊跳跳跳一邊做個位數加減。答案唔會係負數，啱晒幼稚園小朋友初學計數。</div>
-      <span class="playPill">▶</span>
+    <a class="card big" style="--c:#f0621c;--d:#ab3c08" href="games/math-adventure/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-math.webp?v=20261228" alt="" width="960" height="720"></span>
+      <span class="info"><div><div class="name">加減大冒險</div><div class="meta">幼兒加減 · 跳起執金幣</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- 英文大擂台 -->
-    <a class="card" href="games/english-fighter/">
-      <div class="thumb">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a7a"/><stop offset="1" stop-color="#9a8aba"/></linearGradient>
-            <radialGradient id="esk" cx="55%" cy="38%" r="68%"><stop offset="0" stop-color="#ffe8d4"/><stop offset="1" stop-color="#ffd9b3"/></radialGradient>
-            <radialGradient id="emb" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#a3c8f3"/><stop offset="1" stop-color="#6fa8e8"/></radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#ef)"/>
-          <rect y="72" width="100" height="28" fill="#6a5a8a"/>
-          <!-- 怪獸（右，面向左）-->
-          <g transform="translate(72 56)">
-            <path d="M-4 -14 L-9 -24 L2 -16 Z" fill="#33567e"/>
-            <circle cx="0" cy="0" r="14" fill="url(#emb)" stroke="#33567e" stroke-width="1.5"/>
-            <circle cx="-5" cy="-1" r="5.5" fill="#fff" stroke="#33567e" stroke-width="1"/><circle cx="-7" cy="-1" r="2.6" fill="#b3001b"/>
-            <path d="M-12 9 Q-3 15 5 10 Q-3 12 -12 9 Z" fill="#5a1020"/>
-          </g>
-          <!-- 功夫女仔（左，出拳）-->
-          <g transform="translate(26 54)">
-            <circle cx="-8" cy="-18" r="6" fill="#4a2f17"/><circle cx="6" cy="-18" r="6" fill="#4a2f17"/>
-            <circle cx="-2" cy="-8" r="11" fill="#4a2f17"/>
-            <circle cx="2" cy="-8" r="9" fill="url(#esk)"/>
-            <path d="M-9 -8 Q-9 -19 2 -19 Q12 -19 12 -9 Q7 -14 2 -11 Q-3 -15 -9 -8 Z" fill="#4a2f17"/>
-            <circle cx="5" cy="-8" r="2.4" fill="#2b2b2b"/>
-            <path d="M-9 2 L9 2 L12 18 L-12 18 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.2"/>
-            <path d="M9 4 Q16 3 21 1.5" stroke="#ffd9b3" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-            <circle cx="22.5" cy="1.5" r="3.5" fill="#ffd9b3"/>
-          </g>
-          <text x="50" y="22" font-size="18" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">ABC</text>
-        </svg>
-      </div>
-      <div class="name">英文大擂台</div>
-      <div class="meta">英文單字 · 格鬥風</div>
-      <div class="desc">格鬥遊戲風格嘅英文學習，功夫造型小女孩對戰怪獸。字庫涵蓋顏色、動物、數字、食物等 16 個主題共 78 個英文單字，每盤隨機出 4 關，二揀一答啱就出招。</div>
-      <span class="playPill">▶</span>
+    <a class="card " style="--c:#c02a72;--d:#7d1248" href="games/english-fighter/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-english.webp?v=20261228" alt="" width="960" height="720"></span>
+      <span class="info"><div><div class="name">英文大擂台</div><div class="meta">英文單字 · 4 個回合</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- Word Castle 守城小英雄 -->
-    <a class="card" href="games/castle-defense/">
-      <div class="thumb">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="cdsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee7ff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
-            <radialGradient id="cdap" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ff8a80"/><stop offset="1" stop-color="#d62b2b"/></radialGradient>
-            <radialGradient id="cdmb" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#b9e598"/><stop offset="1" stop-color="#8fd06e"/></radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#cdsky)"/>
-          <rect y="64" width="100" height="36" fill="#a8e07f"/>
-          <!-- 城堡 -->
-          <g>
-            <rect x="4" y="40" width="8" height="36" fill="#cfc3b0" stroke="#7a6a52" stroke-width="1"/>
-            <path d="M2 40 L8 28 L14 40 Z" fill="#d95f4a" stroke="#a33a2a" stroke-width="1"/>
-            <rect x="30" y="40" width="8" height="36" fill="#cfc3b0" stroke="#7a6a52" stroke-width="1"/>
-            <path d="M28 40 L34 28 L40 40 Z" fill="#d95f4a" stroke="#a33a2a" stroke-width="1"/>
-            <rect x="10" y="46" width="22" height="30" fill="#e2d8c6" stroke="#7a6a52" stroke-width="1.2"/>
-            <rect x="10" y="42" width="4.4" height="5" fill="#e2d8c6" stroke="#7a6a52" stroke-width="1"/>
-            <rect x="18.8" y="42" width="4.4" height="5" fill="#e2d8c6" stroke="#7a6a52" stroke-width="1"/>
-            <rect x="27.6" y="42" width="4.4" height="5" fill="#e2d8c6" stroke="#7a6a52" stroke-width="1"/>
-            <path d="M17 76 L17 64 Q21 59 25 64 L25 76 Z" fill="#8a5a30" stroke="#4a2c14" stroke-width="1"/>
-            <!-- 女孩 -->
-            <g transform="translate(21 38)">
-              <circle cx="-3.5" cy="-6.5" r="2" fill="#4a2f1a"/><circle cx="3.5" cy="-6.5" r="2" fill="#4a2f1a"/>
-              <circle cx="0" cy="-4" r="4.2" fill="#ffe4cc"/>
-              <path d="M-4.2 -4.5 Q-4 -8.6 0 -8.6 Q4 -8.6 4.2 -4.5 Q2 -6.6 0 -5.6 Q-2 -6.6 -4.2 -4.5 Z" fill="#4a2f1a"/>
-              <circle cx="-1.5" cy="-4" r=".8" fill="#2b2216"/><circle cx="1.5" cy="-4" r=".8" fill="#2b2216"/>
-              <path d="M-3 1 L3 1 L4 7 L-4 7 Z" fill="#ff7fa3"/>
-            </g>
-          </g>
-          <!-- 蘋果士兵 -->
-          <g transform="translate(56 62)">
-            <path d="M0 -8 C-7 -10 -11 -4 -10 3 C-9 10 -4 14 0 14 C4 14 9 10 10 3 C11 -4 7 -10 0 -8 Z" fill="url(#cdap)"/>
-            <path d="M0 -8 Q0 -12 3 -14" stroke="#7a5230" stroke-width="1.4" fill="none"/>
-            <ellipse cx="-3" cy="0" rx="1.4" ry="1.8" fill="#fff"/><ellipse cx="3" cy="0" rx="1.4" ry="1.8" fill="#fff"/>
-            <circle cx="-2.7" cy=".3" r=".9" fill="#2b2216"/><circle cx="3.3" cy=".3" r=".9" fill="#2b2216"/>
-            <path d="M-1.5 4 Q0 5.8 1.5 4" stroke="#7a3c20" stroke-width="1" fill="none" stroke-linecap="round"/>
-            <line x1="-3" y1="14" x2="-3.5" y2="18" stroke="#5b4a32" stroke-width="1.6"/>
-            <line x1="3" y1="14" x2="3.5" y2="18" stroke="#5b4a32" stroke-width="1.6"/>
-            <ellipse cx="-4" cy="19" rx="2.2" ry="1.4" fill="#3a6ad6"/><ellipse cx="4" cy="19" rx="2.2" ry="1.4" fill="#3a6ad6"/>
-          </g>
-          <!-- 怪獸 -->
-          <g transform="translate(84 66)">
-            <path d="M-3 -12 L-7 -20 L2 -14 Z" fill="#467431"/>
-            <circle cx="0" cy="0" r="11" fill="url(#cdmb)" stroke="#467431" stroke-width="1.2"/>
-            <circle cx="-4" cy="-1" r="4.2" fill="#fff" stroke="#467431" stroke-width=".9"/><circle cx="-5.5" cy="-1" r="2" fill="#b3001b"/>
-            <path d="M-9 7 Q-3 11 4 8 Q-3 9 -9 7 Z" fill="#5a1020"/>
-          </g>
-          <text x="50" y="18" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" stroke="#3a4a8a" stroke-width=".8" font-family="Arial,sans-serif">ABC</text>
-        </svg>
-      </div>
-      <div class="name">守城小英雄</div>
-      <div class="meta">英文單字 · 守城塔防</div>
-      <div class="desc">怪獸嚟攻城喇！睇英文字揀啱圖案，生果動物士兵就會出閘迎擊。60 個英文單字，6 關城堡逐關升級，全英文語音。</div>
-      <span class="playPill">▶</span>
+    <a class="card " style="--c:#6a4be0;--d:#4229a3" href="games/castle-defense/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-castle.webp?v=20261228" alt="" width="960" height="720"></span>
+      <span class="info"><div><div class="name">守城小英雄</div><div class="meta">英文單字 · 6 座城堡</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- 小火車排排坐 -->
-    <a class="card" href="games/train-sort/">
-      <div class="thumb" style="position:relative">
-        <span style="position:absolute; top:.8vmin; right:.8vmin; z-index:2; background:#ff6f91; color:#fff;
-          font-weight:800; font-size:clamp(10px,2.7vmin,13px); letter-spacing:.05em;
-          padding:.2em .7em; border-radius:50vmax; box-shadow:0 2px 0 #d94e70;">測試中</span>
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="tssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee7ff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
-            <radialGradient id="tsface" cx="42%" cy="35%" r="75%"><stop offset="0" stop-color="#ffeed8"/><stop offset="1" stop-color="#f5c694"/></radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#tssky)"/>
-          <rect y="70" width="100" height="30" fill="#9ddb7e"/>
-          <!-- 路軌 -->
-          <rect x="0" y="66" width="100" height="3" fill="#b98a5a"/>
-          <g fill="#8a6238"><rect x="6" y="63" width="3" height="8"/><rect x="24" y="63" width="3" height="8"/><rect x="42" y="63" width="3" height="8"/><rect x="60" y="63" width="3" height="8"/><rect x="78" y="63" width="3" height="8"/><rect x="94" y="63" width="3" height="8"/></g>
-          <!-- 火車頭 -->
-          <g transform="translate(20 44)">
-            <rect x="-8" y="-14" width="6" height="8" rx="1" fill="#2b2b2b"/>
-            <rect x="-14" y="-6" width="26" height="18" rx="3" fill="#e23b3b" stroke="#b81f1f" stroke-width="1.4"/>
-            <rect x="1" y="-4" width="11" height="12" rx="2" fill="#fff" stroke="#b81f1f" stroke-width="1.2"/>
-            <!-- 小女司機 -->
-            <g transform="translate(6.5 2)">
-              <circle cx="0" cy="0" r="4.4" fill="url(#tsface)"/>
-              <path d="M-4.4 -.5 Q-4.4 -5 0 -5 Q4.4 -5 4.4 -.5 Q2 -3 0 -2 Q-2 -3 -4.4 -.5 Z" fill="#5a3a22"/>
-              <circle cx="-1.6" cy="0" r=".9" fill="#2b2b2b"/><circle cx="1.6" cy="0" r=".9" fill="#2b2b2b"/>
-              <path d="M-1.5 2.3 Q0 3.6 1.5 2.3" stroke="#c2502f" stroke-width="1" fill="none" stroke-linecap="round"/>
-            </g>
-            <circle cx="-8" cy="13" r="3.4" fill="#333"/><circle cx="-8" cy="13" r="1.3" fill="#999"/>
-            <circle cx="6" cy="13" r="3.4" fill="#333"/><circle cx="6" cy="13" r="1.3" fill="#999"/>
-          </g>
-          <!-- 車卡 (大細排序) -->
-          <g transform="translate(52 50)">
-            <rect x="0" y="0" width="16" height="12" rx="2" fill="#fff" stroke="#c9d3dc" stroke-width="1.4"/>
-            <circle cx="8" cy="6" r="2.6" fill="#e57373"/>
-            <circle cx="4" cy="19" r="3" fill="#333"/><circle cx="12" cy="19" r="3" fill="#333"/>
-          </g>
-          <g transform="translate(72 48)">
-            <rect x="0" y="0" width="18" height="14" rx="2" fill="#fff" stroke="#c9d3dc" stroke-width="1.4"/>
-            <circle cx="9" cy="7" r="4.4" fill="#e57373"/>
-            <circle cx="4" cy="21" r="3" fill="#333"/><circle cx="14" cy="21" r="3" fill="#333"/>
-          </g>
-        </svg>
-      </div>
-      <div class="name">小火車排排坐</div>
-      <div class="meta">排序邏輯 · 10 個車站</div>
-      <div class="desc">升小一面試常見嘅排序題！將圖卡由細到大、由少到多、由矮到高咁排上車，排啱火車就開去下一站。訓練觀察、比較同邏輯思維。</div>
-      <span class="playPill">▶</span>
+    <a class="card " style="--c:#0f8f93;--d:#08656a" href="games/train-sort/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-train.webp?v=20261228" alt="" width="960" height="720"><span class="tag">測試中</span></span>
+      <span class="info"><div><div class="name">小火車排排坐</div><div class="meta">排序邏輯 · 9 個車站</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- 即將推出 -->
-    <div class="card soon">
-      <div class="thumb coming"><span class="comingIcon">➕</span></div>
-      <div class="name">敬請期待</div>
-    </div>
-
-    </div>
-    <button class="cbtn next" type="button" aria-label="下一個">❯</button>
   </section>
 
-  <!-- 字卡 -->
-  <h2 class="sectitle">🃏 字卡</h2>
-  <section class="carousel" aria-label="字卡">
-    <button class="cbtn prev" type="button" aria-label="上一個">❮</button>
-    <div class="track">
-
-    <!-- K1 中文字卡 -->
-    <a class="card" href="games/flashcard-k1/">
-      <div class="thumb">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee7ff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#fcsky)"/>
-          <rect y="64" width="100" height="36" fill="#a8e07f"/>
-          <!-- 後卡：圖（太陽） -->
-          <g transform="rotate(-12 38 52)">
-            <rect x="20" y="26" width="36" height="48" rx="6" fill="#fff" stroke="#e6dcc0" stroke-width="1.5"/>
-            <circle cx="38" cy="50" r="10" fill="#ffd43b"/>
-            <g stroke="#ffb703" stroke-width="2" stroke-linecap="round">
-              <line x1="38" y1="33" x2="38" y2="37"/><line x1="38" y1="63" x2="38" y2="67"/>
-              <line x1="21" y1="50" x2="25" y2="50"/><line x1="51" y1="50" x2="55" y2="50"/>
-              <line x1="26" y1="38" x2="29" y2="41"/><line x1="47" y1="59" x2="50" y2="62"/>
-              <line x1="26" y1="62" x2="29" y2="59"/><line x1="47" y1="41" x2="50" y2="38"/>
-            </g>
-          </g>
-          <!-- 前卡：字（日） -->
-          <g transform="rotate(9 64 52)">
-            <rect x="46" y="28" width="38" height="50" rx="6" fill="#fff7e6" stroke="#f0dca6" stroke-width="1.5"/>
-            <text x="65" y="62" font-size="30" font-weight="900" text-anchor="middle" fill="#c0392b" font-family="'PingFang HK','Heiti TC',serif">日</text>
-          </g>
-          <!-- 翻轉箭 -->
-          <path d="M40 18 Q64 10 78 22" fill="none" stroke="#5b7a2e" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M74 16 L79 22 L72 24 Z" fill="#5b7a2e"/>
-        </svg>
-      </div>
-      <div class="name">K1 中文字卡</div>
-      <div class="meta">中文認字 · 翻卡</div>
-      <div class="desc">簡單好玩嘅翻翻卡：見到圖，撳一撳或者撥一撥就反轉見到個字，仲有廣東話讀音。用 K1 中文字庫，37 張卡邊撳邊認字。</div>
-      <span class="playPill">▶</span>
+  <h2 class="sectitle">翻翻字卡</h2>
+  <section class="games" aria-label="字卡">
+    <a class="card big" style="--c:#e23f74;--d:#a01e4c" href="games/flashcard-k1/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-k1.webp?v=20261228" alt="" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K1 中文字卡</div><div class="meta">37 張卡 · 翻一翻，聽讀音</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- K2 中文字卡 -->
-    <a class="card" href="games/flashcard-k2/">
-      <div class="thumb" style="position:relative">
-        <span style="position:absolute; top:.8vmin; right:.8vmin; z-index:2; background:#ff6f91; color:#fff;
-          font-weight:800; font-size:clamp(10px,2.7vmin,13px); letter-spacing:.05em;
-          padding:.2em .7em; border-radius:50vmax; box-shadow:0 2px 0 #d94e70;">測試中</span>
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fc2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aee7ff"/><stop offset="1" stop-color="#d8f4ff"/></linearGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#fc2sky)"/>
-          <rect y="64" width="100" height="36" fill="#a8e07f"/>
-          <!-- 後卡：圖（波） -->
-          <g transform="rotate(-12 38 52)">
-            <rect x="20" y="26" width="36" height="48" rx="6" fill="#fff" stroke="#e6dcc0" stroke-width="1.5"/>
-            <circle cx="38" cy="51" r="12" fill="#ff7043"/>
-            <path d="M28 47 Q38 42 48 47" stroke="#fff" stroke-width="1.6" fill="none" opacity=".75"/>
-            <path d="M28 55 Q38 60 48 55" stroke="#c1440e" stroke-width="1.4" fill="none" opacity=".6"/>
-          </g>
-          <!-- 前卡：字（球） -->
-          <g transform="rotate(9 64 52)">
-            <rect x="46" y="28" width="38" height="50" rx="6" fill="#fff7e6" stroke="#f0dca6" stroke-width="1.5"/>
-            <text x="65" y="62" font-size="30" font-weight="900" text-anchor="middle" fill="#2e7d46" font-family="'PingFang HK','Heiti TC',serif">球</text>
-          </g>
-          <!-- 翻轉箭 -->
-          <path d="M40 18 Q64 10 78 22" fill="none" stroke="#5b7a2e" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M74 16 L79 22 L72 24 Z" fill="#5b7a2e"/>
-        </svg>
-      </div>
-      <div class="name">K2 中文字卡</div>
-      <div class="meta">中文認字 · 翻卡</div>
-      <div class="desc">K2 程度嘅翻翻卡：動作、動物、食物、物件共 34 個常用字。見圖聽廣東話讀音，撥／撳反轉睇字，邊玩邊認。</div>
-      <span class="playPill">▶</span>
+    <a class="card big" style="--c:#2c9a49;--d:#176a2e" href="games/flashcard-k2/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-k2.webp?v=20261228" alt="" width="960" height="720"><span class="tag">測試中</span></span>
+      <span class="info"><div><div class="name">K2 中文字卡</div><div class="meta">34 張卡 · 翻一翻，聽讀音</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-
-    <!-- 更多字卡陸續有 -->
-    <div class="card soon">
-      <div class="thumb coming"><span class="comingIcon">➕</span></div>
-      <div class="name">敬請期待</div>
-    </div>
-
-    </div>
-    <button class="cbtn next" type="button" aria-label="下一個">❯</button>
   </section>
 
   <!-- 網站簡介 -->
@@ -506,6 +167,16 @@
     <p class="lead">smartkidsgame（小朋友遊戲樂園）係一個完全免費、唔使下載、唔使登記嘅兒童教育網站。</p>
     <p>我哋相信小朋友喺「玩」之中學得最開心、記得最牢。所以我哋親自設計咗一系列原創嘅學習小遊戲，將認字、計數、學英文呢啲基礎能力，包裝成一場又一場有趣嘅小冒險。每個遊戲都用<strong>廣東話語音</strong>陪小朋友一齊玩，就算未識字嘅幼兒，都可以靠聽同睇圖去學習。</p>
     <p>所有遊戲都係專為<strong>平板電腦（iPad）同觸控屏幕</strong>而設計，畫面大、按鈕大、文字少，小手指都按得到。家長可以放心俾小朋友自己探索，亦都鼓勵你哋一齊陪玩，效果會更好。</p>
+    <h3>每個遊戲學咩？</h3>
+    <ul>
+      <li><strong>識字小戰士</strong>：用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</li>
+      <li><strong>加減大冒險</strong>：孖寶兄弟式嘅橫向闖關遊戲，一邊跳跳跳一邊做個位數加減。答案唔會係負數，啱晒幼稚園小朋友初學計數。</li>
+      <li><strong>英文大擂台</strong>：格鬥遊戲風格嘅英文學習，功夫造型小女孩對戰怪獸。字庫涵蓋顏色、動物、數字、食物等 16 個主題共 78 個英文單字，每盤隨機出 4 關，二揀一答啱就出招。</li>
+      <li><strong>守城小英雄</strong>：怪獸嚟攻城喇！睇英文字揀啱圖案，生果動物士兵就會出閘迎擊。60 個英文單字，6 關城堡逐關升級，全英文語音。</li>
+      <li><strong>小火車排排坐</strong>：升小一面試常見嘅排序題！將圖卡由細到大、由少到多、由矮到高咁排上車，排啱火車就開去下一站。訓練觀察、比較同邏輯思維。</li>
+      <li><strong>K1 中文字卡</strong>：簡單好玩嘅翻翻卡：見到圖，撳一撳或者撥一撥就反轉見到個字，仲有廣東話讀音。用 K1 中文字庫，37 張卡邊撳邊認字。</li>
+      <li><strong>K2 中文字卡</strong>：K2 程度嘅翻翻卡：動作、動物、食物、物件共 34 個常用字。見圖聽廣東話讀音，撥／撳反轉睇字，邊玩邊認。</li>
+    </ul>
     <h3>我哋嘅特色</h3>
     <ul>
       <li><strong>原創角色同畫面</strong>：所有怪獸、小主角、場景都係我哋自己設計繪畫，畫風可愛唔嚇人。</li>
@@ -523,21 +194,18 @@
     2) 將下面 .ad-slot 入面嘅 placeholder，換成你嘅 <ins class="adsbygoogle" ...></ins> 廣告單元碼。
     記住：兒童網站只可以用「非個人化廣告」。
   -->
-  <section class="ad-zone">
-    <div class="ad-label">廣告</div>
-    <div class="ad-slot">廣告位（預留）</div>
-  </section>
+  <!-- 有真廣告先放返：<section class="ad-zone"><div class="ad-label">廣告</div><div class="ad-slot"></div></section> -->
 
   <!-- 家長專區 -->
   <section class="panel" aria-label="家長專區">
     <h2>家長專區 — 幼兒學習文章</h2>
     <p>除咗遊戲，我哋亦同家長分享一啲關於幼兒學習嘅心得同貼士。以下文章全部由我哋原創撰寫，希望幫到你陪小朋友成長。</p>
     <div class="arts">
-      <a class="art" href="guides/hk-preschool/" style="grid-column:1/-1; border-color:#f0c96a; background:#fffaf0;">
+      <a class="art" href="guides/hk-preschool/" style="grid-column:1/-1; background:#fff1cc;">
         <div class="t">📚 香港幼稚園學習指南：N班到 K3（系列）</div>
         <div class="s">香港制度下，N班、K1、K2、K3 各級應該掌握嘅中文、英文、數學能力同生活技能，附升小一準備。</div>
       </a>
-      <a class="art" href="guides/word-bank/" style="grid-column:1/-1; border-color:#f0c96a; background:#fffaf0;">
+      <a class="art" href="guides/word-bank/" style="grid-column:1/-1; background:#fff1cc;">
         <div class="t">🔤 幼稚園中英文字庫大全（N班至 K3）</div>
         <div class="s">一站式收錄約 180 個中文常用字，加全套英文 sight words、主題詞同 phonics 拼音字族，家長一頁搵晒。</div>
       </a>
@@ -573,27 +241,9 @@
     smartkidsgame.com — 認字、計數、學英文，喺玩之中成長。
   </footer>
 
-  <script>
-  document.querySelectorAll('.carousel').forEach(function(car){
-    var track=car.querySelector('.track');
-    if(!track) return;
-    var prev=car.querySelector('.cbtn.prev'), next=car.querySelector('.cbtn.next');
-    function stepW(){ var c=track.querySelector('.card'); var g=parseFloat(getComputedStyle(track).gap)||0;
-      return c ? c.getBoundingClientRect().width+g : track.clientWidth*0.8; }
-    function slide(d){ track.scrollBy({left:d*stepW(), behavior:'smooth'}); }
-    if(prev) prev.addEventListener('click', function(){ slide(-1); });
-    if(next) next.addEventListener('click', function(){ slide(1); });
-    function update(){ var max=track.scrollWidth-track.clientWidth-2;
-      if(prev) prev.disabled = track.scrollLeft<=2;
-      if(next) next.disabled = track.scrollLeft>=max; }
-    track.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('resize', update);
-    update();
-  });
-  </script>
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261227"></script>
+  <script src="games/shared/kidfun.js?v=20261228"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;

@@ -264,7 +264,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227"></script>
+<script src="../shared/kidfun.js?v=20261228"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -662,7 +662,7 @@ $("startHero").innerHTML=girlSVG();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); startBattle(); });   // 重打同一關
-KidFun.scene($("startScreen"), $("startHero"), [["🐶",8,2,15,"cheer"],["🐱",22,1,15,"cheer"],["🐰",78,1,15,"cheer"],["🐻",92,2,15,"cheer"],["🥊",16,62,11,"float"],["⭐",84,64,10,"float"]]);
+KidFun.cover($("startScreen"), {id:"english",left:"kungfu",right:"king"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("english",{beside:true});
 KidFun.tickle($("oppSprite"));
