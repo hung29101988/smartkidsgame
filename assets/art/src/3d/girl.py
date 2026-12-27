@@ -1,16 +1,21 @@
 # 熊仔耳連帽外套女仔（3D）。用法：Blender -b -P girl.py -- 姿勢 裝備0-5 輸出.png 闊度 samples threads [icon]
 # 姿勢：idle atk hurt win jump；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
+# 裝備 6 = 擂台裝（拳套、頭帶、腰帶），姿勢加 fidle fpunch fkick forb
 # 裝備：1 劍 2 +盾 3 +盔甲 4 +頭盔 5 +披風；加 icon = 只影最新嗰件裝備
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P")+1])))
 from kit import *
 a=sys.argv[sys.argv.index("--")+1:]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]),a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
-g=GEAR>0; base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
+KF=GEAR==6; GEAR=0 if KF else GEAR; g=GEAR>0; base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
 P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g else (.84,-.42,.86),lf=(.05,0),rf=(-.06,0),mouth="smile",eye="dot",z=0,sd=(.28,-.12,1)),
     "atk": dict(yaw=40,lean=4,roll=9,L=(-.84,-.30,.95),R=(1.0,-.62,1.28),lf=(-.34,.05),rf=(.36,.04),mouth="open",eye="fight",z=.04,sd=(.42,-.55,.72)),
     "hurt":dict(yaw=20,lean=-4,roll=-11,L=(-.98,-.30,1.22),R=(1.0,-.25,1.25),lf=(.20,.16),rf=(-.05,0),mouth="ouch",eye="ouch",z=.02,sd=(.75,-.1,.7)),
     "win": dict(yaw=8,lean=0,roll=4,L=(-1.0,-.34,1.40) if GEAR>1 else (-1.14,-.52,1.60),R=(1.16,-.52,1.52),lf=(.05,.16),rf=(0,.02),mouth="open",eye="happy",z=.10,sd=(.50,-.25,1)),
     "jump":dict(yaw=52,lean=6,roll=0,L=(-1.0,-.35,1.52) if GEAR<2 else (-.95,-.5,1.22),R=(1.02,-.45,1.62),lf=(.42,.24),rf=(-.40,.30),mouth="open",eye="dot",z=.06,sd=(.45,-.45,.9)),
+    "fidle":dict(yaw=40,lean=3,roll=2,L=(-.60,-.80,1.20),R=(.66,-.66,1.06),lf=(.24,0),rf=(-.24,0),mouth="smile",eye="fight",z=0),
+    "fpunch":dict(yaw=54,lean=9,roll=4,L=(-.66,-.42,1.12),R=(.34,-1.38,1.26),lf=(.40,.02),rf=(-.44,.05),mouth="open",eye="fight",z=0),
+    "fkick":dict(yaw=60,lean=-9,roll=0,L=(-.74,-.46,1.24),R=(.86,-.20,1.12),lf=(1.08,.66),rf=(-.04,0),mouth="open",eye="fight",z=.10),
+    "forb":dict(yaw=52,lean=7,roll=0,L=(-.30,-1.18,1.16),R=(.36,-1.18,1.16),lf=(.36,.02),rf=(-.40,.04),mouth="open",eye="fight",z=0),
     "run": dict(yaw=60,lean=9,roll=0,mouth="smile",eye="dot",sd=(.25,-1.0,.85)),
     "back":dict(yaw=180,lean=0,roll=0,mouth="smile",eye="dot",sd=(.3,-.1,1)) }[base]
 if base in("run","back"):   # 腳：着地向後掃，離地向前提；手腳相反
@@ -125,9 +130,17 @@ for k,sx in (("L",-1),("R",1)):
     ball(h,(.145,.14,.145),SKIN); up=Vector((-sx,-.35,.35)).normalized(); up=(up-d*up.dot(d)).normalized(); tube([h+up*.08,h+up*.17+d*.04],.05,SKIN); ball(h+up*.17+d*.04,(.05,)*3,SKIN,seg=24)
     fy,fz=P["lf" if k=="L" else "rf"]; an=Vector((sx*.235,-fy,.27+fz)); hip=Vector((sx*.225,.02,.56)); kn=(hip+an)/2+Vector((sx*.02,-.07-abs(fy)*.18,.02))
     limb([hip,kn,an],.215,.19,JEAN); e=(an-kn).normalized(); tube([an-e*.05,an+e*.02],.205,CUFF)
-    pit=Matrix.Rotation(rad(-34 if fy<-.2 else (24 if fy>.2 else 0)),3,"X"); eu=pit.to_euler()
+    pit=Matrix.Rotation(rad(62 if base=='fkick' and fy>1 else -34 if fy<-.2 else (24 if fy>.2 else 0)),3,"X"); eu=pit.to_euler()
     ball(an+pit@Vector((0,-.10,-.115)),(.185,.285,.135),SHOE,eu); ball(an+pit@Vector((0,-.10,-.205)),(.195,.30,.062),SOLE,eu); ball(an+pit@Vector((0,-.27,-.13)),(.15,.125,.105),SOLE,eu)
     for q in (-.13,-.06): tube([an+pit@Vector((-.075,q-.02,.0+q*.25+.005)),an+pit@Vector((.075,q-.02,.0+q*.25+.005))],.018,SOLE)
+if KF:   # 擂台裝
+    GL=mat("gl","#f0283a",rough=.22,coat=.8); BELT=mat("belt","#26222e",rough=.6)
+    for k,sx in (("L",-1),("R",1)):
+        h=Vector(P[k]); s0=Vector((sx*.37,.02,1.18)); d=(h-(s0+h)/2-Vector((sx*.12,.02,-.14))).normalized(); ball(h+d*.07,(.25,.25,.24),GL); up=Vector((-sx,-.35,.35)).normalized(); up=(up-d*up.dot(d)).normalized(); ball(h+up*.17+d*.06,(.11,.11,.12),GL,seg=32); tube([h-d*.19,h-d*.09],.185,SOLE)
+    tube([J(math.tau*i/24,.70,.02) for i in range(24)],.05,BELT,True); ball(J(0,.70,.08),(.09,.06,.08),BELT); [tube([J(0,.70,.09),J(sx*.18,.56,.13),J(sx*.30,.40,.12)],.045,BELT) for sx in (-1,1)]
+    BR=Vector((hood.x*1.012,hood.y*1.02,hood.z*1.012)); pt=lambda i:Vector((math.sin(math.tau*i/32)*BR.x*.80,-math.cos(math.tau*i/32)*BR.y*.80+.05,BR.z*.62-math.cos(math.tau*i/32)*.02))
+    v=[pt(i)*q+Vector((0,0,dz)) for q,dz in ((1.0,-.10),(1.045,-.09),(1.0,.10),(.93,.115)) for i in range(32)]; tohead(mesh("hb",v,[(j*32+i,j*32+(i+1)%32,(j+1)*32+(i+1)%32,(j+1)*32+i) for j in range(3) for i in range(32)],RED,1)); tohead(ball(pt(0)*1.04,(.10,.03,.10),SOLE)); tohead(ball(pt(0)*1.055,(.055,.03,.055),GOLD))
+    [tohead(tube([pt(16)*1.03,pt(16)+Vector((a_,.25,-.12)),pt(16)+Vector((a_*2,.55,-.05+b_))],.055,RED,rads=[.8,1.1,.7])) for a_,b_ in ((-.1,-.3),(-.22,.05))]
 NEW={}; mark=lambda: set(bpy.data.objects)
 m0=mark()
 if GEAR>=1:

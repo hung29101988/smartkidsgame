@@ -156,8 +156,10 @@
   #flag svg { width:100%; height:100%; overflow:visible; }
 
   /* 城堡 */
-  #castle { position:absolute; left:160%; bottom:18%; width:40vmin; height:42%; z-index:12; }
-  #castle svg { width:100%; height:100%; overflow:visible; }
+  #castle { position:absolute; left:160%; bottom:17%; width:36vmin; height:72vmin; z-index:12; }
+  .c3 { position:relative; width:100%; height:100%; }
+  .c3 img { position:absolute; inset:0; width:100%; height:100%; } .c3 .open { opacity:0; }
+  #castleDoor { position:absolute; left:36%; width:26%; bottom:2.6%; height:21%; }
 
   /* 寶箱 */
   #chest { position:absolute; left:calc(20% + 30vmin); bottom:18%; width:18vmin; height:17vmin; z-index:19; display:none; }
@@ -328,31 +330,8 @@ function flagSVG(){
 
 /* ================= 寶箱 ================= */
 /* ================= 城堡 ================= */
-function castleSVG(){
-  return `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYEnd meet">
-    <defs><linearGradient id="cst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6dc"/><stop offset="1" stop-color="#9fa8b0"/></linearGradient></defs>
-    <rect x="10" y="40" width="100" height="86" fill="url(#cst)" stroke="#7d8590" stroke-width="2"/>
-    <!-- 城垛 -->
-    <g fill="url(#cst)" stroke="#7d8590" stroke-width="2">
-      <rect x="8" y="30" width="12" height="14"/><rect x="28" y="30" width="12" height="14"/><rect x="48" y="30" width="12" height="14"/><rect x="68" y="30" width="12" height="14"/><rect x="88" y="30" width="12" height="14"/><rect x="100" y="30" width="12" height="14"/>
-    </g>
-    <!-- 兩側塔 -->
-    <rect x="0" y="20" width="22" height="106" fill="url(#cst)" stroke="#7d8590" stroke-width="2"/>
-    <rect x="98" y="20" width="22" height="106" fill="url(#cst)" stroke="#7d8590" stroke-width="2"/>
-    <path d="M-2 20 L11 4 L24 20 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/>
-    <path d="M96 20 L109 4 L122 20 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/>
-    <!-- 門洞（深色，開門後見到）-->
-    <path d="M47 126 L47 80 Q60 67 73 80 L73 126 Z" fill="#1c140b"/>
-    <!-- 木門（可開）-->
-    <g id="castleDoor" style="transform-box:fill-box;transform-origin:left center;">
-      <path d="M47 126 L47 80 Q60 67 73 80 L73 126 Z" fill="#6b4423" stroke="#4a2f17" stroke-width="2"/>
-      <path d="M60 80 L60 126 M50 90 Q60 82 70 90 M50 104 L70 104" stroke="#4a2f17" stroke-width="1.5" fill="none"/>
-      <circle cx="68" cy="103" r="1.8" fill="#e8b93c"/>
-    </g>
-    <!-- 窗 -->
-    <rect x="6" y="44" width="10" height="16" rx="5" fill="#3a5168"/><rect x="104" y="44" width="10" height="16" rx="5" fill="#3a5168"/>
-  </svg>`;
-}
+// 3D 城堡：關門、開門兩張疊埋；#castleDoor 係門口位置，畀女仔對準行入去
+function castleHTML(){ return `<div class="c3">`+["castle5","castleopen"].map((n,k)=>`<img class="${k?"open":""}" src="../../assets/art/3d/${n}.webp?v=2" alt="">`).join("")+`<i id="castleDoor"></i></div>`; }
 
 /* ================= 聲音 ================= */
 let actx=null;
@@ -599,7 +578,7 @@ function centerXof(el){ const r=el.getBoundingClientRect(); return r.left+r.widt
 async function flagpoleSequence(){
   const girl=$("girl"), flag=$("flag"), castle=$("castle");
   flag.innerHTML=flagSVG(); flag.style.transition="none"; flag.style.left="120%";
-  castle.innerHTML=castleSVG(); castle.style.transition="none"; castle.style.left="150%";
+  castle.innerHTML=castleHTML(); castle.style.transition="none"; castle.style.left="150%";
   void flag.offsetWidth;
   // 行到旗桿（旗桿同城堡一齊捲入）
   worldScroll(true);
@@ -642,7 +621,7 @@ async function flagpoleSequence(){
   const dr=door.getBoundingClientRect();
   const doorCx=dr.left+dr.width/2, doorBottom=dr.bottom, doorH=dr.height;
   // 城堡先開門
-  door.animate([{transform:"scaleX(1)"},{transform:"scaleX(.08)"}],{duration:550,easing:"ease-in-out",fill:"forwards"});
+  castle.querySelector(".open").animate([{opacity:0},{opacity:1}],{duration:380,easing:"ease-out",fill:"forwards"});
   sfx.stomp();
   await wait(700);
   // 女仔轉背向，用基準位置(gb)計縮放令啱啱細過道門、鞋底貼門底、對準門口中心
