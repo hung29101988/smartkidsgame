@@ -1,15 +1,23 @@
 # 熊仔耳連帽外套女仔（3D）。用法：Blender -b -P girl.py -- 姿勢 裝備0-5 輸出.png 闊度 samples threads [icon]
+# 姿勢：idle atk hurt win jump；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
 # 裝備：1 劍 2 +盾 3 +盔甲 4 +頭盔 5 +披風；加 icon = 只影最新嗰件裝備
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P")+1])))
 from kit import *
 a=sys.argv[sys.argv.index("--")+1:]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]),a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
-g=GEAR>0
+g=GEAR>0; base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
 P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g else (.84,-.42,.86),lf=(.05,0),rf=(-.06,0),mouth="smile",eye="dot",z=0,sd=(.28,-.12,1)),
     "atk": dict(yaw=40,lean=4,roll=9,L=(-.84,-.30,.95),R=(1.0,-.62,1.28),lf=(-.34,.05),rf=(.36,.04),mouth="open",eye="fight",z=.04,sd=(.42,-.55,.72)),
     "hurt":dict(yaw=20,lean=-4,roll=-11,L=(-.98,-.30,1.22),R=(1.0,-.25,1.25),lf=(.20,.16),rf=(-.05,0),mouth="ouch",eye="ouch",z=.02,sd=(.75,-.1,.7)),
     "win": dict(yaw=8,lean=0,roll=4,L=(-1.0,-.34,1.40) if GEAR>1 else (-1.14,-.52,1.60),R=(1.16,-.52,1.52),lf=(.05,.16),rf=(0,.02),mouth="open",eye="happy",z=.10,sd=(.50,-.25,1)),
-    "run": dict(yaw=60,lean=12,roll=0,L=(-.80,.46,.98),R=(.62,-.72,1.18),lf=(.62,.30),rf=(-.88,.40),mouth="open",eye="dot",z=.08,sd=(.3,-.1,1)) }[pose]
+    "jump":dict(yaw=52,lean=6,roll=0,L=(-1.0,-.35,1.52) if GEAR<2 else (-.95,-.5,1.22),R=(1.02,-.45,1.62),lf=(.42,.24),rf=(-.40,.30),mouth="open",eye="dot",z=.06,sd=(.45,-.45,.9)),
+    "run": dict(yaw=60,lean=9,roll=0,mouth="smile",eye="dot",sd=(.25,-1.0,.85)),
+    "back":dict(yaw=180,lean=0,roll=0,mouth="smile",eye="dot",sd=(.3,-.1,1)) }[base]
+if base in("run","back"):   # 腳：着地向後掃，離地向前提；手腳相反
+    n_=8 if base=="run" else 4; ph=math.tau*FR_/n_; k=1 if base=="run" else .55
+    def leg(t): c,s_=math.cos(t),math.sin(t); return (.56*k*c,.04+(.40*k*max(0,-s_))+.10*k*max(0,-c))
+    def hand(t,sx,held): c=math.cos(t); a_=.35 if held else 1; return (sx*(.80 if not held else .84),(-.12 if held else -.08)-.55*k*c*a_,1.02+.16*k*abs(c)*a_)
+    P.update(lf=leg(ph),rf=leg(ph+math.pi),L=hand(ph+math.pi,-1,GEAR>1),R=hand(ph,1,GEAR>0),z=.03+.09*k*abs(math.sin(ph)))
 FURM=mat("fur","#cb9058",rough=.85,sss=.1,coat=0,col2="#dba66e",z0=0,z1=2.6); EAR=mat("ear","#a5684a",rough=.75,coat=0); INNER=mat("inner","#f7dfbd",rough=.6,sss=.1,coat=0); INNER2=mat("inner2","#e6b98f",rough=.6,coat=0)
 RIM=mat("rim","#a06a40",rough=.75,coat=0); SKIN=mat("skin","#ffdcb8",rough=.45,sss=.18,coat=.08); HAIR=mat("hair","#2f1b14",rough=.34,coat=.35); HAIRL=mat("hairl","#54332a",rough=.4); EYE=mat("eyeb","#1c0f0c",rough=.06,coat=1); SHINE=mat("shine","#ffffff",emit=1.6)
 BLUSH=mat("blush","#ff9d92",rough=.6,coat=0); NOSE=mat("nose","#e2625c",rough=.3); LINE=mat("line","#4a2418",rough=.5); MOUTH=mat("mouth","#8c1f33",rough=.5); TONGUE=mat("tongue","#ff7d92",rough=.35)
@@ -160,9 +168,9 @@ if GEAR>=4:   # 頭盔：扣喺帽上面，熊仔耳照露出嚟
     for i in range(9): q=30-i*11; b=E(rad(abs(q)),-math.pi/2 if q>=0 else math.pi/2,1.0); w=.17+.05*math.sin(math.pi*i/8); tohead(ball(b*(1+.105),(.085,.13,w),RED,((T@Vector((0,0,1))).angle(b.normalized())*(1 if q>=0 else -1)+rad(TL),0,0),32))
 NEW[4]=mark()-m0; m0=mark()
 if GEAR>=5:   # 披風
-    n,k=60,20; v=[]; f=[]; back=.55 if pose in("atk","run") else .12
+    n,k=60,20; v=[]; f=[]; back=.55 if base in("atk","run","jump") else .12
     for j in range(k+1):
-        e=j/k; z=1.33-1.12*e
+        e=j/k; z=1.33-(.86 if base=='back' else 1.12)*e
         for i in range(n+1):
             t=i/n; an=rad(62+236*t); rr=.43+(.62)*e**.8; fold=.055*e*math.sin(t*math.tau*5.5); v.append(Vector((math.sin(an)*(rr+fold),-math.cos(an)*(rr*.8+fold)+.03+back*e*e,z+.05*e*math.cos(t*math.tau*5.5))))
     for j in range(k):
@@ -170,7 +178,7 @@ if GEAR>=5:   # 披風
     mesh("cape",v,f,RED,1).modifiers.new("t","SOLIDIFY").thickness=.03
     for sx in (-1,1): ball((sx*.36,-.24,1.33),(.075,.06,.075),GOLD)
 NEW[5]=mark()-m0
-head.rotation_euler=(0,rad(P["roll"]*1.5),rad(-P["yaw"]*.28)); root.rotation_euler=(rad(P["lean"]),rad(P["roll"]),rad(P["yaw"])); root.location=(0,0,bz)
+head.rotation_euler=(0,rad(P["roll"]*1.5),rad(0 if base=="back" else -P["yaw"]*.28)); root.rotation_euler=(rad(P["lean"]),rad(P["roll"]),rad(P["yaw"])); root.location=(0,0,bz)
 def area(loc,e,sz,col,tgt=(0,0,1.7)): l=bpy.data.lights.new("l","AREA"); l.energy=e; l.size=sz; l.color=col; o=bpy.data.objects.new("l",l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); sc.collection.objects.link(o)
 area((-3.4,-5,5.6),390,3,(1,.96,.9)); area((4.4,-4,2.4),150,4,(.86,.92,1)); area((2.8,3.6,5),480,2,(1,.93,.8)); area((-3.8,2.8,3.4),300,2,(1,.9,.75))
 w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.85,.92,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.55

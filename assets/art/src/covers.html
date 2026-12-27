@@ -4,7 +4,7 @@ let W=960,H=720,BG=false; const ZH="'Baloo 2','Chiron GoRound TC'";
 const VB={em2:"-10 -30 120 140",em3:"-10 -26 120 136",em1:"-10 -10 124 120",chest:"-4 -18 118 112",hero2:"-14 -10 128 120",hero5:"-14 -14 128 124",castle:"-6 -10 112 182"};
 const cache={}; let LOGO=null; const LOGOS={};
 async function part(n){ if(cache[n]) return cache[n]; let src;
-  if(/\.(jpg|png)$/.test(n)) src=n; else { let t=await (await fetch("art/"+n+".svg")).text(); const vb=(VB[n]||t.match(/viewBox="([^"]+)"/)[1]); const [,,w,h]=vb.split(" ").map(Number);
+  if(/\.(jpg|png|webp)$/.test(n)) src=n.endsWith("webp")?"3d/cover/"+n:n; else { let t=await (await fetch("art/"+n+".svg")).text(); const vb=(VB[n]||t.match(/viewBox="([^"]+)"/)[1]); const [,,w,h]=vb.split(" ").map(Number);
     t=t.replace(/<svg[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w*8}" height="${h*8}">`).replace(/<ellipse[^>]*fill="rgba\(0,0,0,\.1[0-9]*\)"[^>]*\/>/g,""); src=URL.createObjectURL(new Blob([t],{type:"image/svg+xml"})); }
   const i=new Image(); i.src=src; await i.decode(); return cache[n]=i; }
 function canvas(w,h){ const c=document.createElement("canvas"); c.width=w; c.height=h; return c; }
@@ -36,12 +36,12 @@ function vignette(g,c="20,20,70"){ const r=g.createRadialGradient(W/2,H/2,H*.5,W
 async function photo(g,n,ch,x,y,s,rot){ const im=await part(n); g.save(); g.translate(x,y); g.rotate(rot*Math.PI/180); g.shadowColor="rgba(20,20,60,.4)"; g.shadowBlur=22; g.shadowOffsetY=12; g.fillStyle="#fff"; g.beginPath(); g.roundRect(-s/2,-s*.6,s,s*1.2,s*.1); g.fill(); g.shadowColor="transparent"; const q=s*.88; if(!ch){ g.save(); g.beginPath(); g.roundRect(-q/2,-s*.54,q,s*1.08,s*.07); g.clip(); const k=s*1.08; g.drawImage(im,-k/2,-s*.54,k,k); g.restore(); } else { const l=g.createLinearGradient(0,-s/2,0,s/2); l.addColorStop(0,"#fff6da"); l.addColorStop(1,"#ffe3a3"); g.fillStyle=l; g.beginPath(); g.roundRect(-q/2,-s*.54,q,s*1.08,s*.07); g.fill(); g.font=`900 ${s*.72}px ${ZH}`; g.textAlign="center"; g.textBaseline="middle"; const m=g.measureText(ch); g.fillStyle="#d8432f"; g.fillText(ch,0,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2); } g.restore(); }
 const COVERS={
  async literacy(g){ sky(g,"#e9fbff","#6fd0ff","#1f8fec"); rays(g,.4); cloud(g,130,300,1); cloud(g,850,270,1.1); hill(g,500,26,.6,"#a5e86a","#4db84a"); tree(g,70,540,1.2); tree(g,905,530,1.3); hill(g,590,20,3.4,"#7fd94f","#2f9f43");
-   tile(g,"火",432,350,98,"#ff7a59","#c23a20",-12); tile(g,"山",512,452,88,"#46b8ff","#1868c4",9); tile(g,"水",455,560,80,"#b07cff","#6a35c9",5);
-   await put(g,"hero2",225,690,400); await put(g,"lm1x",735,690,350); spark(g,345,300,26); spark(g,620,330,20); spark(g,590,620,16); title(g,"識字小戰士",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1c4fa8"}); vignette(g,"0,60,140"); },
+   tile(g,"火",432,350,98,"#ff7a59","#c23a20",-12); tile(g,"山",505,440,88,"#46b8ff","#1868c4",9); tile(g,"水",500,572,80,"#b07cff","#6a35c9",5);
+   await put(g,"hero.webp",222,695,430); await put(g,"foe.webp",765,690,350); spark(g,345,300,26); spark(g,620,330,20); spark(g,590,620,16); title(g,"識字小戰士",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1c4fa8"}); vignette(g,"0,60,140"); },
  async math(g){ sky(g,"#fffbe0","#ffcf5a","#ff8a2b"); rays(g,.5); cloud(g,150,290,.9,.9); cloud(g,840,310,1,.9); hill(g,510,30,2.2,"#ffd98a","#f0a94b"); hill(g,600,16,.2,"#8fdc55","#3aa548");
    for(const [x,y,r] of [[375,345,28],[455,300,31],[545,300,31],[625,345,28]]) coin(g,x,y,r);
-   tile(g,"3",420,440,96,"#4fb4ff","#1b63c0",-8); tile(g,"＋",512,455,78,"#ffc02e","#d07c00",4); tile(g,"2",600,440,96,"#ff6f91","#c22f57",8);
-   await put(g,"run",215,640,380,{rot:-6}); await put(g,"mm0",770,690,320); await put(g,"chest",500,695,170); spark(g,700,340,22); spark(g,120,420,20); title(g,"加減大冒險",200,158,{a:"#ff8a3d",b:"#f4511e",edge:"#a82c08",dark:"#6b2a10"}); vignette(g,"150,40,0"); },
+   tile(g,"3",432,425,96,"#4fb4ff","#1b63c0",-8); tile(g,"＋",520,440,78,"#ffc02e","#d07c00",4); tile(g,"2",606,425,96,"#ff6f91","#c22f57",8);
+   await put(g,"run.webp",190,665,395); await put(g,"green.webp",775,690,350); await put(g,"chest.webp",500,700,190); spark(g,700,340,22); spark(g,120,420,20); title(g,"加減大冒險",200,158,{a:"#ff8a3d",b:"#f4511e",edge:"#a82c08",dark:"#6b2a10"}); vignette(g,"150,40,0"); },
  async english(g){ sky(g,"#ffd76a","#f0456a","#6a1b9a"); rays(g,.38); g.save(); g.globalAlpha=.5; for(let i=0;i<24;i++){ g.fillStyle=["#fff3a0","#ff9ec4","#a9d8ff"][i%3]; g.beginPath(); g.arc((i*173)%W,250+(i*97)%230,5+i%7,0,7); g.fill(); } g.restore(); hill(g,585,8,1,"#9a4be0","#4b1f8f");
    tile(g,"A",392,350,92,"#ff7a59","#b8321c",-10); tile(g,"B",490,330,92,"#ffc02e","#c97a00",3); tile(g,"C",588,350,92,"#4bc56b","#1c7f3c",10);
    await put(g,"em3",735,695,390); await put(g,"kungfu",240,695,410); await put(g,"orb",478,575,165,{shadow:0,line:0}); spark(g,560,480,30); spark(g,395,600,22); spark(g,480,440,18); title(g,"英文大擂台",200,158,{a:"#fff27a",b:"#ffb81f",edge:"#d97800",dark:"#5b0f4a"}); vignette(g,"50,0,80"); },
