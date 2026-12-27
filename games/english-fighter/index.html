@@ -60,7 +60,8 @@
     padding:11vmin 2vmin 0; gap:1.4vmin; }
   .portrait { width:13vmin; height:13vmin; flex:0 0 auto; border-radius:2vmin;
     border:.6vmin solid #fff; background:#1d1730; overflow:hidden; box-shadow:0 .6vmin 0 rgba(0,0,0,.4); }
-  .portrait svg { width:100%; height:100%; }
+  .portrait img { width:176%; height:176%; max-width:none; margin:-19% 0 0 -42%; }
+  #oppPortrait img { width:138%; height:138%; margin:-22% 0 0 -20%; }
   .hpcol { flex:1; display:flex; flex-direction:column; gap:.6vmin; padding-top:.6vmin; }
   .hpname { font-size:3vmin; font-weight:900; color:#fff; letter-spacing:.3vmin; line-height:1; }
   .hpcol.right .hpname { text-align:right; }
@@ -116,12 +117,16 @@
 
   #arena > .kfStreak { position:absolute; left:50%; top:21.4vmin; transform:translateX(-50%); z-index:12; }
 
-  .fighter { position:absolute; bottom:22%; }
-  #plyBox { left:7%; }
-  #oppBox { right:7%; }
-  .fighter svg { width:100%; height:100%; overflow:visible; }
-  #plySprite { width:32vmin; height:36vmin; }
-  #oppSprite { width:28vmin; height:28vmin; }
+  .fighter { position:absolute; bottom:15%; }
+  #plyBox { left:-4vmin; }
+  #oppBox { right:1%; }
+  /* 圖四邊留白畀出拳踢腳，所以腳底喺圖底對上 12% */
+  .fighter > div { position:relative; }
+  .fighter img { position:absolute; left:50%; bottom:-12%; width:100%; height:100%; margin-left:-50%; visibility:hidden; filter:drop-shadow(0 .8vmin .4vmin rgba(0,0,0,.28)); }
+  .fighter img.on { visibility:visible; }
+  #plyBox #plySprite { width:49vmin; height:49vmin; }
+  #oppSprite { width:44vmin; height:44vmin; } #oppSprite.big { width:50vmin; height:50vmin; }
+  #arena .kfScene i img { height:100%; width:auto; }
   .idle { animation:bobI 1.8s ease-in-out infinite; }
   @keyframes bobI { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1.4vmin)} }
   /* 攻擊動作 */
@@ -134,7 +139,7 @@
   .lungeL { animation:lungeL .5s ease; }
   @keyframes lungeL { 30%{ transform:translate(-9vmin,0) scale(1.05) } 100%{ transform:none } }
   .hurt { animation:hurt .5s ease; }
-  @keyframes hurt { 0%,100%{transform:translateX(0);filter:none} 20%,60%{transform:translateX(-2.5vmin);filter:brightness(1.8) saturate(.3)} 40%,80%{transform:translateX(2.5vmin);filter:brightness(1.8) saturate(.3)} }
+  @keyframes hurt { 0%,100%{transform:translateX(0);filter:none} 20%,60%{transform:translateX(-2.5vmin);filter:brightness(1.3)} 40%,80%{transform:translateX(2.5vmin);filter:brightness(1.3)} }
   .faint { animation:faint 1s ease forwards; }
   @keyframes faint { to{ transform:translateY(12vmin) rotate(14deg); opacity:0 } }
 
@@ -148,6 +153,7 @@
   #bubble.show { transform:translate(-50%,-50%) scale(1); }
   #bubbleIcon { font-size:18vmin; line-height:1; pointer-events:none; }
   #bubbleIcon .icn { width:1.1em; height:1em; vertical-align:middle; }
+  #bubbleIcon .w3 { width:1.35em; height:1.25em; object-fit:contain; } .fx .w3 { width:1.3em; height:1.3em; object-fit:contain; }
   #speakBtn { border:none; background:#ffe9b3; border-radius:50%; width:5.5vmin; height:5.5vmin;
     font-size:3vmin; cursor:pointer; box-shadow:0 .5vmin 0 #d8b96a; align-self:flex-end; pointer-events:none; }
 
@@ -173,10 +179,10 @@
   .endStars { font-size:7vmin; letter-spacing:1vmin; min-height:8vmin; }
   .endScore { font-size:7vmin; font-weight:900; color:#4a3a26; background:rgba(255,255,255,.85);
     border-radius:4vmin; padding:1vmin 5vmin; box-shadow:0 1vmin 0 rgba(0,0,0,.12); }
-  #learnedWords { display:flex; flex-wrap:wrap; justify-content:center; gap:1.4vmin; max-width:90vmin; max-height:30vmin; overflow-y:auto; }
+  #learnedWords { flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:1.4vmin; max-width:120vmin; max-height:28vmin; overflow-y:auto; }
   .learnedChip { background:#fff; border-radius:3vmin; padding:.8vmin 2vmin; font-size:4.4vmin; font-weight:800; color:#4a3a26;
     box-shadow:0 .6vmin 0 rgba(0,0,0,.1); text-transform:lowercase; display:flex; align-items:center; gap:1vmin; }
-  .learnedChip .icn { width:1.3em; height:1em; }
+  .learnedChip .icn { width:1.3em; height:1em; } .learnedChip .w3 { width:1.7em; height:1.6em; object-fit:contain; }
   .endBtn { border:none; cursor:pointer; font-size:8vmin; line-height:1; width:19vmin; height:19vmin; border-radius:50%;
     background:radial-gradient(circle at 35% 30%,#8be78b,#2eaf5a); color:#fff;
     box-shadow:0 1.2vmin 0 #1d7c3d; animation:pulse 1.2s ease-in-out infinite; }
@@ -279,22 +285,28 @@ function colorIcon(c){
 const COL = { red:"#e23b3b", blue:"#3f7fd0", green:"#3fb44a", yellow:"#f5c518", pink:"#ff8fb5" };
 const ENERGY_ORB = `<svg viewBox="0 0 100 100" style="width:13vmin;height:13vmin;overflow:visible"><defs><radialGradient id="eorb" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9fe4ff"/><stop offset="1" stop-color="#2c8fd6"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(159,228,255,.45)" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="url(#eorb)"/><ellipse cx="40" cy="36" rx="11" ry="7" fill="rgba(255,255,255,.7)"/></svg>`;
 
+/* ================= 3D 圖（assets/art/3d；Blender 原稿喺 assets/art/src/3d）================= */
+const D3="../../assets/art/3d/", V3=".webp?v=2";
+const pic=(n,c)=>`<img data-n="${n}" class="${c||""}" src="${D3+n+V3}" alt="" draggable="false">`;
+const warmed={}, warm=ns=>ns.forEach(n=>{ if(!warmed[n]){ const i=warmed[n]=new Image(); i.src=D3+n+V3; } });
+const W3=w=>pic("w-"+w,"icn w3");
+
 /* ================= 字庫（英文）：16 個主題，每盤隨機抽 4 關 ================= */
 const BANK = [
   { hp:5, name:"顏色", pool:[["red",colorIcon(COL.red)],["blue",colorIcon(COL.blue)],["green",colorIcon(COL.green)],["yellow",colorIcon(COL.yellow)],["pink",colorIcon(COL.pink)]] },
-  { hp:5, name:"動物", pool:[["dog","🐶"],["cat","🐱"],["bird","🐦"],["sheep","🐑"],["fish","🐟"]] },
+  { hp:5, name:"動物", pool:[["dog",W3("dog")],["cat",W3("cat")],["bird",W3("bird")],["sheep",W3("sheep")],["fish",W3("fish")]] },
   { hp:4, name:"身體", pool:[["eyes","👀"],["nose","👃"],["mouth","👄"],["hands","✋"]] },
   { hp:4, name:"家人", pool:[["mother","👩"],["father","👨"],["brother","👦"],["sister","👧"]] },
-  { hp:5, name:"食物", pool:[["apple","🍎"],["banana","🍌"],["egg","🥚"],["milk","🥛"],["cake","🍰"]] },
-  { hp:5, name:"動物2", pool:[["pig","🐷"],["cow","🐮"],["duck","🦆"],["rabbit","🐰"],["bear","🐻"]] },
+  { hp:5, name:"食物", pool:[["apple",W3("apple")],["banana",W3("banana")],["egg","🥚"],["milk","🥛"],["cake","🍰"]] },
+  { hp:5, name:"動物2", pool:[["pig",W3("pig")],["cow",W3("cow")],["duck",W3("duck")],["rabbit",W3("rabbit")],["bear",W3("bear")]] },
   { hp:5, name:"交通", pool:[["car","🚗"],["bus","🚌"],["boat","⛵"],["plane","✈️"],["train","🚂"]] },
   { hp:5, name:"大自然", pool:[["sun","☀️"],["moon","🌙"],["star","⭐"],["tree","🌳"],["flower","🌸"]] },
   { hp:5, name:"數字", pool:[["one","1️⃣"],["two","2️⃣"],["three","3️⃣"],["four","4️⃣"],["five","5️⃣"]] },
-  { hp:5, name:"動物園", pool:[["lion","🦁"],["tiger","🐯"],["elephant","🐘"],["monkey","🐵"],["horse","🐴"]] },
-  { hp:5, name:"水果", pool:[["orange","🍊"],["strawberry","🍓"],["watermelon","🍉"],["pear","🍐"],["peach","🍑"]] },
+  { hp:5, name:"動物園", pool:[["lion",W3("lion")],["tiger",W3("tiger")],["elephant",W3("elephant")],["monkey",W3("monkey")],["horse",W3("horse")]] },
+  { hp:5, name:"水果", pool:[["orange",W3("orange")],["strawberry",W3("strawberry")],["watermelon",W3("watermelon")],["pear",W3("pear")],["peach",W3("peach")]] },
   { hp:5, name:"衣服", pool:[["shirt","👕"],["dress","👗"],["hat","🧢"],["shoes","👟"],["socks","🧦"]] },
   { hp:5, name:"屋企", pool:[["bed","🛏️"],["chair","🪑"],["door","🚪"],["book","📖"],["cup","🥤"]] },
-  { hp:5, name:"小昆蟲", pool:[["bee","🐝"],["butterfly","🦋"],["frog","🐸"],["snail","🐌"],["ant","🐜"]] },
+  { hp:5, name:"小昆蟲", pool:[["bee",W3("bee")],["butterfly","🦋"],["frog",W3("frog")],["snail","🐌"],["ant","🐜"]] },
   { hp:5, name:"食物2", pool:[["bread","🍞"],["rice","🍚"],["ice cream","🍦"],["water","💧"],["juice","🧃"]] },
   { hp:5, name:"玩具", pool:[["ball","⚽"],["balloon","🎈"],["kite","🪁"],["drum","🥁"],["robot","🤖"]] },
 ];
@@ -303,120 +315,20 @@ const LEVELS_PER_GAME = 4;
 const WORD_ICON = {};
 BANK.forEach(l=>l.pool.forEach(([w,ic])=>{ WORD_ICON[w]=ic; }));
 
-/* ================= 功夫小女孩（側面，向右）================= */
-let _gid = 0;
-function girlSVG(){
-  const u="g"+(_gid++), skin="#ffd9b3", skinD="#e8ab7c", qi="#e23b3b", qiD="#a32424", gold="#ffd34d", goldD="#d9a82a", hair="#4a2f17";
-  return `<svg viewBox="0 0 100 128" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="${u}sk" cx="55%" cy="38%" r="68%"><stop offset="0" stop-color="#ffe8d4"/><stop offset="1" stop-color="${skin}"/></radialGradient>
-      <linearGradient id="${u}qi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25c5c"/><stop offset="1" stop-color="${qiD}"/></linearGradient>
-      <linearGradient id="${u}go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="${goldD}"/></linearGradient>
-    </defs>
-    <ellipse cx="52" cy="123" rx="26" ry="5" fill="rgba(0,0,0,.18)"/>
-    <!-- 後腳（後撐，腳同鞋一齊斜）-->
-    <g transform="rotate(-8 43 92)">
-      <rect x="38" y="84" width="9.5" height="29" rx="4.7" fill="${skinD}"/>
-      <path d="M33 110 q-4 1.4 -4 4.4 q0 3.4 4.4 3.4 l11 0 q3.4 0 3.4 -3.4 q0 -3 -4.8 -4.4 Z" fill="#2a2a2a"/>
-    </g>
-    <!-- 前腳（弓步在前）-->
-    <g transform="rotate(6 60 92)">
-      <rect x="55.5" y="84" width="9.5" height="30" rx="4.7" fill="${skin}"/>
-      <path d="M51 112 q-4 1.4 -4 4.4 q0 3.4 4.4 3.4 l13 0 q3.4 0 3.4 -3.4 q0 -3 -4.8 -4.4 Z" fill="#2a2a2a"/>
-      <ellipse cx="61" cy="115" rx="3.4" ry="1.3" fill="rgba(255,255,255,.4)"/>
-    </g>
-    <!-- 旗袍裙 -->
-    <path d="M36 60 Q52 55 68 60 L74 92 Q52 99 30 92 Z" fill="url(#${u}qi)" stroke="${qiD}" stroke-width="2.5"/>
-    <path d="M52 60 L52 95" stroke="${gold}" stroke-width="1.6"/>
-    <path d="M31 90 Q52 97 73 90 L74 92 Q52 99 30 92 Z" fill="${gold}" opacity=".9"/>
-    <!-- 後手（收拳）-->
-    <g><path d="M40 64 Q30 70 33 80" stroke="${skin}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="33" cy="81" r="5" fill="${skin}" stroke="${skinD}" stroke-width="1.2"/><rect x="29" y="76" width="8" height="4" rx="2" fill="url(#${u}go)"/></g>
-    <!-- 前手（出拳向前）-->
-    <path d="M60 62 Q74 60 84 56" stroke="${skin}" stroke-width="7.5" fill="none" stroke-linecap="round"/>
-    <circle cx="85" cy="55" r="6" fill="${skin}" stroke="${skinD}" stroke-width="1.3"/>
-    <rect x="76" y="59" width="9" height="4.5" rx="2.2" fill="url(#${u}go)" stroke="${goldD}" stroke-width="1"/>
-    <!-- 旗袍領 -->
-    <path d="M46 60 L58 60 L56 66 L48 66 Z" fill="url(#${u}qi)" stroke="${gold}" stroke-width="1.4"/>
-    <!-- 頭髮後 -->
-    <circle cx="47" cy="35" r="22" fill="${hair}"/>
-    <!-- 丸子頭（兩個）-->
-    <circle cx="34" cy="14" r="9" fill="${hair}" stroke="#3a2511" stroke-width="1.4"/>
-    <circle cx="60" cy="13" r="9" fill="${hair}" stroke="#3a2511" stroke-width="1.4"/>
-    <circle cx="34" cy="14" r="3.5" fill="${qi}"/><circle cx="60" cy="13" r="3.5" fill="${qi}"/>
-    <!-- 面 -->
-    <circle cx="54" cy="35" r="19.5" fill="url(#${u}sk)"/>
-    <path d="M72.5 34 q4.5 3 0 6" stroke="${skinD}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <!-- 瀏海 -->
-    <path d="M34 36 Q34 16 54 15 Q74 16 74 35 Q68 28 62 32 Q56 26 50 32 Q44 26 39 32 Q35 29 34 36 Z" fill="${hair}"/>
-    <!-- 眉（堅定）+ 眼 -->
-    <path d="M57 27 Q62 25.5 66 27.6" stroke="#3a2511" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-    <ellipse cx="62" cy="34.2" rx="4" ry="4.6" fill="#3a2a1a"/><circle cx="63.4" cy="32.4" r="1.4" fill="#fff"/>
-    <ellipse cx="58" cy="42.5" rx="4" ry="2.6" fill="#ff9cb0" opacity=".8"/>
-    <path d="M64 45 Q67.5 47.6 70.5 44.8" stroke="#c2502f" stroke-width="2" fill="none" stroke-linecap="round"/>
-  </svg>`;
-}
-// 正面頭像（功夫女仔）
-function girlPortrait(){
-  const u="gp"+(_gid++), hair="#4a2f17";
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect width="100" height="100" fill="#ffe1c4"/>
-    <circle cx="28" cy="22" r="11" fill="${hair}"/><circle cx="72" cy="22" r="11" fill="${hair}"/>
-    <circle cx="28" cy="22" r="4" fill="#e23b3b"/><circle cx="72" cy="22" r="4" fill="#e23b3b"/>
-    <path d="M22 60 Q22 26 50 26 Q78 26 78 60 L78 70 L22 70 Z" fill="${hair}"/>
-    <circle cx="50" cy="56" r="27" fill="#ffd9b3"/>
-    <path d="M27 50 Q27 30 50 30 Q73 30 73 50 Q64 42 56 46 Q50 40 44 46 Q36 42 27 50 Z" fill="${hair}"/>
-    <path d="M34 47 Q39 44 44 47 M56 47 Q61 44 66 47" stroke="#3a2511" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <circle cx="40" cy="56" r="4.6" fill="#3a2a1a"/><circle cx="60" cy="56" r="4.6" fill="#3a2a1a"/>
-    <circle cx="41.5" cy="54.4" r="1.6" fill="#fff"/><circle cx="61.5" cy="54.4" r="1.6" fill="#fff"/>
-    <ellipse cx="33" cy="64" rx="5.5" ry="3.5" fill="#ff9cb0" opacity=".8"/><ellipse cx="67" cy="64" rx="5.5" ry="3.5" fill="#ff9cb0" opacity=".8"/>
-    <path d="M44 68 Q50 73 56 68" stroke="#c2502f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  </svg>`;
-}
-
-/* ================= 怪獸（側面，向左）================= */
-const MVAR = [
-  { light:"#b9e598", body:"#8fd06e", dark:"#467431" },
-  { light:"#a3c8f3", body:"#6fa8e8", dark:"#33567e" },
-  { light:"#f9df80", body:"#f3c93f", dark:"#9a7a14" },
-  { light:"#f29090", body:"#e85f5f", dark:"#8e2626" },
-];
-function monsterSVG(i){
-  const v=MVAR[i%MVAR.length], u="m"+(_gid++), d=v.dark, P=[];
-  P.push(`<svg viewBox="-10 -10 120 120" xmlns="http://www.w3.org/2000/svg"><defs>`+
-    `<radialGradient id="${u}b" cx="36%" cy="28%" r="85%"><stop offset="0" stop-color="${v.light}"/><stop offset="1" stop-color="${v.body}"/></radialGradient>`+
-    `<radialGradient id="${u}i" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#ff7575"/><stop offset="1" stop-color="#940e1e"/></radialGradient></defs>`);
-  P.push(`<ellipse cx="50" cy="95" rx="32" ry="5" fill="rgba(0,0,0,.18)"/>`);
-  P.push(`<path d="M30 22 L18 0 L42 16 Z" fill="${d}"/><path d="M70 22 L82 0 L58 16 Z" fill="${d}"/>`);  // 角
-  P.push(`<ellipse cx="34" cy="88" rx="9" ry="6" fill="url(#${u}b)" stroke="${d}" stroke-width="2"/>`,`<ellipse cx="66" cy="88" rx="9" ry="6" fill="url(#${u}b)" stroke="${d}" stroke-width="2"/>`);
-  P.push(`<ellipse cx="50" cy="52" rx="38" ry="40" fill="url(#${u}b)" stroke="${d}" stroke-width="2.5"/>`);
-  P.push(`<ellipse cx="34" cy="26" rx="12" ry="6.5" fill="rgba(255,255,255,.22)" transform="rotate(-18 34 26)"/>`);
-  P.push(`<ellipse cx="50" cy="70" rx="20" ry="14" fill="${v.light}" opacity=".5"/>`);
-  // 面向左
-  P.push(`<path d="M20 36 L40 42" stroke="${d}" stroke-width="4.5" stroke-linecap="round"/>`);
-  P.push(`<circle cx="34" cy="48" r="11" fill="#fff" stroke="${d}" stroke-width="2"/>`);
-  P.push(`<circle cx="30" cy="49" r="5.5" fill="url(#${u}i)"/><circle cx="30" cy="49" r="2.4" fill="#160606"/><circle cx="31.6" cy="46.8" r="1.5" fill="#fff"/>`);
-  P.push(`<path d="M18 64 Q34 78 50 66 Q34 70 18 64 Z" fill="#5a1020" stroke="${d}" stroke-width="1.6"/>`);
-  P.push(`<path d="M24 65 L27 73 L31 65 Z" fill="#fff"/><path d="M38 66 L41 74 L45 66 Z" fill="#fff"/>`);
-  // 每關對手有件唔同嘅行頭
-  if(i%4===1) P.push(`<path d="M19 30 Q50 14 81 30 L82 39 Q50 24 18 39 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/><path d="M80 32 L98 24 L92 36 L100 44 L81 40 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/>`);
-  if(i%4===2) P.push(`<rect x="33" y="-16" width="34" height="30" rx="3" fill="#3a3355"/><rect x="33" y="3" width="34" height="7" fill="#ff6f91"/><rect x="22" y="11" width="56" height="7" rx="3.5" fill="#3a3355"/>`);
-  if(i%4===3) P.push(`<path d="M30 17 L25 -10 L39 3 L50 -15 L61 3 L75 -10 L70 17 Q50 9 30 17 Z" fill="#ffd34d" stroke="#d9a82a" stroke-width="2"/><circle cx="50" cy="4" r="3.4" fill="#e23b5b"/><circle cx="35" cy="7" r="2.4" fill="#4fb0e8"/><circle cx="65" cy="7" r="2.4" fill="#4fb0e8"/>`);
-  P.push(`</svg>`);
-  return P.join("");
-}
-function monsterPortrait(i){
-  const v=MVAR[i%MVAR.length], d=v.dark;
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect width="100" height="100" fill="#241d3a"/>
-    <path d="M30 24 L20 2 L44 18 Z" fill="${d}"/><path d="M70 24 L80 2 L56 18 Z" fill="${d}"/>
-    <circle cx="50" cy="54" r="34" fill="${v.body}" stroke="${d}" stroke-width="3"/>
-    <path d="M28 40 L44 46 M72 40 L56 46" stroke="${d}" stroke-width="4.5" stroke-linecap="round"/>
-    <circle cx="40" cy="52" r="9" fill="#fff" stroke="${d}" stroke-width="2"/><circle cx="60" cy="52" r="9" fill="#fff" stroke="${d}" stroke-width="2"/>
-    <circle cx="40" cy="53" r="4.4" fill="#b3001b"/><circle cx="60" cy="53" r="4.4" fill="#b3001b"/>
-    <path d="M34 70 Q50 82 66 70 Q50 75 34 70 Z" fill="#5a1020"/>
-    <path d="M40 71 L43 78 L47 71 Z" fill="#fff"/><path d="M53 71 L56 78 L60 71 Z" fill="#fff"/>
-  </svg>`;
-}
+/* ================= 角色（3D；所有姿勢疊埋，淨係顯示一張，換姿勢唔會閃）================= */
+const KUNG=["fidle","fpunch","fkick","forb","hurt","win"].map(p=>"k-"+p);
+const FOES=[{k:2,n:3},{k:3,n:4},{k:5,n:5},{k:6,n:5}];       // 四關對手：八爪魚、刺刺怪、龍牛、大王
+const foeOf=()=>FOES[state.level%4];
+const foePics=f=>{ const a=[]; for(let h=0;h<f.n;h++) a.push(`m${f.k}-idle-${h}`,`m${f.k}-attack-${h}`,`m${f.k}-hurt-${h+1}`); return a; };
+async function cast(box, names){
+  const t=document.createElement("template"); t.innerHTML=names.map(n=>pic(n)).join("");
+  const im=[...t.content.children]; await Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))), wait(4000)]);
+  im[0].classList.add("on"); box.replaceChildren(...im); }
+const show=(box,n)=>{ for(const i of box.children) i.classList.toggle("on",i.dataset.n===n); };
+let poseT={};
+function girlPose(p,ms){ clearTimeout(poseT.g); show($("plySprite"),"k-"+p); if(ms) poseT.g=setTimeout(()=>girlPose("fidle"),ms); }
+function foePose(p,ms){ clearTimeout(poseT.f); const f=foeOf(), h=Math.min(f.n-1,Math.max(0,Math.floor((1-state.oppHp/state.oppMaxHp)*f.n)));   // 越打越多膠布
+  show($("oppSprite"),`m${f.k}-${p}-${p==="hurt"?h+1:h}`); if(ms) poseT.f=setTimeout(()=>foePose("idle"),ms); }
 
 /* ================= 聲音 ================= */
 let actx=null;
@@ -482,7 +394,7 @@ function burstFx(centerEl, emoji, n=6){
 }
 
 /* 觀眾席：小動物打氣，打中就一齊跳 */
-const FANS = ["🐶","🐱","🐰","🐻","🐼","🐸","🐵","🐥","🐷","🦊"];
+const FANS = ["dog","cat","rabbit","bear","panda","frog","monkey","duck","pig","fox"];
 const combo = KidFun.streak($("arena"));
 const ROUND = ["one","two","three","four"];
 function fansCheer(){ document.querySelectorAll("#arena .kfScene i").forEach((f,i)=>f.animate([{marginBottom:"0"},{marginBottom:(4+i%3*1.5)+"vmin"},{marginBottom:"0"},{marginBottom:"2vmin"},{marginBottom:"0"}],{duration:760,delay:i%4*50})); }
@@ -493,18 +405,20 @@ async function startBattle(){
   state.queue=shuffle(lv.pool);
   showScreen("gameScreen");
   const arena=$("arena"); arena.classList.remove("stage0","stage1","stage2","stage3"); arena.classList.add("stage"+(state.level%4)); KidFun.backdrop(arena, BACKS[state.level%4], 70);
-  KidFun.scene(arena, arena.querySelector(".floor"), shuffle(FANS).map((f,i)=>[f, 5+i*10, 25.5, 9, "cheer"]));
+  KidFun.scene(arena, arena.querySelector(".floor"), shuffle(FANS).map((f,i)=>["", 5+i*10, 25.5, 11, "cheer"]));
+  const fans=shuffle(FANS); document.querySelectorAll("#arena .kfScene i").forEach((e,i)=>{ e.innerHTML=pic("w-"+fans[i]); });
   combo.miss();
   $("bubble").classList.remove("show");
   $("choices").classList.add("locked");
   document.querySelectorAll(".choice").forEach(b=>{ b.textContent=""; b.className="choice"; });
-  $("plyPortrait").innerHTML=girlPortrait();
-  $("oppPortrait").innerHTML=monsterPortrait(state.level);
+  $("plyPortrait").innerHTML=pic("k-fidle"); $("oppPortrait").innerHTML=pic(`m${foeOf().k}-idle-0`);
   renderHp();
   // 出場
   const opp=$("oppSprite"), ply=$("plySprite");
-  opp.innerHTML=monsterSVG(state.level); opp.parentElement.classList.remove("faint");
-  ply.innerHTML=girlSVG(); ply.parentElement.classList.remove("faint");
+  opp.replaceChildren(); await Promise.all([cast(opp,foePics(foeOf())), ply.children.length?0:cast(ply,KUNG)]);
+  opp.classList.toggle("big",foeOf().k>4); clearTimeout(poseT.f); foePose("idle"); girlPose("fidle");
+  opp.parentElement.classList.remove("faint"); ply.parentElement.classList.remove("faint");
+  if(state.level<3) warm(foePics(FOES[state.level+1]));
   opp.parentElement.style.transform=""; ply.parentElement.style.transform=""; opp.parentElement.style.opacity="1"; ply.parentElement.style.opacity="1";
   KidFun.banner("ROUND "+(state.level+1), 1300); speakEn("Round "+ROUND[state.level%4]+"! Fight!");
   await wait(1500);
@@ -519,9 +433,9 @@ function nextQuestion(){
   state.word=word; state.icon=icon;
   const bi=$("bubbleIcon");
   bi.innerHTML=icon;
-  bi.style.fontSize=(!icon.startsWith("<svg") && [...icon].length>2) ? "11vmin" : "";
+  bi.style.fontSize=(!icon.startsWith("<") && [...icon].length>2) ? "11vmin" : "";
   // 怪獸出招
-  $("oppSprite").classList.remove("lungeL"); void $("oppSprite").offsetWidth; $("oppSprite").classList.add("lungeL");
+  $("oppSprite").classList.remove("lungeL"); void $("oppSprite").offsetWidth; $("oppSprite").classList.add("lungeL"); foePose("attack",700);
   $("bubble").classList.add("show");
   sfx.ask(); speakEn(word);
   // 兩個選擇
@@ -552,16 +466,16 @@ async function answer(btn){
     const atk=["energy","palm","kick"][(state.oppMaxHp-state.oppHp)%3];
     ply.classList.remove("lungeR","palmR","kickR"); void ply.offsetWidth;
     if(power){
-      KidFun.banner("SUPER!",1100); ply.classList.add("lungeR"); await wait(300);
+      KidFun.banner("SUPER!",1100); ply.classList.add("lungeR"); girlPose("forb"); await wait(300);
       [0,1,2].forEach(k=>setTimeout(()=>flyFx(ENERGY_ORB, ply, opp), k*130));
-      await wait(720); ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("kickR"); await wait(290);
+      await wait(720); ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("kickR"); girlPose("fkick",600); await wait(290);
       KidFun.flash(); KidFun.shake($("arena"));
     }
-    else if(atk==="energy"){ ply.classList.add("lungeR"); await flyFx(ENERGY_ORB, ply, opp); }
-    else if(atk==="palm"){ ply.classList.add("palmR"); await wait(250); }
-    else { ply.classList.add("kickR"); await wait(290); }
+    else if(atk==="energy"){ ply.classList.add("lungeR"); girlPose("forb",900); await flyFx(ENERGY_ORB, ply, opp); }
+    else if(atk==="palm"){ ply.classList.add("palmR"); girlPose("fpunch",560); await wait(250); }
+    else { ply.classList.add("kickR"); girlPose("fkick",600); await wait(290); }
     sfx.hit();
-    opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt");
+    opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt"); foePose("hurt",state.oppHp<=1?0:750);
     fansCheer();
     burstFx(opp, atk==="energy"?"✨":(atk==="kick"?"👊":"💥"), 6);
     state.oppHp--; state.learned.set(state.word,state.icon);
@@ -577,15 +491,15 @@ async function answer(btn){
     const wrongWord=btn.textContent, wrongIcon=WORD_ICON[wrongWord]||state.icon;
     const bi=$("bubbleIcon");
     bi.innerHTML=wrongIcon;
-    bi.style.fontSize=(!wrongIcon.startsWith("<svg") && [...wrongIcon].length>2) ? "11vmin" : "";
+    bi.style.fontSize=(!wrongIcon.startsWith("<") && [...wrongIcon].length>2) ? "11vmin" : "";
     $("bubble").classList.remove("show"); void $("bubble").offsetWidth; $("bubble").classList.add("show");
     await wait(450); speakEn(itIsPhrase(wrongWord)); await wait(1300);
     $("bubble").classList.remove("show");
     const ply=$("plySprite"), opp=$("oppSprite");
-    opp.classList.remove("lungeL"); void opp.offsetWidth; opp.classList.add("lungeL");
+    opp.classList.remove("lungeL"); void opp.offsetWidth; opp.classList.add("lungeL"); foePose("attack",800);
     await flyFx(state.icon, opp, ply);
     sfx.hit();
-    ply.classList.remove("hurt"); void ply.offsetWidth; ply.classList.add("hurt");
+    ply.classList.remove("hurt"); void ply.offsetWidth; ply.classList.add("hurt"); girlPose("hurt",state.plyHp<=1?0:900);
     burstFx(ply,"💥",4);
     state.plyHp--; renderHp();
     await wait(650);
@@ -597,7 +511,7 @@ async function answer(btn){
 
 async function winBattle(){
   const opp=$("oppSprite");
-  opp.classList.remove("idle","hurt"); opp.parentElement.classList.add("faint");
+  opp.classList.remove("idle","hurt"); opp.parentElement.classList.add("faint"); girlPose("win");
   sfx.win(); burstFx(opp,"⭐",8); KidFun.banner("K.O.!",1300); KidFun.confetti(24); fansCheer();
   await wait(1300);
   if(state.level===1 || state.level>=state.levels.length-1) await KidFun.award("english",{lang:"en"});   // 打完第 2、第 4 關有貼紙
@@ -615,8 +529,9 @@ async function loseBattle(){
 
 const BACKS=["dojo","bamboo","pier","city"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
+setTimeout(()=>warm([...KUNG, ...foePics(FOES[0])]),1000);
 function showResult(won){
-  KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:"kungfu", title:won?"YOU WIN!":"TRY AGAIN!" });
+  KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:won?"3d/kung-win":"3d/kung-retry", title:won?"YOU WIN!":"TRY AGAIN!" });
   const scr = won ? "winScreen" : "overScreen";
   $(won?"winScore":"overScore").textContent = won ? "★ "+state.learned.size : "★ "+state.learned.size;
   document.querySelector("#"+scr+" .endStars").textContent = won ? "⭐".repeat(state.levels.length) : "⭐".repeat(state.level);
@@ -661,11 +576,10 @@ maybeResetIdle();
 if(inRest()) enterRest();
 
 /* ================= 事件 ================= */
-$("startHero").innerHTML=girlSVG();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); startBattle(); });   // 重打同一關
-KidFun.cover($("startScreen"), {id:"english",left:"kungfu",right:"king"});
+KidFun.cover($("startScreen"), {id:"english",left:"3d/kung",right:"3d/foe-king"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("english",{beside:true});
 KidFun.tickle($("oppSprite"));
