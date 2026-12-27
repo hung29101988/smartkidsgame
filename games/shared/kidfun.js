@@ -169,11 +169,6 @@ body[data-kf=train] #prompt{ background:linear-gradient(#fff,#e6f2ff); border:.6
 body[data-kf=train] #station{ background:linear-gradient(#ffe27a,#ff9d1f); color:#6b2c00; border:.5vmin solid #fff; box-shadow:0 .7vmin 0 #b8640a; }
 body[data-kf=train] #sayBtn{ border:.6vmin solid #fff; background:linear-gradient(#9df5a8,#22ad4e); box-shadow:0 .8vmin 0 #13803a; }
 body[data-kf=train] #yard{ background:radial-gradient(rgba(255,255,255,.13) 0 1.1vmin,transparent 1.2vmin) 0 0/6vmin 6vmin,linear-gradient(var(--tray1),var(--tray2)); border-top:.9vmin solid #fff; box-shadow:0 -.8vmin 2.4vmin rgba(20,20,70,.3); }
-.carriage{ --c1:#ffb04a; --c2:#e8741c; } .carriage:nth-child(3n){ --c1:#62b4ff; --c2:#2a74dc; } .carriage:nth-child(3n+1){ --c1:#7ede72; --c2:#2f9e48; }
-.carriage .cbody{ border:1.1vmin solid var(--c2) !important; background:#fff linear-gradient(rgba(43,47,107,.13),rgba(43,47,107,.03)); box-shadow:0 0 0 .5vmin #fff,0 1.6vmin 0 .3vmin var(--c2),inset 0 0 0 .5vmin var(--c1),0 2.4vmin 2.6vmin rgba(20,20,70,.3) !important; }
-.carriage.filled .cbody{ background:#fff; } .carriage.good .cbody{ border-color:#22ad4e !important; } .carriage.dragover .cbody{ background:#e2ffe0; }
-.carriage .cnum{ position:static; font-size:9vmin; line-height:1; color:var(--c2); opacity:.5; }
-.carriage .wheels{ margin-top:.9vmin; position:relative; } .wheels i{ background:radial-gradient(#ffe08a 0 26%,#3a3f63 30% 58%,#1d2145 62%); border:.5vmin solid #fff; }
 body[data-kf=train] .card{ border-radius:3.4vmin; border:.8vmin solid #fff; box-shadow:0 0 0 .5vmin rgba(43,47,107,.25),0 1.5vmin 0 #0d6470,0 2.4vmin 2.6vmin rgba(10,30,60,.35); }
 
 /* 結算畫面 */
