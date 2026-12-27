@@ -183,6 +183,7 @@ body[data-kf=train] .card{ border-radius:3.4vmin; border:.8vmin solid #fff; box-
 .kfRibbon{ font-family:'Baloo 2','Chiron GoRound TC',"PingFang HK",sans-serif; font-weight:900; font-size:9vmin; line-height:1.25; color:#fff; padding:.8vmin 9vmin 1vmin; white-space:nowrap; text-shadow:0 .6vmin 0 rgba(90,0,40,.45);
   background:linear-gradient(#ff6f94,#e0265e); border:.8vmin solid #fff; border-radius:3vmin; box-shadow:0 1.1vmin 0 #9c1240,0 2.4vmin 3vmin rgba(90,20,40,.35); }
 .kfEnd.lose .kfRibbon{ background:linear-gradient(#8a7af5,#5238c8); box-shadow:0 1.1vmin 0 #33208a,0 2.4vmin 3vmin rgba(30,20,90,.35); }
+@media (max-aspect-ratio:3/4){ .kfStage img[src*="/3d/"]{ max-width:29vmin; height:auto !important; object-fit:contain; } }
 .kfHero{ display:flex; align-items:flex-end; justify-content:center; font-size:15vmin; line-height:1; animation:kfBob 1.6s ease-in-out infinite; } .kfHero img{ height:25vmin; width:auto; } .kfHero span{ margin-left:-3vmin; filter:drop-shadow(0 .8vmin .6vmin rgba(60,30,0,.3)); }
 .kfEnd .endScore,.kfEnd #resultScore,.kfEnd .sub{ font-size:5.4vmin !important; color:var(--ink) !important; background:linear-gradient(#fff,#eef5ff) !important; border:.6vmin solid #fff; border-radius:50vmax !important; padding:.5vmin 5vmin !important; box-shadow:0 .9vmin 0 rgba(120,50,0,.28) !important; }
 .kfEnd #resultStars,.kfEnd .endStars{ font-size:7.4vmin; line-height:1; min-height:0; letter-spacing:.6vmin; filter:drop-shadow(0 .7vmin 0 rgba(160,70,0,.35)); }
@@ -291,7 +292,7 @@ function confetti(n){
 /* 撳怪獸會怕癢 */
 function tickle(box){
   box.style.cursor="pointer";
-  box.addEventListener("click",()=>{ const s=box.querySelector("svg"); if(!s||s._tk) return; s._tk=true;
+  box.addEventListener("click",()=>{ const s=box.querySelector("svg,img.on"); if(!s||s._tk) return; s._tk=true;
     jingle([880,1175,988,1319],.06,"sine",.12);
     s.animate([{transform:"scale(1) rotate(0)"},{transform:"scale(1.12,.9) rotate(-7deg)"},{transform:"scale(.92,1.1) rotate(7deg)"},{transform:"scale(1.08,.94) rotate(-5deg)"},{transform:"scale(1) rotate(0)"}],{duration:520});
     setTimeout(()=>{ s._tk=false; },540); });
@@ -328,7 +329,7 @@ function cover(screen, o){
   document.body.dataset.kf=o.id; screen.classList.add("kfCover"); screen.style.backgroundImage=`url(${A}bg-${o.id}${q})`;
   const t=screen.querySelector(".logo,.stitle"), name=t.textContent.trim();
   t.innerHTML=`<img class="kfLogo" src="${A}logo-${o.id}${q}" alt="${name}">`;
-  const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+"spr-"+n+q; e.alt=""; return e; };
+  const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+(n.includes("/")?n:"spr-"+n)+q; e.alt=""; return e; };
   t.insertAdjacentElement("afterend",st);
   if(o.wide){ st.append(im(o.wide),btn); } else st.append(im(o.left),btn,im(o.right));
   const map=screen.querySelector(".kfMap"); if(map) st.insertAdjacentElement("afterend",map);
@@ -349,7 +350,7 @@ function preload(names){ const go=()=>names.forEach(n=>{ new Image().src=ART+n+Q
 function endSkin(screen, o){
   screen.classList.add("kfEnd"); screen.classList.toggle("lose",!!o.lose); screen.querySelectorAll(":scope > .kfRays, :scope > .kfRibbon, :scope > .kfHero").forEach(e=>e.remove());
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
-  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}spr-${o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
+  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
 }
 /* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 就當 emoji */
 function scene(box, before, items, o){

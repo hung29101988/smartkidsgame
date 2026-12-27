@@ -123,7 +123,12 @@
   #plyBox { left:7%; bottom:8%; }
   .sprite { width:26vmin; height:26vmin; }
   #plySprite { width:30vmin; height:30vmin; }
-  .sprite svg { width:100%; height:100%; overflow:visible; }
+  .sprite { position:relative; }
+  .sprite img { position:absolute; left:50%; opacity:0; pointer-events:none; }
+  .sprite img.on { opacity:1; }
+  #plySprite img { width:150%; margin-left:-75%; bottom:-17%; }
+  #oppSprite img { width:134%; margin-left:-67%; bottom:-15%; }
+  #oppSprite.big img { width:168%; margin-left:-84%; bottom:-27%; }
   .idle { animation: bob 2s ease-in-out infinite; }
 
   /* 血量 */
@@ -239,7 +244,7 @@
     animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
   }
   #victoryGirl { z-index:1; width:34vmin; height:34vmin; animation: happyJump .7s ease-in-out infinite; }
-  #victoryGirl svg { width:100%; height:100%; overflow:visible; }
+  #victoryGirl img { width:136%; margin:-18%; }
   @keyframes happyJump { 0%,100%{ transform:translateY(0) } 40%{ transform:translateY(-5vmin) } }
   #newGear {
     z-index:1; width:21vmin; height:21vmin; border-radius:50%;
@@ -248,7 +253,7 @@
     display:flex; align-items:center; justify-content:center;
     animation: gearPop .6s .35s cubic-bezier(.34,1.56,.64,1) both;
   }
-  #newGear svg { width:72%; height:72%; overflow:visible; }
+  #newGear img { width:78%; height:78%; object-fit:contain; }
   @keyframes gearPop { from{ transform:scale(0) rotate(-30deg) } to{ transform:scale(1) rotate(0) } }
 
   /* ===== 結算畫面 ===== */
@@ -409,7 +414,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261227b"></script>
+<script src="../shared/kidfun.js?v=20261227c"></script>
 <script>
 "use strict";
 
@@ -486,237 +491,29 @@ async function explainWord(word){
   await wait(250);
 }
 
-/* ================= 主角：孖辮小女孩（升級加裝備） ================= */
-/* gear: 0=無 1=劍 2=+盾 3=+盔甲 4=+頭盔 5=+披風 */
-let _uid = 0;
-function girlSVG(gear){
-  const u = "p" + (_uid++);
-  const P = [];
-  P.push(`<defs>`+
-    `<radialGradient id="${u}sk" cx="42%" cy="35%" r="75%"><stop offset="0" stop-color="#ffeed8"/><stop offset="1" stop-color="#f5c694"/></radialGradient>`+
-    `<linearGradient id="${u}ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5634"/><stop offset="1" stop-color="#48301c"/></linearGradient>`+
-    `<linearGradient id="${u}dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9dbb"/><stop offset="1" stop-color="#e0588a"/></linearGradient>`+
-    `<linearGradient id="${u}me" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset=".55" stop-color="#c6d3df"/><stop offset="1" stop-color="#98aabb"/></linearGradient>`+
-    `<linearGradient id="${u}go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d8921e"/></linearGradient>`+
-    `<linearGradient id="${u}ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25c5c"/><stop offset="1" stop-color="#ad1d1d"/></linearGradient>`+
-    `<radialGradient id="${u}sh" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#6fb0f5"/><stop offset="1" stop-color="#2c5aa8"/></radialGradient>`+
-    `<radialGradient id="${u}bl"><stop offset="0" stop-color="rgba(255,110,145,.5)"/><stop offset="1" stop-color="rgba(255,110,145,0)"/></radialGradient>`+
-  `</defs>`);
-  P.push(`<ellipse cx="50" cy="101" rx="28" ry="5.5" fill="rgba(0,0,0,.16)"/>`);
-  // 披風
-  if(gear>=5) P.push(
-    `<path d="M37 60 Q16 80 23 98 L77 98 Q84 80 63 60 Z" fill="url(#${u}ca)" stroke="#8e1717" stroke-width="2"/>`,
-    `<path d="M40 67 Q36 82 38 95" stroke="rgba(110,10,10,.35)" stroke-width="2" fill="none"/>`,
-    `<path d="M60 67 Q64 82 62 95" stroke="rgba(110,10,10,.35)" stroke-width="2" fill="none"/>`);
-  // 孖辮＋蝴蝶結
-  const braid = x =>
-    `<circle cx="${x}" cy="37" r="8.5" fill="url(#${u}ha)" stroke="#3a2511" stroke-width="1.6"/>`+
-    `<circle cx="${x}" cy="48" r="7.4" fill="url(#${u}ha)" stroke="#3a2511" stroke-width="1.6"/>`+
-    `<circle cx="${x}" cy="58" r="6.2" fill="url(#${u}ha)" stroke="#3a2511" stroke-width="1.6"/>`+
-    `<circle cx="${x}" cy="66.5" r="4.6" fill="url(#${u}ha)" stroke="#3a2511" stroke-width="1.6"/>`+
-    `<path d="M${x-4.5} 34 Q${x} 30.5 ${x+4.5} 34" stroke="rgba(255,224,178,.5)" stroke-width="2" fill="none" stroke-linecap="round"/>`+
-    `<path d="M${x-4} 45.5 Q${x} 42.5 ${x+4} 45.5" stroke="rgba(255,224,178,.4)" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+
-    `<path d="M${x-1} 28 L${x-8.5} 23 Q${x-10} 28 ${x-8.5} 33 Z" fill="#ff5f85" stroke="#d12d5c" stroke-width="1.2"/>`+
-    `<path d="M${x+1} 28 L${x+8.5} 23 Q${x+10} 28 ${x+8.5} 33 Z" fill="#ff5f85" stroke="#d12d5c" stroke-width="1.2"/>`+
-    `<circle cx="${x}" cy="28" r="2.8" fill="#e03060"/>`;
-  P.push(braid(16.5), braid(83.5));
-  // 面
-  P.push(`<circle cx="50" cy="40" r="23" fill="url(#${u}sk)" stroke="rgba(176,116,66,.55)" stroke-width="1.5"/>`);
-  // 平陰頭髮（微波浪邊＋高光）
-  P.push(`<path d="M27 47 L27 36 Q27 15 50 15 Q73 15 73 36 L73 47 L67 47 L67 32 Q61.5 36.5 56 32.5 Q50 37 44 32.5 Q38.5 36.5 33 32 L33 47 Z" fill="url(#${u}ha)"/>`);
-  P.push(`<path d="M31 23 Q40 16.5 52 17.5" stroke="rgba(255,224,178,.4)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
-  // 頭盔
-  if(gear>=4) P.push(
-    `<path d="M43.5 7 Q39 -7 50 -9 Q61 -7 56.5 7 Q50 1.5 43.5 7 Z" fill="url(#${u}ca)" stroke="#8e1717" stroke-width="1.5"/>`,
-    `<path d="M25 33 Q25 5 50 5 Q75 5 75 33 L75 39 L25 39 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="2"/>`,
-    `<path d="M31 18 Q37 9 47 8.5" stroke="rgba(255,255,255,.65)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
-    `<rect x="25" y="32.5" width="50" height="6.5" rx="3" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.4"/>`,
-    `<circle cx="31" cy="35.8" r="1.4" fill="#9a6b14"/><circle cx="50" cy="35.8" r="1.4" fill="#9a6b14"/><circle cx="69" cy="35.8" r="1.4" fill="#9a6b14"/>`);
-  // 眼（有虹膜同雙重高光）
-  const eye = x =>
-    `<circle cx="${x}" cy="46" r="4.8" fill="#4e3018"/>`+
-    `<circle cx="${x}" cy="46.5" r="2.2" fill="#1b0e05"/>`+
-    `<circle cx="${x-1.5}" cy="44.4" r="1.6" fill="#fff"/>`+
-    `<circle cx="${x+1.7}" cy="48" r=".8" fill="rgba(255,255,255,.8)"/>`;
-  P.push(eye(42), eye(58));
-  P.push(`<path d="M36.8 42.8 L35 41.2 M63.2 42.8 L65 41.2" stroke="#3a2511" stroke-width="1.4" stroke-linecap="round"/>`);
-  // 鼻、腮紅、嘴
-  P.push(`<path d="M49 50 Q50 51.5 51 50" stroke="rgba(176,116,66,.7)" stroke-width="1.4" fill="none" stroke-linecap="round"/>`);
-  P.push(`<circle cx="34" cy="51.5" r="5" fill="url(#${u}bl)"/><circle cx="66" cy="51.5" r="5" fill="url(#${u}bl)"/>`);
-  P.push(`<path d="M44 53.5 Q50 60.5 56 53.5 Q53 56 50 56 Q47 56 44 53.5 Z" fill="#c2502f"/>`);
-  // 頸＋裙
-  P.push(`<path d="M46.5 60 H53.5 V66 H46.5 Z" fill="#f2bb8a"/>`);
-  P.push(`<path d="M38 64 Q50 61 62 64 L70.5 93 Q50 99 29.5 93 Z" fill="url(#${u}dr)" stroke="rgba(150,40,80,.55)" stroke-width="2"/>`);
-  P.push(`<path d="M30.5 89.5 Q50 95.5 69.5 89.5 L70.5 93 Q50 99 29.5 93 Z" fill="rgba(255,255,255,.45)"/>`);
-  P.push(`<path d="M43.5 68 L40.5 89 M56.5 68 L59.5 89" stroke="rgba(150,40,80,.22)" stroke-width="2" fill="none"/>`);
-  P.push(`<path d="M44 62.5 Q47 67.5 50 67.5 Q53 67.5 56 62.5 Q53 64.8 50 64.8 Q47 64.8 44 62.5 Z" fill="#fff" stroke="rgba(150,40,80,.3)" stroke-width="1"/>`);
-  if(gear<3) P.push(`<path d="M50 73 Q45.5 69.5 47.5 67.3 Q49.3 65.6 50 67.5 Q50.7 65.6 52.5 67.3 Q54.5 69.5 50 73 Z" fill="#fff" opacity=".85"/>`);
-  // 手臂（泡泡袖）
-  P.push(
-    `<circle cx="39.5" cy="66" r="4.5" fill="url(#${u}dr)" stroke="rgba(150,40,80,.4)" stroke-width="1.2"/>`,
-    `<circle cx="60.5" cy="66" r="4.5" fill="url(#${u}dr)" stroke="rgba(150,40,80,.4)" stroke-width="1.2"/>`,
-    `<path d="M39 68 Q28.5 73 26.5 79.5" stroke="#f5c694" stroke-width="5.5" fill="none" stroke-linecap="round"/>`,
-    `<path d="M61 68 Q71.5 73 73.5 79.5" stroke="#f5c694" stroke-width="5.5" fill="none" stroke-linecap="round"/>`);
-  // 盔甲（金屬漸變＋金邊）
-  if(gear>=3) P.push(
-    `<path d="M37.5 63.5 L62.5 63.5 L65.5 79 Q50 85.5 34.5 79 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="2"/>`,
-    `<path d="M35.5 78.4 Q50 84.6 64.5 78.4" stroke="#d8921e" stroke-width="2.2" fill="none"/>`,
-    `<path d="M50 64 L50 83" stroke="rgba(90,110,130,.45)" stroke-width="1.5"/>`,
-    `<circle cx="43" cy="70" r="1.5" fill="#7d8da0"/><circle cx="57" cy="70" r="1.5" fill="#7d8da0"/>`,
-    `<ellipse cx="38" cy="65" rx="5" ry="4" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="1.5"/>`,
-    `<ellipse cx="62" cy="65" rx="5" ry="4" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="1.5"/>`);
-  // 腳（白襪＋瑪莉珍鞋）
-  P.push(
-    `<rect x="41" y="94" width="5.6" height="4.5" rx="1.5" fill="#fff" stroke="#d8d0c8" stroke-width="1"/>`,
-    `<rect x="53.4" y="94" width="5.6" height="4.5" rx="1.5" fill="#fff" stroke="#d8d0c8" stroke-width="1"/>`,
-    `<ellipse cx="44" cy="100" rx="6.2" ry="3.4" fill="#c2375f"/><path d="M39 98 Q44 96 49 98" stroke="#8e1c3e" stroke-width="1.2" fill="none"/><circle cx="41.8" cy="99" r=".9" fill="rgba(255,255,255,.7)"/>`,
-    `<ellipse cx="56" cy="100" rx="6.2" ry="3.4" fill="#c2375f"/><path d="M51 98 Q56 96 61 98" stroke="#8e1c3e" stroke-width="1.2" fill="none"/><circle cx="53.8" cy="99" r=".9" fill="rgba(255,255,255,.7)"/>`);
-  // 劍（右手，金屬劍刃＋纏繩劍柄＋寶石）
-  if(gear>=1) P.push(
-    `<g transform="rotate(18 75 79)">`+
-    `<path d="M71.5 72 L71.5 40 L75 30 L78.5 40 L78.5 72 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="1.5"/>`+
-    `<path d="M75 33.5 L75 70.5" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>`+
-    `<rect x="66" y="71" width="18" height="5" rx="2.5" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.4"/>`+
-    `<rect x="72" y="76" width="6" height="9" rx="2" fill="#8a5a2b"/>`+
-    `<path d="M72.2 78 L77.8 79.6 M72.2 81 L77.8 82.6" stroke="#5f3a1a" stroke-width="1.1"/>`+
-    `<circle cx="75" cy="87.5" r="3.2" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.2"/>`+
-    `<circle cx="75" cy="87.5" r="1.3" fill="#e23b5b"/>`+
-    `<circle cx="75" cy="79" r="4.6" fill="#f5c694" stroke="#d8a06b" stroke-width="1.3"/>`+
-    `</g>`);
-  else P.push(`<circle cx="74" cy="80" r="4.6" fill="#f5c694" stroke="#d8a06b" stroke-width="1.2"/>`);
-  // 盾（金邊＋藍面＋星星＋鉚釘）
-  if(gear>=2) P.push(
-    `<path d="M11 63 Q11 86 26 93 Q41 86 41 63 Q26 55.5 11 63 Z" fill="url(#${u}go)" stroke="#b8892a" stroke-width="2"/>`,
-    `<path d="M15 65.5 Q15 83.5 26 88.7 Q37 83.5 37 65.5 Q26 59.8 15 65.5 Z" fill="url(#${u}sh)"/>`,
-    `<path d="M26 66 L28.2 71 L33.5 71.5 L29.6 75 L30.7 80.3 L26 77.7 L21.3 80.3 L22.4 75 L18.5 71.5 L23.8 71 Z" fill="#ffd34d" stroke="#d9a82a" stroke-width="1"/>`,
-    `<path d="M16.5 68 Q20 62.5 27 61.5" stroke="rgba(255,255,255,.4)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-    `<circle cx="26" cy="60.4" r="1.1" fill="#9a6b14"/><circle cx="13.8" cy="66.8" r="1.1" fill="#9a6b14"/><circle cx="38.2" cy="66.8" r="1.1" fill="#9a6b14"/><circle cx="26" cy="91" r="1.1" fill="#9a6b14"/>`);
-  else P.push(`<circle cx="26" cy="80" r="4.6" fill="#f5c694" stroke="#d8a06b" stroke-width="1.2"/>`);
-  return `<svg viewBox="-10 -10 120 120" xmlns="http://www.w3.org/2000/svg">${P.join("")}</svg>`;
+/* ================= 3D 角色（Blender 圖；原稿喺 assets/art/src/3d）=================
+   女仔 g{裝備0-5}-{idle|atk|hurt|win}；裝備：0=無 1=劍 2=+盾 3=+盔甲 4=+頭盔 5=+披風
+   怪獸 m{1-6}-{idle|attack|hurt}-{傷勢}；傷勢每次加一樣：眼淚→膠布→繃帶→膠布→眼淚 */
+const ART3 = n => `/assets/art/3d/${n}.webp?v=1`;
+const gearOf = lv => Math.min(lv, 5), foeOf = lv => lv % 6 + 1;
+const girlPics = lv => ["idle","atk","hurt","win"].map(p=>`g${gearOf(lv)}-${p}`);
+const foePics = lv => { const a=[], k=foeOf(lv); for(let h=0; h<LEVELS[lv].hp; h++) a.push(`m${k}-idle-${h}`, `m${k}-attack-${h}`, `m${k}-hurt-${h+1}`); return a; };
+const pic = n => `<img src="${ART3(n)}" data-n="${n}" alt="" draggable="false">`;
+// 成關嘅圖一次過疊好，換姿勢只係換邊張見到 → 唔會閃
+function cast(box, names){
+  clearTimeout(box._back);
+  box.innerHTML = names.map(pic).join("");
+  pose(box, names[0]);
+  return Promise.race([Promise.all([...box.children].map(i=>i.decode().catch(()=>{}))), wait(4000)]);
 }
-
-/* 升級得到嘅裝備（慶祝畫面展示用） */
-function gearSVG(n){
-  const u = "q" + (_uid++);
-  const defs = `<defs>`+
-    `<linearGradient id="${u}me" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset=".55" stop-color="#c6d3df"/><stop offset="1" stop-color="#98aabb"/></linearGradient>`+
-    `<linearGradient id="${u}go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d8921e"/></linearGradient>`+
-    `<linearGradient id="${u}ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25c5c"/><stop offset="1" stop-color="#ad1d1d"/></linearGradient>`+
-    `<radialGradient id="${u}sh" cx="40%" cy="32%" r="80%"><stop offset="0" stop-color="#6fb0f5"/><stop offset="1" stop-color="#2c5aa8"/></radialGradient>`+
-  `</defs>`;
-  const items = {
-    1:`<path d="M44.5 70 L44.5 23 L50 7 L55.5 23 L55.5 70 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="2"/><path d="M50 12 L50 68" stroke="rgba(255,255,255,.65)" stroke-width="1.6"/><rect x="32" y="68" width="36" height="8" rx="4" fill="url(#${u}go)" stroke="#b8892a" stroke-width="2"/><rect x="45" y="76" width="10" height="15" rx="3" fill="#8a5a2b"/><path d="M45.5 79 L54.5 81.5 M45.5 84 L54.5 86.5" stroke="#5f3a1a" stroke-width="1.6"/><circle cx="50" cy="94" r="4.6" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.6"/><circle cx="50" cy="94" r="1.8" fill="#e23b5b"/>`,
-    2:`<path d="M19 21 Q50 8 81 21 Q81 62 50 87 Q19 62 19 21 Z" fill="url(#${u}go)" stroke="#b8892a" stroke-width="2.5"/><path d="M25 25 Q50 14.5 75 25 Q75 59 50 79.5 Q25 59 25 25 Z" fill="url(#${u}sh)"/><path d="M50 31 L55.5 44.5 L70 45.5 L59.5 55 L62.5 69 L50 62 L37.5 69 L40.5 55 L30 45.5 L44.5 44.5 Z" fill="#ffd34d" stroke="#d9a82a" stroke-width="1.5"/><path d="M28 31 Q35 21.5 48 19.5" stroke="rgba(255,255,255,.4)" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="13.6" r="1.8" fill="#9a6b14"/><circle cx="22.8" cy="24" r="1.8" fill="#9a6b14"/><circle cx="77.2" cy="24" r="1.8" fill="#9a6b14"/><circle cx="50" cy="83" r="1.8" fill="#9a6b14"/>`,
-    3:`<path d="M27 14 L41 14 L41 23 Q50 27 59 23 L59 14 L73 14 L79 53 Q50 71 21 53 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="2.5"/><path d="M23.5 51 Q50 67 76.5 51" stroke="#d8921e" stroke-width="3" fill="none"/><path d="M50 27 L50 63" stroke="rgba(90,110,130,.45)" stroke-width="2"/><circle cx="38" cy="38" r="2.2" fill="#7d8da0"/><circle cx="62" cy="38" r="2.2" fill="#7d8da0"/><path d="M28 22 Q31 36 30 48" stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-    4:`<path d="M37 17 Q29 -2 50 -4 Q71 -2 63 17 Q50 9 37 17 Z" fill="url(#${u}ca)" stroke="#8e1717" stroke-width="2"/><path d="M22 58 Q22 16 50 16 Q78 16 78 58 L78 66 L22 66 Z" fill="url(#${u}me)" stroke="#7d8da0" stroke-width="2.5"/><path d="M29 33 Q35 21.5 46 20.5" stroke="rgba(255,255,255,.6)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="22" y="56" width="56" height="9" rx="4" fill="url(#${u}go)" stroke="#b8892a" stroke-width="2"/><circle cx="30" cy="60.5" r="1.8" fill="#9a6b14"/><circle cx="50" cy="60.5" r="1.8" fill="#9a6b14"/><circle cx="70" cy="60.5" r="1.8" fill="#9a6b14"/>`,
-    5:`<path d="M30 11 Q50 3 70 11 L83 85 Q50 97 17 85 Z" fill="url(#${u}ca)" stroke="#8e1717" stroke-width="2.5"/><path d="M38 20 Q33 55 35 88 M62 20 Q67 55 65 88" stroke="rgba(110,10,10,.35)" stroke-width="2.5" fill="none"/><path d="M33 14 Q42 9.5 52 10" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="33.5" cy="12.5" r="5" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.8"/><circle cx="66.5" cy="12.5" r="5" fill="url(#${u}go)" stroke="#b8892a" stroke-width="1.8"/>`,
-  };
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${defs}${items[n]||items[1]}</svg>`;
+function pose(box, name, ms, back){   // ms 之後轉返 back
+  clearTimeout(box._back);
+  [...box.children].forEach(i=>i.classList.toggle("on", i.dataset.n===name));
+  if(ms) box._back = setTimeout(()=>pose(box, back), ms);
 }
-
-/* ================= 敵方怪獸（惡形惡相，立體質感） ================= */
-function monsterSVG(m, hits){
-  hits = hits || 0;
-  const u = "m" + (_uid++), d = m.dark, P = [];
-  P.push(`<defs>`+
-    `<radialGradient id="${u}b" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="${m.light}"/><stop offset="1" stop-color="${m.body}"/></radialGradient>`+
-    `<linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8eed4"/><stop offset="1" stop-color="#c2a76e"/></linearGradient>`+
-    `<linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d8921e"/></linearGradient>`+
-    `<linearGradient id="${u}mo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2038"/><stop offset="1" stop-color="#3d0a16"/></linearGradient>`+
-    `<radialGradient id="${u}i" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#ff7575"/><stop offset="1" stop-color="#940e1e"/></radialGradient>`+
-  `</defs>`);
-  P.push(`<ellipse cx="50" cy="100" rx="33" ry="6" fill="rgba(0,0,0,.18)"/>`);
-  if(m.wings) P.push(
-    `<path d="M12 44 Q-22 22 -8 -4 Q16 8 23 34 Z" fill="${d}"/>`,
-    `<path d="M-5 1 Q7 11 16 30 M-13 12 Q2 18 12 35" stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"/>`,
-    `<path d="M88 44 Q122 22 108 -4 Q84 8 77 34 Z" fill="${d}"/>`,
-    `<path d="M105 1 Q93 11 84 30 M113 12 Q98 18 88 35" stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"/>`);
-  if(m.spikes){
-    const f = m.spike ? `url(#${u}g)` : d;
-    P.push(`<path d="M28 24 L34 -2 L41 22 Z" fill="${f}"/><path d="M44 20 L50 -6 L56 20 Z" fill="${f}"/><path d="M59 22 L66 -2 L72 24 Z" fill="${f}"/>`);
-  }
-  if(m.horns==="bull") P.push(
-    `<path d="M28 26 Q8 20 4 0 Q26 5 39 20 Z" fill="url(#${u}h)" stroke="#a8905c" stroke-width="2"/>`,
-    `<path d="M12 8 Q17 12 23 14 M8 4 Q10 6 13 8" stroke="#b9a06a" stroke-width="1.6" fill="none"/>`,
-    `<path d="M72 26 Q92 20 96 0 Q74 5 61 20 Z" fill="url(#${u}h)" stroke="#a8905c" stroke-width="2"/>`,
-    `<path d="M88 8 Q83 12 77 14 M92 4 Q90 6 87 8" stroke="#b9a06a" stroke-width="1.6" fill="none"/>`);
-  if(m.horns==="devil") P.push(
-    `<path d="M32 22 L21 -8 L47 14 Z" fill="url(#${u}g)" stroke="#b8892a" stroke-width="1.8"/>`,
-    `<path d="M68 22 L79 -8 L53 14 Z" fill="url(#${u}g)" stroke="#b8892a" stroke-width="1.8"/>`);
-  if(m.horns==="crown") P.push(
-    `<path d="M24 20 L20 -4 L35 9 L50 -12 L65 9 L80 -4 L76 20 Z" fill="url(#${u}g)" stroke="#b8892a" stroke-width="2"/>`,
-    `<circle cx="32" cy="6" r="2.2" fill="#e23b5b"/><circle cx="50" cy="2" r="2.4" fill="#3f7fd0"/><circle cx="68" cy="6" r="2.2" fill="#3fbf63"/>`);
-  if(m.tent){
-    // 八隻手（連吸盤）
-    for(let i=0;i<8;i++){
-      const x = 15 + i*10, k = (i%2 ? -8 : 8);
-      P.push(`<path d="M${x} 80 Q${x+k} 93 ${x+(i%2?-2:3)} 103" stroke="${m.body}" stroke-width="8" fill="none" stroke-linecap="round"/>`);
-      P.push(`<circle cx="${x+(i%2?-2:3)}" cy="102" r="2.2" fill="${m.light}" opacity=".8"/>`);
-    }
-  } else {
-    P.push(
-      `<ellipse cx="24" cy="91" rx="10" ry="7" fill="url(#${u}b)" stroke="${d}" stroke-width="2.2"/>`,
-      `<path d="M20 86 L20 91 M27 86 L27 91" stroke="${d}" stroke-width="1.6" stroke-linecap="round"/>`,
-      `<ellipse cx="76" cy="91" rx="10" ry="7" fill="url(#${u}b)" stroke="${d}" stroke-width="2.2"/>`,
-      `<path d="M73 86 L73 91 M80 86 L80 91" stroke="${d}" stroke-width="1.6" stroke-linecap="round"/>`);
-  }
-  P.push(`<ellipse cx="50" cy="54" rx="38" ry="40" fill="url(#${u}b)" stroke="${d}" stroke-width="2.5"/>`);
-  P.push(`<path d="M14 62 Q50 102 86 62 Q80 90 50 93.5 Q20 90 14 62 Z" fill="rgba(0,0,0,.10)"/>`);
-  P.push(`<ellipse cx="35" cy="25" rx="13" ry="7" fill="rgba(255,255,255,.22)" transform="rotate(-18 35 25)"/>`);
-  P.push(`<circle cx="77" cy="38" r="3" fill="rgba(0,0,0,.08)"/><circle cx="72" cy="29" r="2" fill="rgba(0,0,0,.08)"/><circle cx="80" cy="48" r="2.2" fill="rgba(0,0,0,.08)"/>`);
-  P.push(`<ellipse cx="50" cy="73" rx="21" ry="15" fill="${m.belly}"/>`);
-  P.push(`<path d="M33 70 Q50 77.5 67 70" stroke="rgba(0,0,0,.08)" stroke-width="2.5" fill="none"/><path d="M35.5 77.5 Q50 84 64.5 77.5" stroke="rgba(0,0,0,.08)" stroke-width="2.5" fill="none"/>`);
-  const eye = (x,y,r)=>
-    `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${d}" stroke-width="1.8"/>`+
-    `<path d="M${x-r*.7} ${y+r*.55} Q${x} ${y+r*.95} ${x+r*.7} ${y+r*.55}" stroke="rgba(0,0,0,.1)" stroke-width="1.5" fill="none"/>`+
-    `<circle cx="${x}" cy="${y+1}" r="${(r*.55).toFixed(1)}" fill="url(#${u}i)"/>`+
-    `<circle cx="${x}" cy="${y+1}" r="${(r*.26).toFixed(1)}" fill="#140609"/>`+
-    `<circle cx="${(x+r*.22).toFixed(1)}" cy="${(y-r*.28).toFixed(1)}" r="${(r*.17).toFixed(1)}" fill="#fff"/>`+
-    `<circle cx="${(x-r*.18).toFixed(1)}" cy="${(y+r*.32).toFixed(1)}" r="${(r*.08).toFixed(1)}" fill="rgba(255,255,255,.75)"/>`;
-  if(m.eyes===1){
-    P.push(eye(50,44,14));
-    P.push(`<path d="M33 27 L50 34 L67 27" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
-  } else {
-    P.push(eye(35,46,9), eye(65,46,9));
-    if(m.eyes===3) P.push(eye(50,27,6.5));
-    P.push(
-      `<path d="M23 34 L43 41" stroke="${d}" stroke-width="4.5" stroke-linecap="round"/>`,
-      `<path d="M77 34 L57 41" stroke="${d}" stroke-width="4.5" stroke-linecap="round"/>`);
-  }
-  P.push(`<path d="M31 62 Q50 80 69 62 Q50 71 31 62 Z" fill="url(#${u}mo)" stroke="${d}" stroke-width="1.6"/>`);
-  P.push(`<path d="M44 68.5 Q50 73.5 56 68.5 Q53 71.5 50 71.5 Q47 71.5 44 68.5 Z" fill="#d2455f"/>`);
-  const fx = m.fangs>=4 ? [33,42.5,52,61.5] : [37,55];
-  fx.forEach(x=>P.push(`<path d="M${x} 63.5 L${x+3.5} 72.5 L${x+7} 63 Z" fill="#fff" stroke="#cdd5dc" stroke-width="1"/>`));
-
-  // 受傷痕跡：答啱一次加一個（眼淚→膠布→繃帶→再膠布→再眼淚）
-  const tear = (x,y)=>
-    `<path d="M${x} ${y} C${x-3.2} ${y+3} ${x-3.2} ${y+7.5} ${x} ${y+7.5} C${x+3.2} ${y+7.5} ${x+3.2} ${y+3} ${x} ${y} Z" fill="#7fd4ff" stroke="#3aa6e0" stroke-width="1"/>`+
-    `<ellipse cx="${x-.9}" cy="${y+4.2}" rx="1" ry="1.7" fill="rgba(255,255,255,.85)"/>`;
-  const plaster = (cx,cy,rot)=>
-    `<g transform="rotate(${rot} ${cx} ${cy})">`+
-    `<rect x="${cx-9}" y="${cy-3.6}" width="18" height="7.2" rx="3.5" fill="#f7c98a" stroke="#d6a45f" stroke-width="1"/>`+
-    `<rect x="${cx-2.6}" y="${cy-3}" width="5.2" height="6" rx="1.4" fill="#fce4bd"/>`+
-    `<circle cx="${cx-6}" cy="${cy-1.4}" r=".6" fill="#d6a45f"/><circle cx="${cx-6}" cy="${cy+1.4}" r=".6" fill="#d6a45f"/>`+
-    `<circle cx="${cx+6}" cy="${cy-1.4}" r=".6" fill="#d6a45f"/><circle cx="${cx+6}" cy="${cy+1.4}" r=".6" fill="#d6a45f"/></g>`;
-  if(hits>=1) P.push(tear(m.eyes===1 ? 58 : 64, m.eyes===1 ? 57 : 53));
-  if(hits>=2) P.push(plaster(27, 56, -22));
-  if(hits>=3) P.push(   // 繃帶斜纏肚腩（口下方）
-    `<g transform="rotate(22 55 83)"><rect x="42" y="79" width="26" height="8.5" rx="2" fill="#f4f0e3" stroke="#cfc7ad" stroke-width="1"/>`+
-    `<path d="M47 79 L43 87.5 M53 79 L49 87.5 M59 79 L55 87.5 M65 79 L61 87.5" stroke="#d9d1b7" stroke-width="1.2"/></g>`);
-  if(hits>=4) P.push(plaster(60, 32, 22));
-  if(hits>=5) P.push(tear(m.eyes===1 ? 43 : 36, m.eyes===1 ? 57 : 53));
-
-  return `<svg viewBox="-10 -10 120 120" xmlns="http://www.w3.org/2000/svg">${P.join("")}</svg>`;
-}
-
-const OPPONENTS = [
-  { light:"#b9e598", body:"#8fd06e", dark:"#467431", belly:"#dcf2c5", eyes:1, horns:"bull",  fangs:2 },
-  { light:"#a3c8f3", body:"#6fa8e8", dark:"#33567e", belly:"#d5e6f8", eyes:2, tent:true,    fangs:2 },
-  { light:"#f9df80", body:"#f3c93f", dark:"#9a7a14", belly:"#fdf0bc", eyes:3, spikes:true,  fangs:2 },
-  { light:"#c7a8ec", body:"#a97fe0", dark:"#5e3a96", belly:"#e9dcf9", eyes:2, horns:"devil", wings:true, fangs:2 },
-  { light:"#f29090", body:"#e85f5f", dark:"#8e2626", belly:"#ffdcdc", eyes:2, horns:"bull",  wings:true, spikes:true, fangs:4 },
-  { light:"#75889b", body:"#4e5d6c", dark:"#222b33", belly:"#93a2b0", eyes:3, horns:"crown", tent:true,  wings:true, fangs:4, spike:"#ffd000" },
-];
+const girl = (p, ms) => pose($("plySprite"), `g${gearOf(state.level)}-${p}`, ms, `g${gearOf(state.level)}-idle`);
+const foe  = (p, ms) => { const k=foeOf(state.level), h=state.oppMaxHp-state.oppHp; pose($("oppSprite"), `m${k}-${p}-${h}`, ms, `m${k}-idle-${h}`); };
+const warm = lv => { if(lv<LEVELS.length) [...girlPics(lv), ...foePics(lv), "gear"+gearOf(lv)].forEach(n=>{ if(n!=="gear0") new Image().src = ART3(n); }); };
 
 /* ================= 聲音 ================= */
 let actx = null;
@@ -866,9 +663,12 @@ async function startBattle(){
 
   // 對手入場
   const opp = $("oppSprite");
-  state.opp = OPPONENTS[state.level % OPPONENTS.length];
-  opp.innerHTML = monsterSVG(state.opp, 0);
+  const ply = $("plySprite");
   opp.classList.remove("idle","faint","popIn","slideIn");
+  opp.classList.toggle("big", foeOf(state.level) > 3);   // 有翼嘅圖闊啲
+  opp.style.visibility = ply.style.visibility = "hidden";
+  await Promise.all([cast(opp, foePics(state.level)), cast(ply, girlPics(state.level))]);
+  opp.style.visibility = "";
   void opp.offsetWidth;
   opp.classList.add("slideIn");
   sfx.pop();
@@ -876,17 +676,18 @@ async function startBattle(){
   // 怪獸出場發惡
   sfx.growl();
   burstFx(opp, "💢", 3);
+  foe("attack", 900);
   opp.classList.add("idle");
 
   // 主角直接出場（裝備跟等級）
-  const ply = $("plySprite");
-  ply.innerHTML = girlSVG(state.level);
+  ply.style.visibility = "";
   ply.classList.remove("idle","faint","popIn","slideIn");
   void ply.offsetWidth;
   ply.classList.add("popIn");
   sfx.pop();
   await wait(600);
   ply.classList.add("idle");
+  warm(state.level + 1);   // 靜靜雞載定下一關
 
   await wait(300);
   nextQuestion();
@@ -903,6 +704,7 @@ function nextQuestion(){
   bi.style.fontSize = (!icon.startsWith("<svg") && icon.length > 4) ? "13vmin" : "";
   $("oppSprite").classList.remove("lungeL"); void $("oppSprite").offsetWidth;
   $("oppSprite").classList.add("lungeL");
+  foe("attack", 700);
   $("bubble").classList.add("show");
   sfx.ask();
   speak(word);
@@ -939,6 +741,7 @@ async function answer(btn){
     $("bubble").classList.remove("show");
     const ply = $("plySprite"), opp = $("oppSprite");
     ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("lungeR");
+    girl("atk", power ? 1500 : 850);
     if(power){
       KidFun.banner("必殺技！", 1200);
       await wait(350);
@@ -952,7 +755,7 @@ async function answer(btn){
 
     state.oppHp--; state.correctCount++; state.correctMap.set(state.word, state.icon);
     // 加多一個受傷痕跡（眼淚→膠布→繃帶…）
-    opp.innerHTML = monsterSVG(state.opp, state.oppMaxHp - state.oppHp);
+    foe("hurt", state.oppHp > 0 ? 700 : 0);
     renderHp();
     await wait(700);
 
@@ -970,12 +773,14 @@ async function answer(btn){
     $("bubble").classList.remove("show");
     const ply = $("plySprite"), opp = $("oppSprite");
     opp.classList.remove("lungeL"); void opp.offsetWidth; opp.classList.add("lungeL");
+    foe("attack", 700);
     await flyFx(state.icon, opp, ply);
     sfx.hit();
     ply.classList.remove("hurt"); void ply.offsetWidth; ply.classList.add("hurt");
     burstFx(ply, "💥", 4);
 
     state.plyHp--;
+    girl("hurt", state.plyHp > 0 ? 900 : 0);
     renderHp();
     await wait(700);
 
@@ -990,6 +795,7 @@ async function winBattle(){
   const opp = $("oppSprite");
   opp.classList.remove("idle","hurt");
   opp.classList.add("faint");
+  girl("win");
   sfx.win();
   burstFx(opp, "⭐", 8);
   await wait(1000);
@@ -1010,8 +816,8 @@ async function winBattle(){
 function showVictory(){
   return new Promise(res=>{
     const vs = $("victoryScreen");
-    $("victoryGirl").innerHTML = girlSVG(state.level);
-    $("newGear").innerHTML = gearSVG(state.level);
+    $("victoryGirl").innerHTML = pic(`g${gearOf(state.level)}-win`);
+    $("newGear").innerHTML = pic("gear" + gearOf(state.level));
     vs.classList.add("show");
     // 紙碎
     const emo = ["🎉","⭐","🎊","✨"];
@@ -1055,7 +861,7 @@ async function loseBattle(){
 }
 
 function showResult(won){
-  KidFun.endSkin($("resultScreen"), { lose:!won, img:"hero", title:won?"識字冠軍！":"再試一次！" });
+  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":"3d/hero-retry", title:won?"識字冠軍！":"再試一次！" });
   $("resultStars").textContent = "⭐".repeat(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");
@@ -1139,15 +945,15 @@ maybeResetIdle();           // 一載入：若上次玩完已隔耐，重新計�
 if(inRest()) enterRest();   // 一載入若仲喺休息時段，即刻擋住
 
 /* ================= 事件 ================= */
-$("titleHero").innerHTML = girlSVG(0);
 
 // 輸咗：重玩同一關；全部打贏：返開始畫面自己揀
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(map.current()); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); if(state.won){ map.draw(); showScreen("titleScreen"); } else newGame(state.level); });
-KidFun.cover($("titleScreen"), {id:"literacy",left:"hero",right:"devil"});
+KidFun.cover($("titleScreen"), {id:"literacy",left:"3d/hero",right:"3d/foe"});
 KidFun.bookButton($("titleScreen"));
 KidFun.music("literacy");
 KidFun.tickle($("oppSprite"));
+addEventListener("load", ()=>setTimeout(()=>warm(map.current()), 600));
 // 撳對話框任何地方都重播語音
 $("bubble").addEventListener("click", ()=>{ if(state.word) speak(state.word); });
 document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click", ()=>answer(b)));
