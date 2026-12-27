@@ -30,7 +30,8 @@
     box-shadow:0 .8vmin 0 rgba(0,0,0,.12); }
   .brandMini .bb { width:min(10vmin,54px); height:min(10vmin,54px); border-radius:2.6vmin;
     background:#ffb02e; box-shadow:0 .5vmin 0 #e8901a; display:flex; align-items:center; justify-content:center; flex:none; }
-  .brandMini .bb svg { width:74%; height:74%; }
+  .brandMini .bb { background:none; box-shadow:none; }
+  .brandMini .bb img { width:100%; height:100%; border-radius:2.6vmin; }
   .brandMini .bw { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
   .brandMini .bw .ln { font-weight:800; font-size:min(4.8vmin,26px); }
   .brandMini .bw .s1 { color:#2f9fd6; } .brandMini .bw .s2 { color:#f59e0b; }
@@ -40,10 +41,10 @@
   /* ===== 開始畫面 ===== */
   #startScreen { background:radial-gradient(circle at 50% 35%,#ffd86b 0%,#f59e0b 45%,#c0392b 100%);
     align-items:center; justify-content:center; gap:3.5vmin; }
-  #startHero { width:40vmin; height:46vmin; animation:bobF 1.4s ease-in-out infinite; }
+  #startHero { width:30vmin; height:36vmin; margin-top:14vmin; animation:bobF 1.4s ease-in-out infinite; }
   #startHero svg { width:100%; height:100%; overflow:visible; }
   @keyframes bobF { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-2vmin) rotate(2deg)} }
-  .logo { font-size:13vmin; font-weight:900; color:#fff; letter-spacing:.6vmin;
+  .logo { font-size:13vmin; font-weight:900; color:#fff; letter-spacing:.6vmin; line-height:1.15;
     text-shadow:0 1vmin 0 #8e2424, 0 1.6vmin 2vmin rgba(0,0,0,.35); }
   #playBtn { border:none; cursor:pointer; font-size:8vmin; line-height:1; padding-left:1vmin;
     width:21vmin; height:21vmin; border-radius:50%; color:#fff;
@@ -113,6 +114,8 @@
     background-position:0 0,0 40%,1vmin 50%; background-size:auto,100% 36%,16vmin 3vmin; }
   #arena.stage3 .floor { background:repeating-linear-gradient(90deg,#2c3460 0 10vmin,#243056 10vmin 20vmin); border-top-color:#4a5a8a; }
 
+  #arena > .kfStreak { position:absolute; left:50%; top:21.4vmin; transform:translateX(-50%); z-index:12; }
+
   .fighter { position:absolute; bottom:22%; }
   #plyBox { left:7%; }
   #oppBox { right:7%; }
@@ -138,7 +141,7 @@
   .fx { position:fixed; z-index:60; font-size:9vmin; line-height:1; pointer-events:none; }
 
   /* 問題泡泡（怪獸出招）*/
-  #bubble { position:absolute; left:50%; top:40%; transform:translate(-50%,-50%) scale(0); z-index:25;
+  #bubble { position:absolute; left:50%; top:55%; transform:translate(-50%,-50%) scale(0); z-index:25;
     background:#fff; border:.8vmin solid #5b4a32; border-radius:6vmin; padding:2vmin 3vmin;
     display:flex; align-items:center; gap:2vmin; box-shadow:0 1.2vmin 0 rgba(0,0,0,.3);
     transition:transform .3s cubic-bezier(.34,1.56,.64,1); cursor:pointer; }
@@ -151,7 +154,7 @@
   /* 答案掣 */
   #choices { flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:2.8vmin; padding:2.8vmin; background:#fff7e0; }
   .choice { border:none; border-radius:4vmin; cursor:pointer; font-family:inherit; font-weight:900; color:#4a3a26;
-    font-size:clamp(30px,12vmin,120px); padding:3vmin 1vmin; box-shadow:0 1.2vmin 0 rgba(0,0,0,.18);
+    font-size:min(clamp(30px,12vmin,120px), calc(72vw / var(--n,5))); min-width:0; min-height:20vmin; padding:3vmin 1vmin; box-shadow:0 1.2vmin 0 rgba(0,0,0,.18);
     transition:transform .1s; text-transform:lowercase; }
   .choice:nth-child(1){ background:#ffd6d6; } .choice:nth-child(2){ background:#d6e8ff; }
   .choice:active { transform:translateY(.8vmin); box-shadow:0 .4vmin 0 rgba(0,0,0,.18); }
@@ -199,7 +202,7 @@
 <!-- 開始畫面 -->
 <div id="startScreen" class="screen show">
   <div class="brandMini">
-    <span class="bb"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="30" r="13" fill="#7a5230"/><circle cx="78" cy="30" r="13" fill="#7a5230"/><circle cx="22" cy="30" r="6" fill="#ff5d73"/><circle cx="78" cy="30" r="6" fill="#ff5d73"/><circle cx="50" cy="50" r="32" fill="#7a5230"/><circle cx="50" cy="54" r="26" fill="#ffe0c4"/><path d="M24 46 Q26 30 50 28 Q74 30 76 46 Q66 38 50 40 Q34 38 24 46 Z" fill="#7a5230"/><circle cx="40" cy="55" r="4" fill="#3a2a1a"/><circle cx="60" cy="55" r="4" fill="#3a2a1a"/><circle cx="41.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="33" cy="63" r="4.5" fill="#ffb3c1"/><circle cx="67" cy="63" r="4.5" fill="#ffb3c1"/><path d="M42 65 Q50 72 58 65" stroke="#c2502f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="bb"><img src="/favicon.svg" alt=""></span>
     <span class="bw"><span class="ln"><span class="s1">Smart</span> <span class="s2">Kids</span></span><span class="gm">GAME</span></span>
   </div>
   <div id="startHero"></div>
@@ -261,6 +264,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
+<script src="../shared/kidfun.js?v=20261227"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -393,6 +397,10 @@ function monsterSVG(i){
   P.push(`<circle cx="30" cy="49" r="5.5" fill="url(#${u}i)"/><circle cx="30" cy="49" r="2.4" fill="#160606"/><circle cx="31.6" cy="46.8" r="1.5" fill="#fff"/>`);
   P.push(`<path d="M18 64 Q34 78 50 66 Q34 70 18 64 Z" fill="#5a1020" stroke="${d}" stroke-width="1.6"/>`);
   P.push(`<path d="M24 65 L27 73 L31 65 Z" fill="#fff"/><path d="M38 66 L41 74 L45 66 Z" fill="#fff"/>`);
+  // 每關對手有件唔同嘅行頭
+  if(i%4===1) P.push(`<path d="M19 30 Q50 14 81 30 L82 39 Q50 24 18 39 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/><path d="M80 32 L98 24 L92 36 L100 44 L81 40 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/>`);
+  if(i%4===2) P.push(`<rect x="33" y="-16" width="34" height="30" rx="3" fill="#3a3355"/><rect x="33" y="3" width="34" height="7" fill="#ff6f91"/><rect x="22" y="11" width="56" height="7" rx="3.5" fill="#3a3355"/>`);
+  if(i%4===3) P.push(`<path d="M30 17 L25 -10 L39 3 L50 -15 L61 3 L75 -10 L70 17 Q50 9 30 17 Z" fill="#ffd34d" stroke="#d9a82a" stroke-width="2"/><circle cx="50" cy="4" r="3.4" fill="#e23b5b"/><circle cx="35" cy="7" r="2.4" fill="#4fb0e8"/><circle cx="65" cy="7" r="2.4" fill="#4fb0e8"/>`);
   P.push(`</svg>`);
   return P.join("");
 }
@@ -473,12 +481,20 @@ function burstFx(centerEl, emoji, n=6){
     setTimeout(()=>el.remove(),1500); }
 }
 
+/* 觀眾席：小動物打氣，打中就一齊跳 */
+const FANS = ["🐶","🐱","🐰","🐻","🐼","🐸","🐵","🐥","🐷","🦊"];
+const combo = KidFun.streak($("arena"));
+const ROUND = ["one","two","three","four"];
+function fansCheer(){ document.querySelectorAll("#arena .kfScene i").forEach((f,i)=>f.animate([{marginBottom:"0"},{marginBottom:(4+i%3*1.5)+"vmin"},{marginBottom:"0"},{marginBottom:"2vmin"},{marginBottom:"0"}],{duration:760,delay:i%4*50})); }
+
 async function startBattle(){
   const lv=state.levels[state.level];
   state.oppMaxHp=lv.hp; state.oppHp=lv.hp; state.plyHp=MAX_PLY_HP;
   state.queue=shuffle(lv.pool);
   showScreen("gameScreen");
   const arena=$("arena"); arena.classList.remove("stage0","stage1","stage2","stage3"); arena.classList.add("stage"+(state.level%4));
+  KidFun.scene(arena, arena.querySelector(".floor"), shuffle(FANS).map((f,i)=>[f, 5+i*10, 25.5, 9, "cheer"]));
+  combo.miss();
   $("bubble").classList.remove("show");
   $("choices").classList.add("locked");
   document.querySelectorAll(".choice").forEach(b=>{ b.textContent=""; b.className="choice"; });
@@ -490,7 +506,8 @@ async function startBattle(){
   opp.innerHTML=monsterSVG(state.level); opp.parentElement.classList.remove("faint");
   ply.innerHTML=girlSVG(); ply.parentElement.classList.remove("faint");
   opp.parentElement.style.transform=""; ply.parentElement.style.transform=""; opp.parentElement.style.opacity="1"; ply.parentElement.style.opacity="1";
-  await wait(400);
+  KidFun.banner("ROUND "+(state.level+1), 1300); speakEn("Round "+ROUND[state.level%4]+"! Fight!");
+  await wait(1500);
   $("oppSprite").classList.add("idle"); $("plySprite").classList.add("idle");
   await wait(300);
   nextQuestion();
@@ -510,6 +527,7 @@ function nextQuestion(){
   // 兩個選擇
   const pool=state.levels[state.level].pool.map(p=>p[0]).filter(w=>w!==word);
   const opts=shuffle([word, shuffle(pool)[0]]);
+  $("choices").style.setProperty("--n", Math.max(...opts.map(o=>o.length)));
   document.querySelectorAll(".choice").forEach((b,i)=>{ b.textContent=opts[i]; b.className="choice"; });
   $("choices").classList.remove("locked");
   state.busy=false;
@@ -525,6 +543,7 @@ async function answer(btn){
   if(correct){
     btn.classList.add("right"); buttons.forEach(b=>{ if(b!==btn) b.classList.add("dim"); });
     sfx.right(); speakEn(state.word);
+    const power=combo.hit();                      // 連中三次 → SUPER
     await wait(650);
     $("bubble").classList.remove("show");
     const ply=$("plySprite"), opp=$("oppSprite");
@@ -532,17 +551,25 @@ async function answer(btn){
     // 輪流出三招：氣功波 → 出掌 → 踢腳
     const atk=["energy","palm","kick"][(state.oppMaxHp-state.oppHp)%3];
     ply.classList.remove("lungeR","palmR","kickR"); void ply.offsetWidth;
-    if(atk==="energy"){ ply.classList.add("lungeR"); await flyFx(ENERGY_ORB, ply, opp); }
+    if(power){
+      KidFun.banner("SUPER!",1100); ply.classList.add("lungeR"); await wait(300);
+      [0,1,2].forEach(k=>setTimeout(()=>flyFx(ENERGY_ORB, ply, opp), k*130));
+      await wait(720); ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("kickR"); await wait(290);
+      KidFun.flash(); KidFun.shake($("arena"));
+    }
+    else if(atk==="energy"){ ply.classList.add("lungeR"); await flyFx(ENERGY_ORB, ply, opp); }
     else if(atk==="palm"){ ply.classList.add("palmR"); await wait(250); }
     else { ply.classList.add("kickR"); await wait(290); }
     sfx.hit();
     opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt");
+    fansCheer();
     burstFx(opp, atk==="energy"?"✨":(atk==="kick"?"👊":"💥"), 6);
     state.oppHp--; state.learned.set(state.word,state.icon);
     renderHp();
     await wait(650);
     if(state.oppHp<=0){ winBattle(); return; }
   } else {
+    combo.miss();
     btn.classList.add("wrong"); rightBtn.classList.add("right");
     buttons.forEach(b=>{ if(b!==btn && b!==rightBtn) b.classList.add("dim"); });
     sfx.wrong();
@@ -571,8 +598,9 @@ async function answer(btn){
 async function winBattle(){
   const opp=$("oppSprite");
   opp.classList.remove("idle","hurt"); opp.parentElement.classList.add("faint");
-  sfx.win(); burstFx(opp,"⭐",8);
-  await wait(1000);
+  sfx.win(); burstFx(opp,"⭐",8); KidFun.banner("K.O.!",1300); KidFun.confetti(24); fansCheer();
+  await wait(1300);
+  if(state.level===1 || state.level>=state.levels.length-1) await KidFun.award("english",{lang:"en"});   // 打完第 2、第 4 關有貼紙
   if(state.level>=state.levels.length-1){ showResult(true); return; }
   state.level++;
   await startBattle();
@@ -591,7 +619,7 @@ function showResult(won){
   document.querySelector("#"+scr+" .endStars").textContent = won ? "⭐".repeat(state.levels.length) : "⭐".repeat(state.level);
   const box=$("learnedWords"); box.innerHTML="";
   if(won){ state.learned.forEach((icon,word)=>{ const c=document.createElement("div"); c.className="learnedChip"; c.innerHTML=icon+" "+word; c.addEventListener("click",()=>speakEn(word)); box.appendChild(c); }); }
-  if(won) sfx.win();
+  if(won){ sfx.win(); KidFun.confetti(60); }
   showScreen(scr);
 }
 
@@ -633,7 +661,11 @@ if(inRest()) enterRest();
 $("startHero").innerHTML=girlSVG();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
-$("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
+$("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); startBattle(); });   // 重打同一關
+KidFun.scene($("startScreen"), $("startHero"), [["🐶",8,2,15,"cheer"],["🐱",22,1,15,"cheer"],["🐰",78,1,15,"cheer"],["🐻",92,2,15,"cheer"],["🥊",16,62,11,"float"],["⭐",84,64,10,"float"]]);
+KidFun.bookButton($("startScreen"));
+KidFun.music("english",{beside:true});
+KidFun.tickle($("oppSprite"));
 $("speakBtn").addEventListener("click", e=>{ e.stopPropagation(); });
 $("bubble").addEventListener("click", ()=>{ if(state.word) speakEn(state.word); });
 document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click", ()=>answer(b)));

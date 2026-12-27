@@ -27,7 +27,8 @@
     box-shadow:0 .8vmin 0 rgba(0,0,0,.12); }
   .brandMini .bb { width:min(10vmin,54px); height:min(10vmin,54px); border-radius:2.6vmin;
     background:#ffb02e; box-shadow:0 .5vmin 0 #e8901a; display:flex; align-items:center; justify-content:center; flex:none; }
-  .brandMini .bb svg { width:74%; height:74%; }
+  .brandMini .bb { background:none; box-shadow:none; }
+  .brandMini .bb img { width:100%; height:100%; border-radius:2.6vmin; }
   .brandMini .bw { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
   .brandMini .bw .ln { font-weight:800; font-size:min(4.8vmin,26px); }
   .brandMini .bw .s1 { color:#2f9fd6; } .brandMini .bw .s2 { color:#f59e0b; }
@@ -37,14 +38,14 @@
   /* ===== 開始畫面 ===== */
   #titleScreen {
     background: linear-gradient(#aee7ff 0%, #d8f4ff 55%, #b9e8a0 55%, #8fd470 100%);
-    align-items:center; justify-content:center; gap:4vmin;
+    align-items:center; justify-content:center; gap:2.6vmin;
   }
-  #titleScreen .logo { font-size:13vmin; font-weight:900; color:#fff;
+  #titleScreen .logo { line-height:1.1; font-size:11.5vmin; font-weight:900; color:#fff;
     text-shadow: 0 1vmin 0 #f59e0b, 0 1.6vmin 2vmin rgba(0,0,0,.25); letter-spacing:1vmin; }
-  #titleHero { width:34vmin; height:34vmin; animation: bob 1.6s ease-in-out infinite; }
+  #titleHero { width:26vmin; height:26vmin; margin-top:12vmin; animation: bob 1.6s ease-in-out infinite; }
   #playBtn {
-    border:none; cursor:pointer; font-size:9vmin; line-height:1;
-    width:22vmin; height:22vmin; border-radius:50%;
+    border:none; cursor:pointer; font-size:7.4vmin; line-height:1; color:#fff; padding-left:1vmin;
+    width:18vmin; height:18vmin; border-radius:50%;
     background:radial-gradient(circle at 35% 30%, #ffd86b, #f59e0b);
     box-shadow:0 1.4vmin 0 #c47b06, 0 2vmin 3vmin rgba(0,0,0,.25);
     animation: pulse 1.2s ease-in-out infinite;
@@ -169,6 +170,9 @@
   #speakBtn { border:none; background:#ffe9b3; border-radius:50%; width:5.5vmin; height:5.5vmin;
     font-size:3vmin; cursor:pointer; box-shadow:0 .5vmin 0 #d8b96a; align-self:flex-end;
     pointer-events:none; }
+
+  #plyHpPanel { flex-wrap:wrap; max-width:36vmin; }
+  #plyHpPanel .kfStreak { margin:0 auto; }
 
   /* 自訂 SVG 圖示（跟字體大小縮放） */
   .icn { width:1.3em; height:1em; display:inline-block; vertical-align:middle; overflow:visible; }
@@ -313,12 +317,12 @@
 <!-- 開始畫面 -->
 <div id="titleScreen" class="screen show">
   <div class="brandMini">
-    <span class="bb"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="30" r="13" fill="#7a5230"/><circle cx="78" cy="30" r="13" fill="#7a5230"/><circle cx="22" cy="30" r="6" fill="#ff5d73"/><circle cx="78" cy="30" r="6" fill="#ff5d73"/><circle cx="50" cy="50" r="32" fill="#7a5230"/><circle cx="50" cy="54" r="26" fill="#ffe0c4"/><path d="M24 46 Q26 30 50 28 Q74 30 76 46 Q66 38 50 40 Q34 38 24 46 Z" fill="#7a5230"/><circle cx="40" cy="55" r="4" fill="#3a2a1a"/><circle cx="60" cy="55" r="4" fill="#3a2a1a"/><circle cx="41.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="33" cy="63" r="4.5" fill="#ffb3c1"/><circle cx="67" cy="63" r="4.5" fill="#ffb3c1"/><path d="M42 65 Q50 72 58 65" stroke="#c2502f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="bb"><img src="/favicon.svg" alt=""></span>
     <span class="bw"><span class="ln"><span class="s1">Smart</span> <span class="s2">Kids</span></span><span class="gm">GAME</span></span>
   </div>
   <div id="titleHero"></div>
   <div class="logo">識字小戰士</div>
-  <button id="playBtn">▶</button>
+  <button id="playBtn" aria-label="開始">▶</button>
 </div>
 
 <!-- 對戰畫面 -->
@@ -405,6 +409,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
+<script src="../shared/kidfun.js?v=20261227"></script>
 <script>
 "use strict";
 
@@ -820,6 +825,22 @@ function burstFx(centerEl, emoji, n=6){
   }
 }
 
+/* ================= 場景佈置（每關唔同）================= */
+const SCENES = [
+  [["house",60,41,17],["tree",30,40,21],["tree",96,40,20],["bush",45,39,7],["flower",50,6,9],["tulip",56,14,8],["flower",36,24,7],["🦋",42,62,6,"float"]],
+  [["palm",31,42,27],["umbrella",58,40,16],["🐚",48,8,6],["🦀",60,16,7,"cheer"],["⛵",44,58,9,"float"],["palm",97,40,24]],
+  [["pine",30,57,26],["pine",42,58,20],["pine",60,58,22],["pine",96,56,27],["mushroom",50,8,9],["mushroom",56,18,6],["🦉",68,72,7,"float"],["bush",38,50,8]],
+  [["volcano",50,48,30],["rock",34,24,7],["rock",60,10,9],["rock",95,34,8]],
+  [["crystal",33,46,16],["crystal",60,10,12],["lamp",44,48,22],["🦇",50,80,7,"float"],["crystal",96,44,14]],
+  [["crystal",32,48,20],["crystal",45,46,13],["crystal",96,44,18],["🌟",52,82,6,"float"],["🪐",64,74,11,"float"],["crystal",61,6,11]],
+];
+// 每關件裝備有自己嘅招式
+const ATTACKS = ["⭐","🗡️","🌟","💫","⚡","🔥"];
+const combo = KidFun.streak($("plyHpPanel"));
+// 關卡地圖：記住去到邊關，唔使次次由頭嚟過
+const map = KidFun.levelMap($("titleScreen"), $("playBtn"), { id:"literacy", icons:["🌳","🏖️","🌲","🌋","💎","👑"],
+  pick:i=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(i); } });
+
 /* ================= 對戰流程 ================= */
 async function startBattle(){
   const lv = LEVELS[state.level];
@@ -833,6 +854,9 @@ async function startBattle(){
   const arena = $("arena");
   arena.classList.remove("s0","s1","s2","s3","s4","s5");
   arena.classList.add("s" + Math.min(state.level, 5));
+  KidFun.scene(arena, $("oppPlatform"), SCENES[Math.min(state.level,5)]);
+  KidFun.reach("literacy", state.level);
+  combo.miss();
   $("bubble").classList.remove("show");
   $("choices").classList.add("locked");
   document.querySelectorAll(".choice").forEach(b=>{ b.textContent=""; b.className="choice"; });
@@ -905,13 +929,20 @@ async function answer(btn){
     buttons.forEach(b=>{ if(b!==btn) b.classList.add("dim"); });
     sfx.right();
     speak(state.word);
+    const power = combo.hit();                   // 連中三次 → 必殺技
     await wait(700);
 
     // 自己攻擊對手
     $("bubble").classList.remove("show");
     const ply = $("plySprite"), opp = $("oppSprite");
     ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("lungeR");
-    await flyFx("⭐", ply, opp);
+    if(power){
+      KidFun.banner("必殺技！", 1200);
+      await wait(350);
+      ["🌈","⭐","💥","🌟"].forEach((e,i)=>setTimeout(()=>flyFx(e, ply, opp), i*110));
+      await wait(760);
+      KidFun.flash(); KidFun.shake($("arena"));
+    } else await flyFx(ATTACKS[Math.min(state.level, ATTACKS.length-1)], ply, opp);
     sfx.hit();
     opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt");
     burstFx(opp, "✨", 6);
@@ -924,6 +955,7 @@ async function answer(btn){
 
     if(state.oppHp <= 0){ winBattle(); return; }
   } else {
+    combo.miss();
     btn.classList.add("wrong");
     rightBtn.classList.add("right");
     buttons.forEach(b=>{ if(b!==btn && b!==rightBtn) b.classList.add("dim"); });
@@ -960,11 +992,14 @@ async function winBattle(){
   await wait(1000);
 
   if(state.level >= LEVELS.length - 1){
+    await KidFun.award("literacy");
     showResult(true);
     return;
   }
   state.level++;
+  KidFun.reach("literacy", state.level);
   await showVictory();   // 慶祝畫面
+  if(state.level % 2 === 0) await KidFun.award("literacy");   // 每兩關一張貼紙
   startBattle();         // 新敵人出場
 }
 
@@ -1029,13 +1064,14 @@ function showResult(won){
     chip.addEventListener("click", ()=>speak(word));
     box.appendChild(chip);
   });
-  if(won) sfx.win();
+  if(won){ sfx.win(); KidFun.confetti(60); }
+  state.won = won;
   showScreen("resultScreen");
 }
 
-function newGame(){
+function newGame(level){
   engaged = true; lastTick = Date.now();   // 開始計遊玩時間
-  state.level = 0;
+  state.level = level || 0;
   state.correctCount = 0;
   state.correctMap = new Map();
   startBattle();
@@ -1069,6 +1105,7 @@ function endRest(){
   $("restScreen").classList.remove("show");
   playMs = 0; restUntil = 0; lastTick = 0; engaged = false;
   try { localStorage.setItem("wg_playMs","0"); localStorage.removeItem("wg_restUntil"); } catch(e){}
+  map.draw();
   showScreen("titleScreen");   // 休息完返開始畫面
 }
 
@@ -1101,8 +1138,13 @@ if(inRest()) enterRest();   // 一載入若仲喺休息時段，即刻擋住
 /* ================= 事件 ================= */
 $("titleHero").innerHTML = girlSVG(0);
 
-$("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(); });
-$("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
+// 輸咗：重玩同一關；全部打贏：返開始畫面自己揀
+$("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(map.current()); });
+$("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); if(state.won){ map.draw(); showScreen("titleScreen"); } else newGame(state.level); });
+KidFun.scene($("titleScreen"), $("titleHero"), [["tree",12,44,27],["house",87,43,24],["tree",99,41,20],["bush",21,41,9],["flower",8,14,12],["tulip",17,8,11],["mushroom",82,10,11],["flower",93,20,12],["🦋",25,64,7,"float"]]);
+KidFun.bookButton($("titleScreen"));
+KidFun.music("literacy");
+KidFun.tickle($("oppSprite"));
 // 撳對話框任何地方都重播語音
 $("bubble").addEventListener("click", ()=>{ if(state.word) speak(state.word); });
 document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click", ()=>answer(b)));

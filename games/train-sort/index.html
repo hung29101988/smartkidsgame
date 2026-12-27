@@ -85,6 +85,23 @@
       repeating-linear-gradient(90deg,#7a5a34 0 .55vmin, transparent .55vmin 3vmin); }
   #arches { height:11vmin; background-repeat:repeat-x; background-position:center top; background-size:auto 100%; }
 
+  /* 路線：而家去到第幾站 */
+  #route { flex:none; margin-left:auto; display:flex; align-items:center; gap:.9vmin; }
+  #route i { width:1.7vmin; height:1.7vmin; border-radius:50%; background:#cfdbe6; }
+  #route i.done { background:#5fbf3f; }
+  #route i.here { width:auto; height:auto; background:none; font-style:normal; font-size:4.6vmin; line-height:1; }
+  #route i.gift { width:auto; height:auto; background:none; font-style:normal; font-size:3vmin; line-height:1; }
+  @media (max-aspect-ratio:1/1){ #route { display:none; } }
+  .loco { cursor:pointer; }
+  .carriage.good .cbody { border:.9vmin solid #43c25a !important; }
+  .carriage.good .cbody::after { content:"✓"; position:absolute; right:.6vmin; bottom:.6vmin; width:5.4vmin; height:5.4vmin; border-radius:50%;
+    background:#43c25a; color:#fff; font:900 4vmin/5.4vmin sans-serif; text-align:center; }
+  .carriage.bad { animation:shake .4s ease 2; }
+  .carriage.tell { animation:tell .9s ease; z-index:3; }
+  @keyframes tell { 40%{ transform:translateY(-3vmin) scale(1.16); } }
+  .card.hintCard { animation:hintCard .8s ease-in-out infinite; }
+  @keyframes hintCard { 50%{ transform:scale(1.07); box-shadow:0 0 0 1.2vmin rgba(255,193,60,.85); } }
+
   /* 月台（卡池）*/
   #yard { flex:0 0 auto; min-height:var(--yardH,26vmin); display:flex; flex-wrap:wrap; align-items:center; align-content:center; justify-content:center;
     gap:2.4vmin; padding:2.6vmin 4vmin calc(4vmin + env(safe-area-inset-bottom));
@@ -152,7 +169,7 @@
 <!-- 遊戲 -->
 <div id="gameScreen" class="screen">
   <div id="topbar">
-    <div id="prompt"><span id="promptText">由細到大排！</span></div>
+    <div id="prompt"><span id="promptText">由細到大排！</span><span id="route" aria-hidden="true"></span></div>
     <button id="sayBtn" aria-label="讀多次">🔊</button>
     <div id="station">第 1 站</div>
   </div>
@@ -177,6 +194,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
+<script src="../shared/kidfun.js?v=20261227"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -221,7 +239,7 @@ function buildPlaylist(){
 let LEVELS = buildPlaylist();
 
 /* ===== MiniMax 圖預載（未有圖時 fallback 返 SVG）===== */
-const ASSET_V = "20260918";                       // 換圖後 bump 一下，令瀏覽器/CDN 快取失效
+const ASSET_V = "20261015";                       // 換圖後 bump 一下，令瀏覽器/CDN 快取失效
 const IMGSRC = k => "img/"+k+".jpg?v="+ASSET_V;
 const IMG_KEYS = (()=>{ const s=new Set(["ball","apple","star","duck","strawberry","tree"]);
   STORIES.forEach(st=>(st.imgs||[]).forEach(k=>s.add(k))); return [...s]; })();
@@ -355,13 +373,23 @@ function computeCW(n){
 }
 
 /* ===== 遊戲狀態 ===== */
-let lvl=0, items=[], slots=[], busy=false;
+let lvl=0, items=[], slots=[], busy=false, fails=0, sceneNow=-1;
+const SCENES = [
+  [["tree",6,0,38],["bush",24,6,14],["tree",44,0,34],["tree",66,2,40],["bush",82,14,12],["tree",96,0,36],["balloon",95,62,17,"float"],["🦋",30,80,6,"float"]],
+  [["palm",5,0,42],["palm",48,0,38],["⛵",70,30,14,"float"],["palm",94,0,44],["☁️",30,76,10,"float"],["🐳",60,2,14,"float"]],
+  [["pine",4,0,40],["pine",18,0,34],["pine",38,0,42],["pine",60,0,36],["pine",80,0,44],["pine",95,0,36],["🦉",28,74,7,"float"]],
+  [["snowpine",5,0,40],["snowman",24,10,22],["snowpine",46,0,38],["snowpine",70,0,42],["snowman",86,10,20],["snowpine",97,0,36],["❄️",16,74,7,"float"],["❄️",58,80,6,"float"]],
+];
 
 function render(){
   const level=LEVELS[lvl];
   const n = level.type==="emoji" ? level.items.length : level.n;
   computeCW(n);
-  $("gameScreen").className = "screen show sc"+(Math.floor(lvl/3)%4);
+  const sc=Math.floor(lvl/3)%4;
+  $("gameScreen").className = "screen show sc"+sc;
+  if(sc!==sceneNow){ sceneNow=sc; KidFun.scene($("trainArea"), $("train"), SCENES[sc]); }
+  // 每 3 站有份禮物
+  $("route").innerHTML = LEVELS.map((_,i)=> i===lvl?'<i class="here">🚂</i>' : i<lvl?'<i class="done"></i>' : (i%3===2?'<i class="gift">🎁</i>':'<i></i>')).join("");
   $("station").textContent = "第 "+(lvl+1)+" 站";
   $("promptText").textContent = level.prompt;
   // 火車：車頭 + n 卡
@@ -380,11 +408,13 @@ function render(){
   // 月台：未擺入嘅卡
   const placed = new Set(slots.filter(x=>x!=null));
   $("yard").innerHTML = items.filter(x=>!placed.has(x.id))
-    .map(x=>`<div class="card" data-id="${x.id}">${cardContent(level,x)}</div>`).join("");
+    .map(x=>`<div class="card ${fails>=2 && x.rank===firstEmpty()?"hintCard":""}" data-id="${x.id}">${cardContent(level,x)}</div>`).join("");   // 錯兩次就提示下一張
   bind();
 }
 
 function bind(){
+  const lo=$("train").querySelector(".loco");      // 撳車頭會響笛
+  if(lo) lo.addEventListener("click", ()=>{ if(busy) return; KidFun.jingle([523,440,523],.17,"square",.09); puffSmoke(); lo.animate([{transform:"scale(1)"},{transform:"scale(1.08,.94)"},{transform:"scale(1)"}],{duration:300}); });
   $("yard").querySelectorAll(".card").forEach(el=>{
     el.addEventListener("pointerdown", e=>startDrag(e, +el.dataset.id, el, null));
   });
@@ -469,14 +499,31 @@ function placeCardAt(id, s){
 function placeCard(id){ placeCardAt(id, firstEmpty()); }   // 撳一下＝下一個空格
 function removeSlot(s){ slots[s]=null; sfx.click(); render(); }
 
-function check(){
-  const ok = slots.every((cid,i)=> items.find(x=>x.id===cid).rank===i );
-  if(ok){ depart(); }
-  else {
-    sfx.wrong(); $("train").classList.add("shake");
-    speak("再試多次");
-    setTimeout(()=>$("train").classList.remove("shake"),450);
+/* 排啱：逐張卡講一次，好似睇返個故事 */
+async function tellStory(){
+  const says=slots.map(cid=>items.find(x=>x.id===cid).say);
+  if(!says[0]) return;
+  for(let i=0;i<says.length;i++){
+    if(inRest()) return;
+    const c=$("train").querySelector(`.carriage[data-slot="${i}"]`); if(c) c.classList.add("tell");
+    speak(says[i]); await new Promise(r=>setTimeout(r, LEVELS[lvl].type==="emoji" ? 500+says[i].length*230 : 700));
   }
+}
+async function check(){
+  if(busy || firstEmpty()>=0) return;
+  const bad = slots.map((cid,i)=> items.find(x=>x.id===cid).rank===i ? -1 : i).filter(i=>i>=0);
+  busy=true;
+  const cars=[...$("train").querySelectorAll(".carriage")];
+  if(!bad.length){
+    fails=0; sfx.win(); cars.forEach(c=>c.classList.add("good"));
+    await tellStory();
+    depart(); return;
+  }
+  // 錯：啱嘅留低，錯嘅先返月台，一睇就知邊張要再諗
+  fails++; sfx.wrong();
+  cars.forEach((c,i)=>c.classList.add(bad.includes(i)?"bad":"good"));
+  speak(bad.length<slots.length ? "綠色嗰啲啱喇，其他再試吓" : "再試多次");
+  setTimeout(()=>{ bad.forEach(i=>{ slots[i]=null; }); busy=false; render(); }, 1300);
 }
 
 /* 新火車由右邊入 */
@@ -493,8 +540,9 @@ function depart(){
   const tr=$("train");
   tr.style.transition="transform 1.3s cubic-bezier(.4,.05,.6,1)";
   tr.style.transform="translateX(-130vw)";   // 成功：向左駛走
-  setTimeout(()=>{
+  setTimeout(async ()=>{
     lvl++;
+    if(lvl%3===0) await KidFun.award("train");     // 每 3 站一張貼紙
     if(lvl>=LEVELS.length){ tr.style.transition=""; win(); busy=false; return; }
     slots = new Array(LEVELS[lvl].type==="emoji"?LEVELS[lvl].items.length:LEVELS[lvl].n).fill(null);
     items = buildItems(LEVELS[lvl]);
@@ -518,12 +566,12 @@ function puffSmoke(){
 
 function startLevel(){
   LEVELS = buildPlaylist();
-  lvl=0; busy=false;
+  lvl=0; busy=false; fails=0;
   slots = new Array(LEVELS[0].type==="emoji"?LEVELS[0].items.length:LEVELS[0].n).fill(null);
   items = buildItems(LEVELS[0]);
   showScreen("gameScreen"); render(); enterTrain(); speak(LEVELS[0].prompt);
 }
-function win(){ showScreen("winScreen"); sfx.win(); speak("嘩！你排好晒所有火車，好叻呀！"); }
+function win(){ showScreen("winScreen"); sfx.win(); KidFun.confetti(60); speak("嘩！你排好晒所有火車，好叻呀！"); }
 
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 
@@ -641,6 +689,9 @@ $("startHero").innerHTML = `<svg viewBox="0 0 260 152" xmlns="http://www.w3.org/
 /* ===== 事件 ===== */
 $("playBtn").addEventListener("click", ()=>{ if(inRest())return; ac(); engaged=true; lastTick=Date.now(); startLevel(); });
 $("replayBtn").addEventListener("click", ()=>{ if(inRest())return; startLevel(); });
+KidFun.scene($("startScreen"), $("startHero"), [["tree",9,44,28],["house",88,43,24],["bush",22,41,9],["tree",99,41,20],["flower",8,14,12],["tulip",18,8,11],["mushroom",82,10,11],["flower",93,18,12],["balloon",80,70,18,"float"]]);
+KidFun.bookButton($("startScreen"));
+KidFun.music("train");
 $("sayBtn").addEventListener("click", (e)=>{ e.stopPropagation(); speak(LEVELS[lvl]?LEVELS[lvl].prompt:""); });
 addEventListener("resize", ()=>{ if($("gameScreen").classList.contains("show") && !busy) render(); });
 preloadImgs(()=>{ if($("gameScreen").classList.contains("show")) render(); });

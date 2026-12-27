@@ -52,6 +52,12 @@
     padding:.06em .45em .12em .8em; margin-top:1.8vmin; display:inline-block; }
   .tagline { margin-top:2.6vmin; font-size:4.4vmin; font-weight:700; color:#5b7a2e; }
 
+  /* 貼紙簿 */
+  #stickerBtn { z-index:1; border:4px solid #fff; border-radius:50vmax; background:linear-gradient(#ffd96b,#f7ae2b); color:#6b3f05; cursor:pointer;
+    font-family:'Baloo 2',"PingFang HK",sans-serif; font-weight:800; font-size:clamp(20px,5vmin,28px); padding:10px 28px; min-height:56px; box-shadow:0 6px 0 #cb8411; }
+  #stickerBtn:active { transform:translateY(3px); box-shadow:0 3px 0 #cb8411; }
+  .stkCount { margin-top:6px; font-size:13px; font-weight:800; color:#b5651d; background:#ffefc2; border-radius:50vmax; padding:2px 12px; }
+
   /* 分類標題 */
   .sectitle { z-index:1; width:100%; max-width:760px; margin:1vmin auto -1.5vmin;
     padding-left:3vmin; font-weight:900; color:#4a6a1e; font-size:clamp(19px,5.2vmin,27px); }
@@ -164,6 +170,8 @@
   </header>
 
   <!-- 遊戲 -->
+  <button id="stickerBtn" hidden>📒 我的貼紙簿</button>
+
   <h2 class="sectitle">🎮 遊戲</h2>
   <section class="carousel" aria-label="遊戲">
     <button class="cbtn prev" type="button" aria-label="上一個">❮</button>
@@ -208,7 +216,7 @@
         </svg>
       </div>
       <div class="name">識字小戰士</div>
-      <div class="meta">中文認字 · 4 個關卡</div>
+      <div class="meta">中文認字 · 6 個關卡</div>
       <div class="desc">用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</div>
       <span class="playPill">▶</span>
     </a>
@@ -582,6 +590,27 @@
     window.addEventListener('resize', update);
     update();
   });
+  </script>
+
+  <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
+  <script src="games/shared/kidfun.js?v=20261227"></script>
+  <script>
+  (function(){
+    var K=window.KidFun; if(!K) return;
+    var b=document.getElementById('stickerBtn'); b.hidden=false;
+    b.addEventListener('click', K.openBook);
+    var link={literacy:'literacy-warrior',math:'math-adventure',english:'english-fighter',castle:'castle-defense',train:'train-sort'};
+    function paint(){
+      b.textContent='📒 我的貼紙簿 '+K.owned().length+'/'+K.TOTAL;
+      K.PAGES.forEach(function(p){
+        var name=document.querySelector('.card[href="games/'+link[p.id]+'/"] .name'); if(!name) return;
+        var s=name.parentNode.querySelector('.stkCount');
+        if(!s){ s=document.createElement('div'); s.className='stkCount'; name.insertAdjacentElement('afterend', s); }
+        s.textContent='貼紙 '+K.pageCount(p.id)+'/'+p.items.length;
+      });
+    }
+    paint(); window.addEventListener('pageshow', paint);
+  })();
   </script>
 
   <!-- Cloudflare Web Analytics -->

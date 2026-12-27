@@ -32,7 +32,8 @@
     box-shadow:0 .8vmin 0 rgba(0,0,0,.12); }
   .brandMini .bb { width:min(10vmin,54px); height:min(10vmin,54px); border-radius:2.6vmin;
     background:#ffb02e; box-shadow:0 .5vmin 0 #e8901a; display:flex; align-items:center; justify-content:center; flex:none; }
-  .brandMini .bb svg { width:74%; height:74%; }
+  .brandMini .bb { background:none; box-shadow:none; }
+  .brandMini .bb img { width:100%; height:100%; border-radius:2.6vmin; }
   .brandMini .bw { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
   .brandMini .bw .ln { font-weight:800; font-size:min(4.8vmin,26px); }
   .brandMini .bw .s1 { color:#2f9fd6; } .brandMini .bw .s2 { color:#f59e0b; }
@@ -41,8 +42,8 @@
 
   /* ===== 開始畫面 ===== */
   #startScreen { background:linear-gradient(#9fe0ff 0%,#d4f3ff 55%,#bdee8e 55%,#8fd96b 100%);
-    align-items:center; justify-content:center; gap:4vmin; }
-  #startHero { width:34vmin; height:40vmin; animation:hop 1.2s ease-in-out infinite; }
+    align-items:center; justify-content:center; gap:3vmin; }
+  #startHero { width:27vmin; height:32vmin; margin-top:14vmin; animation:hop 1.2s ease-in-out infinite; }
   #startHero svg { width:100%; height:100%; overflow:visible; }
   @keyframes hop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2.4vmin)} }
   .logo { font-size:12vmin; font-weight:900; color:#fff; letter-spacing:.8vmin;
@@ -57,10 +58,17 @@
   /* ===== 遊戲畫面 ===== */
   #gameScreen { background:#9fe0ff; }
   #hud { position:absolute; top:0; left:0; right:0; z-index:30;
-    display:flex; justify-content:space-between; align-items:center; padding:2vmin 3vmin 0 14vmin; }
-  #hearts { font-size:6vmin; letter-spacing:.4vmin; filter:drop-shadow(0 .4vmin 0 rgba(0,0,0,.15)); }
-  #progress { font-size:4.8vmin; font-weight:900; color:#fff; background:#5b8f2e;
-    border-radius:50vmin; padding:.6vmin 3vmin; box-shadow:0 .7vmin 0 #3f6b1f; display:flex; align-items:center; gap:1vmin; }
+    display:flex; align-items:center; gap:1.6vmin; padding:2vmin 2vmin 0 12.5vmin; white-space:nowrap; }
+  #hearts { font-size:4.4vmin; letter-spacing:.2vmin; filter:drop-shadow(0 .4vmin 0 rgba(0,0,0,.15)); }
+  #coins { font-size:3.8vmin; font-weight:900; color:#7a4d08; background:#ffe9a0; border-radius:50vmin; padding:.6vmin 2vmin; box-shadow:0 .6vmin 0 #d8a32e; display:flex; align-items:center; gap:.8vmin; }
+  .coinIco, .coin { background:radial-gradient(circle at 36% 30%,#fff3b0 0 12%,#ffd34d 34%,#f0a51e 100%); border-radius:50%; box-shadow:inset 0 0 0 .5vmin #e0951a; }
+  .coinIco { width:.95em; height:.95em; display:inline-block; vertical-align:-.12em; }
+  .coin { position:absolute; width:7.5vmin; height:7.5vmin; z-index:18; animation:coinSpin 1s ease-in-out infinite; }
+  @keyframes coinSpin { 50%{ transform:scaleX(.45); } }
+  #tapHint { position:absolute; left:27%; bottom:calc(18% + 8vmin); font-size:13vmin; line-height:1; z-index:26; pointer-events:none; animation:tapBob .6s ease-in-out infinite; }
+  @keyframes tapBob { 50%{ transform:translateY(-2vmin) scale(1.12); } }
+  #progress { font-size:3.8vmin; font-weight:900; color:#fff; background:#5b8f2e;
+    border-radius:50vmin; padding:.6vmin 2vmin; box-shadow:0 .7vmin 0 #3f6b1f; display:flex; align-items:center; gap:1vmin; }
 
   #world { flex:0 0 62%; position:relative; overflow:hidden;
     --sky1:#7cc8f5; --sky2:#aee3ff; --sky3:#d6f3ff; --hill1:#8fcf7a; --hill2:#9fd98a;
@@ -80,7 +88,8 @@
       radial-gradient(closest-side at 55% 100%, var(--hill1) 0 16vmin, transparent 16vmin),
       radial-gradient(closest-side at 78% 100%, var(--hill2) 0 24vmin, transparent 24vmin);
     background-repeat:no-repeat; opacity:.85; }
-  #bgFar.scroll { animation:farScroll 9s linear infinite; }
+  #bgFar { animation:farScroll 9s linear infinite paused; }
+  #bgFar.scroll { animation-play-state:running; }
   @keyframes farScroll { from{transform:translateX(0)} to{transform:translateX(-33.33%)} }
   /* 雲 */
   .cloud { position:absolute; background:#fff; border-radius:50vmin; opacity:.9; }
@@ -120,7 +129,7 @@
   @keyframes armSwing { 0%,100%{transform:rotate(-16deg)} 50%{transform:rotate(16deg)} }
 
   /* 怪獸 */
-  #monster { position:absolute; left:105%; bottom:18%; width:26vmin; height:26vmin; z-index:15; }
+  #monster { position:absolute; left:105%; bottom:18%; width:23vmin; height:23vmin; z-index:15; }
   #monsterSprite { width:100%; height:100%; }
   #monsterSprite svg { width:100%; height:100%; overflow:visible; }
   #monsterSprite.idle { animation:mbob 1.6s ease-in-out infinite; }
@@ -131,12 +140,20 @@
   /* 問題泡泡（黐喺怪獸正上方）*/
   #qBubble { position:absolute; left:50%; bottom:96%; z-index:25;
     transform:translate(-50%,0) scale(0); transform-origin:bottom center;
-    background:#fff; border:.8vmin solid #5b4a32; border-radius:5vmin; padding:1.4vmin 3.6vmin;
+    background:#fff; border:.8vmin solid #5b4a32; border-radius:4vmin; padding:.6vmin 2.6vmin 1.4vmin; text-align:center;
     box-shadow:0 1.2vmin 0 rgba(0,0,0,.15); transition:transform .3s cubic-bezier(.34,1.56,.64,1); white-space:nowrap; }
   #qBubble.show { transform:translate(-50%,0) scale(1); }
   #qBubble::after { content:""; position:absolute; bottom:-3vmin; left:50%; margin-left:-2vmin;
     border:2vmin solid transparent; border-top-color:#5b4a32; }
-  #qText { font-size:10vmin; font-weight:900; color:#3a4a8a; }
+  #qText { font-size:7.6vmin; line-height:1.2; font-weight:900; color:#3a4a8a; }
+  /* 數得到嘅圖：加＝兩堆，減＝後面嗰幾個打交叉 */
+  #qPics { display:flex; align-items:center; justify-content:center; gap:1.4vmin; }
+  #qPics .grp { display:grid; grid-template-columns:repeat(var(--c,1),4vmin); gap:.3vmin; }
+  #qPics .grp + .grp { border-left:.5vmin dotted #c9bda4; padding-left:1.4vmin; }
+  #qPics b { font-size:3.7vmin; line-height:4.1vmin; height:4.1vmin; font-weight:400; text-align:center; position:relative; transition:transform .15s; }
+  #qPics b.gone::after { content:"✕"; position:absolute; inset:0; color:#d00; font-weight:900; font-size:4.6vmin; }
+  #qPics b.gone span { opacity:.35; }
+  #qPics b.count { transform:scale(1.5) translateY(-.6vmin); z-index:2; }
 
   /* 旗桿（座底會喺程式即時對齊女仔鞋底）*/
   #flag { position:absolute; left:140%; bottom:18%; width:8vmin; height:62%; z-index:14; }
@@ -206,7 +223,7 @@
 <!-- 開始畫面 -->
 <div id="startScreen" class="screen show">
   <div class="brandMini">
-    <span class="bb"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="30" r="13" fill="#7a5230"/><circle cx="78" cy="30" r="13" fill="#7a5230"/><circle cx="22" cy="30" r="6" fill="#ff5d73"/><circle cx="78" cy="30" r="6" fill="#ff5d73"/><circle cx="50" cy="50" r="32" fill="#7a5230"/><circle cx="50" cy="54" r="26" fill="#ffe0c4"/><path d="M24 46 Q26 30 50 28 Q74 30 76 46 Q66 38 50 40 Q34 38 24 46 Z" fill="#7a5230"/><circle cx="40" cy="55" r="4" fill="#3a2a1a"/><circle cx="60" cy="55" r="4" fill="#3a2a1a"/><circle cx="41.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="33" cy="63" r="4.5" fill="#ffb3c1"/><circle cx="67" cy="63" r="4.5" fill="#ffb3c1"/><path d="M42 65 Q50 72 58 65" stroke="#c2502f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="bb"><img src="/favicon.svg" alt=""></span>
     <span class="bw"><span class="ln"><span class="s1">Smart</span> <span class="s2">Kids</span></span><span class="gm">GAME</span></span>
   </div>
   <div id="startHero"></div>
@@ -219,6 +236,7 @@
   <div id="hud">
     <span id="hearts"></span>
     <span id="progress">🚩 0/10</span>
+    <span id="coins"><i class="coinIco"></i><span id="coinN">0</span></span>
   </div>
   <div id="world">
     <div id="bgFar"></div>
@@ -228,7 +246,7 @@
     <div id="flag"></div>
     <div id="castle"></div>
     <div id="monster">
-      <div id="qBubble"><span id="qText">1＋1</span></div>
+      <div id="qBubble"><div id="qText">1＋1</div><div id="qPics"></div></div>
       <div id="monsterSprite"></div>
     </div>
     <div id="chest"></div>
@@ -242,7 +260,7 @@
 
 <!-- GAME OVER -->
 <div id="overScreen" class="screen endScreen">
-  <div class="endEmoji">💔</div>
+  <div class="endEmoji">💪</div>
   <div class="endScore" id="overScore">🚩 0/10</div>
   <button class="endBtn" id="retryBtn">↺</button>
 </div>
@@ -269,6 +287,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
+<script src="../shared/kidfun.js?v=20261227"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -544,19 +563,32 @@ function makeQuestion(i){
   }
   let dist; do{ dist = ans + (Math.random()<0.5?-1:1)*rand(1,2); } while(dist<1 || dist>10 || dist===ans);
   const options = Math.random()<0.5 ? [ans,dist] : [dist,ans];
-  return { text:`${a} ${op} ${b}`, spoken:`${a} ${op==="＋"?"加":"減"} ${b} 等於幾呀`, answer:ans, options };
+  return { a, b, op, text:`${a} ${op} ${b}`, spoken:`${a} ${op==="＋"?"加":"減"} ${b} 等於幾呀`, answer:ans, options };
 }
 
 /* ================= 遊戲狀態 ================= */
 const ENCOUNTER = "58%";
-const state = { hearts:3, idx:0, gear:0, dead:false, busy:false };
+const state = { hearts:3, idx:0, gear:0, coins:0, dead:false, busy:false, walking:false, hop:null, power:false };
+const SCENES = [
+  [["tree",8,17,27],["bush",24,17,9],["flower",33,17,10],["house",50,17,22],["tulip",64,17,9],["tree",78,17,30],["bush",92,17,8]],
+  [["cactus",10,17,20],["rock",28,17,8],["cactus",46,17,15],["palm",66,17,30],["rock",84,17,10]],
+  [["pine",6,17,30],["mushroom",20,17,10],["pine",34,17,24],["pine",52,17,32],["mushroom",68,17,8],["bush",80,17,10],["pine",94,17,26]],
+  [["crystal",10,17,16],["lamp",30,17,28],["mushroom",46,17,12],["crystal",64,17,20],["lamp",86,17,28]],
+  [["snowpine",8,17,28],["lamp",26,17,28],["snowman",44,17,16],["snowpine",62,17,24],["snowpine",74,17,30],["lamp",92,17,28]],
+];
+const FRUITS = ["🍎","🍓","🍊","🐥","⭐","🌸","🍪","🐟"];
+const combo = KidFun.streak($("hud"));
+let sceneNow = -1;
 
 function renderHud(){
   $("hearts").textContent = "❤️".repeat(state.hearts) + "🤍".repeat(3-state.hearts);
   $("progress").textContent = "🚩 " + state.idx + "/10";
+  $("coinN").textContent = state.coins;
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
-function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc; }
+function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc;
+  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); } }
+function propsGo(on){ const s=$("world").querySelector(".kfScene"); if(s) s.classList.toggle("go",on); }
 
 function burstFx(centerEl, emoji, n=6){
   const r = centerEl.getBoundingClientRect();
@@ -567,34 +599,75 @@ function burstFx(centerEl, emoji, n=6){
     setTimeout(()=>el.remove(),1500); }
 }
 
+/* ---- 行路時撳一撳就跳起執金幣（冇撳都冇損失）---- */
+function hop(){
+  if(!state.walking || state.hop) return;
+  const h=$("tapHint"); if(h) h.remove();
+  sfx.jump();
+  $("girl").animate([{transform:"translateY(0)"},{transform:"translateY(-19vmin)",offset:.45},{transform:"translateY(0)"}],{duration:620,easing:"ease-in-out"});
+  state.hop = wait(640).then(()=>{ state.hop=null; });
+}
+function coinRun(ms, travel){
+  const world=$("world"), girl=$("girl");
+  const coins=[108,128,148].map(x=>{ const c=document.createElement("div"); c.className="coin"; c.style.left=x+"%"; c.style.bottom="calc(18% + 32vmin)"; world.appendChild(c);
+    void c.offsetWidth; c.style.transition=`left ${ms}ms linear`; c.style.left=(x-travel)+"%"; return c; });
+  const t=setInterval(()=>{ const g=girl.getBoundingClientRect();
+    coins.forEach(c=>{ if(c._got) return; const r=c.getBoundingClientRect();
+      if(r.left<g.right-g.width*.1 && r.right>g.left+g.width*.1 && r.bottom>g.top+g.height*.03){
+        c._got=true; state.coins++; renderHud(); KidFun.jingle([988,1319],.07,"square",.08); burstFx(c,"✨",4); c.remove(); } }); },50);
+  setTimeout(()=>{ clearInterval(t); coins.forEach(c=>c.remove()); }, ms+60);
+}
+
 /* ---- 行去下一隻怪獸 ---- */
 async function walkToMonster(){
   const girl=$("girl"), monster=$("monster"), sprite=$("monsterSprite"), ground=$("ground"), far=$("bgFar");
   setScene(state.idx);   // 每兩隻怪獸換背景場景
   sprite.classList.remove("idle","squish");
-  monster.style.transition="none"; monster.style.left="106%"; monster.style.opacity="1"; monster.style.transform="";
+  monster.style.transition="none"; monster.style.left="178%"; monster.style.opacity="1"; monster.style.transform="";
   sprite.innerHTML = monsterSVG(state.idx);
   void monster.offsetWidth;   // 強制 reflow，等過渡動畫生效
   girl.classList.add("walking"); ground.classList.add("scroll"); far.classList.add("scroll");
   document.querySelectorAll(".cloud").forEach(c=>c.classList.add("scroll"));
   let st=0; const stepTimer=setInterval(()=>{ if(++st%2) sfx.step(); },150);
-  monster.style.transition="left 1.6s linear"; monster.style.left=ENCOUNTER;
-  await wait(1650);
+  const ms = state.idx===0 ? 3400 : 2700;
+  monster.style.transition=`left ${ms}ms linear`; monster.style.left=ENCOUNTER;
+  propsGo(true); state.walking=true; coinRun(ms, 120);
+  if(state.idx===0){ const h=document.createElement("div"); h.id="tapHint"; h.textContent="👆"; $("world").appendChild(h); speak("撳一撳，跳起執金幣"); }
+  await wait(ms+50);
+  state.walking=false; propsGo(false); if($("tapHint")) $("tapHint").remove();
+  if(state.hop) await state.hop;                 // 等佢落返地先問問題
   clearInterval(stepTimer);
   girl.classList.remove("walking"); ground.classList.remove("scroll"); far.classList.remove("scroll");
   document.querySelectorAll(".cloud").forEach(c=>c.classList.remove("scroll"));
   sprite.classList.add("idle");
 }
 
+/* ---- 圖案幫手：加＝兩堆，減＝打交叉 ---- */
+function drawPics(q){
+  const f=FRUITS[state.idx%FRUITS.length];
+  const grp=(n,gone)=>`<span class="grp" style="--c:${Math.min(5,n)}">`+Array.from({length:n},(_,i)=>`<b class="${i>=n-gone?"gone":""}"><span>${f}</span></b>`).join("")+`</span>`;
+  $("qPics").innerHTML = q.op==="＋" ? grp(q.a,0)+grp(q.b,0) : grp(q.a,q.b);
+}
+const ZH_NUM = ["","一","二","三","四","五","六","七","八","九","十"];
+/* 答錯：一齊數一次，再俾佢答 */
+async function countTogether(){
+  const all=[...$("qPics").querySelectorAll("b:not(.gone)")];
+  speak("一齊數吓"); await wait(1100);
+  for(let i=0;i<all.length;i++){
+    if(!$("gameScreen").classList.contains("show") || inRest()) return;
+    all.forEach(e=>e.classList.remove("count")); all[i].classList.add("count"); speak(ZH_NUM[i+1]); await wait(680); }
+  all.forEach(e=>e.classList.remove("count"));
+}
+
 /* ---- 問問題，啱咗先 resolve ---- */
 function askQuestion(q){
   return new Promise(resolve=>{
     const bub=$("qBubble");
-    $("qText").textContent = q.text;
+    $("qText").textContent = q.text; drawPics(q);
     bub.classList.add("show");
     speak(q.spoken);
     const btns=[...document.querySelectorAll(".choice")];
-    btns.forEach((b,i)=>{ b.textContent=q.options[i]; b.className="choice show"; });
+    btns.forEach((b,i)=>{ b.textContent=q.options[i]; b.className="choice show"; b.style.pointerEvents=""; });
     $("choices").classList.remove("locked");
     function cleanup(){ btns.forEach(b=>b.className="choice"); bub.classList.remove("show"); }
     btns.forEach(b=>{
@@ -604,14 +677,16 @@ function askQuestion(q){
         if(val===q.answer){
           state.busy=true; $("choices").classList.add("locked");
           b.classList.add("right"); btns.forEach(x=>{ if(x!==b) x.classList.add("wrong"); });
-          sfx.right(); speak("啱！" + q.answer);
+          sfx.right(); speak("啱！" + q.answer); state.power=combo.hit();
           setTimeout(()=>{ cleanup(); resolve(true); }, 650);
         } else {
           // 答錯：扣心心，封咗呢個掣
           b.classList.add("wrong"); b.style.pointerEvents="none";
-          state.hearts--; renderHud(); sfx.wrong();
+          state.hearts--; renderHud(); sfx.wrong(); combo.miss();
           $("girl").animate([{transform:"translateX(0)"},{transform:"translateX(-3vmin)"},{transform:"translateX(0)"}],{duration:300});
-          if(state.hearts<=0){ state.dead=true; cleanup(); resolve(false); }
+          if(state.hearts<=0){ state.dead=true; cleanup(); resolve(false); return; }
+          $("choices").classList.add("locked");
+          countTogether().then(()=>$("choices").classList.remove("locked"));
         }
       };
     });
@@ -641,6 +716,7 @@ async function defeatAndJump(){
   sfx.jump();
   await wait(630);   // 隻腳啱啱掂到怪獸頭頂 → 即刻開始壓扁
   sfx.stomp(); sprite.classList.add("squish"); burstFx(monster,"⭐",6);
+  if(state.power){ state.power=false; state.coins+=5; KidFun.banner("超級一踩！",1200); KidFun.flash(); KidFun.shake($("world")); KidFun.confetti(24); }
   await wait(230);   // 女仔踩完彈起
   monster.style.transition="transform .45s ease-in, opacity .45s"; monster.style.transform="translateY(10vmin) rotate(35deg)"; monster.style.opacity="0";
   await wait(450);
@@ -673,6 +749,7 @@ async function treasureChest(){
 /* ---- 終點旗桿 + 入城堡（孖寶兄弟過關）---- */
 function worldScroll(on){
   const m = on ? "add" : "remove";
+  propsGo(on);
   $("girl").classList[m]("walking"); $("ground").classList[m]("scroll"); $("bgFar").classList[m]("scroll");
   document.querySelectorAll(".cloud").forEach(c=>c.classList[m]("scroll"));
 }
@@ -753,20 +830,23 @@ async function flagpoleSequence(){
   girl.classList.remove("walking");
   sfx.win(); burstFx(castle,"🎉",12);
   await wait(700);
+  await KidFun.award("math");
   showWin();
 }
 
-async function runGame(){
-  state.hearts=3; state.idx=0; state.gear=0; state.dead=false; state.busy=false;
+// resume＝由跌低嗰隻怪獸繼續，唔使由頭嚟過
+async function runGame(resume){
+  if(!resume){ state.idx=0; state.gear=0; state.coins=0; }
+  state.hearts=3; state.dead=false; state.busy=false; state.walking=false; state.hop=null; state.power=false; combo.miss();
   renderHud();
   showScreen("gameScreen");
-  setScene(0);
+  setScene(state.idx);
   // 取消上一局殘留嘅 fill:forwards 動畫（唔係嘅話女仔會保持隱形）
   const girl=$("girl");
   girl.getAnimations().forEach(a=>a.cancel());
   girl.classList.remove("walking");
   girl.style.transform=""; girl.style.opacity=""; girl.style.transformOrigin="";
-  girl.innerHTML = girlSVG(0);
+  girl.innerHTML = girlSVG(state.gear);
   const chest=$("chest");
   chest.getAnimations().forEach(a=>a.cancel());
   chest.classList.remove("open"); chest.style.display="none"; chest.style.opacity=""; chest.style.transform="";
@@ -784,7 +864,8 @@ async function runGame(){
     if(!ok || state.dead){ await gameOver(); return; }
     await defeatAndJump();
     // 每打贏兩隻怪獸開一個寶箱（共 5 件裝備）
-    if(state.idx % 2 === 0 && state.gear < 5){ await treasureChest(); }
+    if(state.idx % 2 === 0 && state.gear < 5){ await treasureChest(); if(state.hearts<3){ state.hearts++; renderHud(); } }   // 寶箱順手加返粒心
+    if(state.idx === 5) await KidFun.award("math");      // 行到一半有份禮物
   }
   await flagpoleSequence();
 }
@@ -799,8 +880,8 @@ async function gameOver(){
 }
 
 function showWin(){
-  $("winScore").textContent = "10/10";
-  sfx.win();
+  $("winScore").innerHTML = `🚩 10/10 ・ <i class="coinIco"></i> ${state.coins}`;
+  sfx.win(); KidFun.confetti(60);
   showScreen("winScreen");
 }
 
@@ -833,7 +914,12 @@ if(inRest()) enterRest();
 /* ================= 事件 ================= */
 $("startHero").innerHTML = girlSVG(0);
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
-$("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
+$("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(true); });
+$("world").addEventListener("pointerdown", hop);
+KidFun.scene($("startScreen"), $("startHero"), [["tree",10,44,28],["house",88,43,24],["bush",24,41,9],["flower",9,14,12],["mushroom",18,8,11],["tulip",83,10,11],["⭐",26,62,7,"float"],["⭐",74,66,7,"float"],["flower",93,14,12]]);
+KidFun.bookButton($("startScreen"));
+KidFun.music("math");
+KidFun.tickle($("monsterSprite"));
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
 document.addEventListener("gesturestart", e=>e.preventDefault());
 document.addEventListener("contextmenu", e=>e.preventDefault());

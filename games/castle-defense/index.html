@@ -30,7 +30,8 @@
     box-shadow:0 .8vmin 0 rgba(0,0,0,.12); }
   .brandMini .bb { width:min(10vmin,54px); height:min(10vmin,54px); border-radius:2.6vmin;
     background:#ffb02e; box-shadow:0 .5vmin 0 #e8901a; display:flex; align-items:center; justify-content:center; flex:none; }
-  .brandMini .bb svg { width:74%; height:74%; }
+  .brandMini .bb { background:none; box-shadow:none; }
+  .brandMini .bb img { width:100%; height:100%; border-radius:2.6vmin; }
   .brandMini .bw { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
   .brandMini .bw .ln { font-weight:800; font-size:min(4.8vmin,26px); }
   .brandMini .bw .s1 { color:#2f9fd6; } .brandMini .bw .s2 { color:#f59e0b; }
@@ -39,10 +40,10 @@
 
   /* ===== 開始畫面 ===== */
   #startScreen { background:linear-gradient(#aee7ff 0%,#d8f4ff 52%,#b9e8a0 52%,#8fd470 100%);
-    align-items:center; justify-content:center; gap:3.5vmin; }
-  #startHero { width:52vmin; height:50vmin; }
+    align-items:center; justify-content:center; gap:2.6vmin; }
+  #startHero { width:46vmin; height:44vmin; margin-top:12vmin; }
   #startHero svg { width:100%; height:100%; overflow:visible; }
-  .logo { font-family:'Baloo 2',sans-serif; font-size:12.5vmin; font-weight:800; color:#fff; letter-spacing:.3vmin;
+  .logo { line-height:1.1; font-family:'Baloo 2',sans-serif; font-size:12.5vmin; font-weight:800; color:#fff; letter-spacing:.3vmin;
     text-shadow:0 1vmin 0 #f59e0b, 0 1.6vmin 2vmin rgba(0,0,0,.25); }
   #playBtn { border:none; cursor:pointer; font-size:8vmin; line-height:1; padding-left:1vmin;
     width:21vmin; height:21vmin; border-radius:50%; color:#fff;
@@ -145,6 +146,9 @@
   .unit .ubody { line-height:1; text-align:center; }
   .unit.ally .ubody { animation:walkA .55s ease-in-out infinite; }
   .unit.ally .ubody svg { height:13vmin; width:auto; display:block; margin:0 auto; }
+  /* 三連擊：巨型士兵 */
+  .unit.ally.mega .ubody svg { height:25vmin; filter:drop-shadow(0 0 1.6vmin #ffd34d); }
+  .unit.ally.mega .uhp { width:15vmin; }
   @keyframes walkA { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-1.6vmin) rotate(4deg)} }
   .unit.mon .ubody { animation:walkM .7s ease-in-out infinite; }
   @keyframes walkM { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-1.2vmin)} }
@@ -234,9 +238,9 @@
   /* ===== 橫向（landscape）排版：兩個方向都完美玩到 ===== */
   @media (orientation:landscape){
     /* 開場 */
-    #startHero { width:40vmin; height:38vmin; }
-    .logo { font-size:10.5vmin; }
-    #playBtn { width:17vmin; height:17vmin; font-size:6.5vmin; }
+    #startHero { width:32vmin; height:30vmin; }
+    .logo { font-size:10vmin; }
+    #playBtn { width:16vmin; height:16vmin; font-size:6.2vmin; }
     /* 遊戲中：城堡窄少少，戰場闊啲 */
     #castle { width:27vmin; height:54vmin; }
     #bubble { left:15vmin; }
@@ -280,7 +284,7 @@
 <!-- 開始畫面 -->
 <div id="startScreen" class="screen show">
   <div class="brandMini">
-    <span class="bb"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="30" r="13" fill="#7a5230"/><circle cx="78" cy="30" r="13" fill="#7a5230"/><circle cx="22" cy="30" r="6" fill="#ff5d73"/><circle cx="78" cy="30" r="6" fill="#ff5d73"/><circle cx="50" cy="50" r="32" fill="#7a5230"/><circle cx="50" cy="54" r="26" fill="#ffe0c4"/><path d="M24 46 Q26 30 50 28 Q74 30 76 46 Q66 38 50 40 Q34 38 24 46 Z" fill="#7a5230"/><circle cx="40" cy="55" r="4" fill="#3a2a1a"/><circle cx="60" cy="55" r="4" fill="#3a2a1a"/><circle cx="41.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="61.5" cy="53.5" r="1.4" fill="#fff"/><circle cx="33" cy="63" r="4.5" fill="#ffb3c1"/><circle cx="67" cy="63" r="4.5" fill="#ffb3c1"/><path d="M42 65 Q50 72 58 65" stroke="#c2502f" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span class="bb"><img src="/favicon.svg" alt=""></span>
     <span class="bw"><span class="ln"><span class="s1">Smart</span> <span class="s2">Kids</span></span><span class="gm">GAME</span></span>
   </div>
   <div id="startHero"></div>
@@ -351,6 +355,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
+<script src="../shared/kidfun.js?v=20261227"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1169,10 +1174,11 @@ function spawnMonster(t){
   S.mons.push(u); renderHud();
   return u;
 }
-function spawnAlly(icon){
-  const u = { isMon:false, x: wallX()-1.5, hp:ALLY.hp+S.level, hpMax:ALLY.hp+S.level, atk:ALLY.atk, spd:ALLY.spd,
+function spawnAlly(icon, mega){
+  const k = mega?2:1, hp=(ALLY.hp+S.level)*k;
+  const u = { isMon:false, x: wallX()-1.5, hp, hpMax:hp, atk:ALLY.atk*k, spd:ALLY.spd,
     nextHit:0, dead:false, el:null };
-  u.el = mkUnit("ally", icon, u.x, u.hp);
+  u.el = mkUnit(mega?"ally mega":"ally", icon, u.x, u.hp);
   u.el.animate([{transform:"translateX(-50%) scale(0)"},{transform:"translateX(-50%) scale(1)"}],{duration:280,easing:"cubic-bezier(.34,1.56,.64,1)"});
   sfx.pop();
   S.allies.push(u);
@@ -1280,10 +1286,13 @@ async function answer(btn){
     sfx.right(); speakEn(S.word);
     S.learned.set(S.word,S.icon);
     if(!S.soldiers.includes(S.word)) S.soldiers.push(S.word);
-    spawnAlly(S.icon);
+    const mega=combo.hit();                       // 連中三次 → 巨型士兵
+    spawnAlly(S.icon, mega);
+    if(mega){ KidFun.banner("MEGA "+S.word.toUpperCase()+"!",1300); speakEn("Mega "+S.word+"!"); KidFun.shake($("arena")); await wait(700); }
     await wait(700);
     nextQuestion();
   } else {
+    combo.miss();
     btn.classList.add("wrong");
     buttons.forEach(b=>{ if(b!==btn && b!==rightBtn) b.classList.add("dim"); });
     sfx.wrong();
@@ -1301,6 +1310,20 @@ async function answer(btn){
   }
 }
 
+/* ================= 場景佈置（每關唔同）================= */
+const SCENES = [
+  [["house",52,36,17],["tree",38,34,22],["tree",80,35,20],["bush",66,33,7],["flower",45,19,7],["tulip",72,19,7],["balloon",62,66,17,"float"]],
+  [["pine",36,34,24],["pine",50,38,19],["pine",68,35,25],["pine",90,34,22],["mushroom",58,19,8],["🦉",78,70,6,"float"]],
+  [["cactus",42,34,17],["rock",58,33,7],["palm",74,33,27],["cactus",92,33,14],["🐪",50,20,10]],
+  [["snowpine",38,34,22],["snowman",54,32,14],["snowpine",72,35,25],["snowpine",92,33,20]],
+  [["lamp",40,18,27],["crystal",56,32,12],["lamp",72,18,27],["🦇",60,72,6,"float"],["crystal",90,32,14]],
+  [["crystal",40,32,14],["mushroom",54,32,13],["🦄",68,33,13,"float"],["crystal",86,32,17],["flower",60,19,7]],
+];
+const combo = KidFun.streak($("hud"), $("monLeft"));
+// 關卡地圖：記住去到邊關
+const map = KidFun.levelMap($("startScreen"), $("playBtn"), { id:"castle", label:"Level ", icons:["🍎","🐶","🥕","🍍","🐼","🐉"],
+  pick:i=>{ if(inRest()) return; audioInit(); newGame(i); } });
+
 /* ================= 關卡流程 ================= */
 function clearUnits(){
   S.allies.forEach(a=>a.el&&a.el.remove()); S.mons.forEach(m=>m.el&&m.el.remove());
@@ -1316,6 +1339,8 @@ function startLevel(i){
   S.soldiers=[];
   S.busy=false;
   const ar=$("arena"); ar.className=""; ar.classList.add("st"+i);
+  KidFun.scene(ar, $("castle"), SCENES[i]);
+  KidFun.reach("castle", i); combo.miss();
   $("castle").innerHTML=castleSVG(i);
   $("bubble").classList.remove("show");
   $("choices").classList.add("locked");
@@ -1359,8 +1384,11 @@ function fireworksOff(){ if(fwTimer){ clearInterval(fwTimer); fwTimer=null; } }
 async function levelClear(){
   stopLevel();
   $("bubble").classList.remove("show");
-  sfx.win();
-  await wait(500);
+  sfx.win(); KidFun.confetti(40);
+  KidFun.reach("castle", Math.min(S.level+1, LEVELS.length-1));
+  await wait(1100);
+  await KidFun.award("castle",{lang:"en"});       // 每守住一關一張貼紙
+  if(inRest()) return;
   if(S.level>=LEVELS.length-1){ showWin(); return; }
   $("clearTitle").textContent="Level "+(S.level+1)+" clear!";
   $("clearCastle").innerHTML=castleSVG(S.level+1);
@@ -1389,11 +1417,11 @@ function defeat(){
   setTimeout(()=>{ showScreen("overScreen"); speakEn("So close! Try again, you can do it!"); },600);
 }
 
-function newGame(){
+function newGame(i){
   fireworksOff();
   S.learned=new Map();
   engaged=true; lastTick=Date.now();
-  startLevel(0);
+  startLevel(i||0);
 }
 
 /* ================= 遊玩時間限制（全平台共用）================= */
@@ -1407,7 +1435,7 @@ function inRest(){ return restUntil>Date.now(); }
 function enterRest(){ try{speechSynthesis.cancel();}catch(e){} stopLevel(); $("restScreen").classList.add("show"); $("restTimer").textContent=fmtTime(restUntil-Date.now());
   speakEn("Time for a break! Close your eyes and rest. See you soon!"); }
 function endRest(){ $("restScreen").classList.remove("show"); playMs=0; restUntil=0; lastTick=0; engaged=false;
-  try{localStorage.setItem("wg_playMs","0"); localStorage.removeItem("wg_restUntil");}catch(e){} showScreen("startScreen"); }
+  try{localStorage.setItem("wg_playMs","0"); localStorage.removeItem("wg_restUntil");}catch(e){} map.draw(); showScreen("startScreen"); }
 function timeTick(){
   const now=Date.now();
   if(inRest()){ if(!$("restScreen").classList.contains("show")) enterRest(); $("restTimer").textContent=fmtTime(restUntil-now); return; }
@@ -1425,8 +1453,11 @@ if(inRest()) enterRest();
 
 /* ================= 事件 ================= */
 $("startHero").innerHTML=heroSceneSVG();
-$("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
-$("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); fireworksOff(); newGame(); });
+$("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(map.current()); });
+$("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); fireworksOff(); map.draw(); showScreen("startScreen"); });   // 返開始畫面自己揀關
+KidFun.scene($("startScreen"), $("startHero"), [["tree",10,45,26],["pine",22,46,18],["house",86,45,22],["tree",98,43,20],["flower",8,14,12],["mushroom",18,8,11],["tulip",83,10,11],["flower",93,18,12],["balloon",78,70,18,"float"]]);
+KidFun.bookButton($("startScreen"));
+KidFun.music("castle");
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); startLevel(S.level); });  // 重試同一關
 $("nextBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); fireworksOff(); startLevel(S.level+1); });
 $("bubble").addEventListener("click", ()=>{ if(S.word) speakEn(wantPhrase(S.word)); });
