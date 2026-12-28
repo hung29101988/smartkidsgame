@@ -282,7 +282,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228b"></script>
+<script src="../shared/kidfun.js?v=20261228c"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -319,12 +319,8 @@ const warm = a => a.forEach(n=>{ new Image().src=`/assets/art/3d/${n}.webp?v=1`;
 /* ================= 旗桿 ================= */
 function flagSVG(){
   return `<svg viewBox="0 0 40 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYEnd meet">
-    <rect x="17" y="6" width="6" height="190" rx="3" fill="#bcae8a" stroke="#8f8156" stroke-width="1.5"/>
-    <circle cx="20" cy="6" r="6" fill="#ffd34d" stroke="#d9a82a" stroke-width="1.5"/>
-    <g id="flagBanner"><path d="M17 18 L-12 28 L17 38 Z" fill="#e23b3b" stroke="#a32424" stroke-width="1.5"/><circle cx="2" cy="28" r="3" fill="#ffd34d"/></g>
-    <!-- 旗桿座（畫面最低）-->
-    <rect x="9" y="190" width="22" height="6" rx="2" fill="#bcae8a" stroke="#7a6c44" stroke-width="1.5"/>
-    <path d="M3 200 L8 196 L32 196 L37 200 Z" fill="#a89a6a" stroke="#7a6c44" stroke-width="1.5"/>
+    <image href="../../assets/art/3d/prop-pole.webp?v=1" x="0" y="0" width="40" height="200" preserveAspectRatio="xMidYMax meet"/>
+    <g id="flagBanner"><image href="../../assets/art/3d/prop-flag.webp?v=1" x="-28" y="13" width="46" height="37" preserveAspectRatio="xMaxYMid meet"/></g>
   </svg>`;
 }
 
@@ -387,6 +383,7 @@ const combo = KidFun.streak($("hud"));
 let sceneNow = -1;
 const BACKS = ["meadow","desert","forest","dusk","night"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"gnd-"+b]));
+setTimeout(()=>["pole","flag",...new Set(SCENES.flat().map(p=>p[0]))].forEach(n=>{ new Image().src="../../assets/art/3d/prop-"+n+".webp?v=1"; }),1200);   // 3D 佈置預先載入
 
 function renderHud(){
   $("hearts").textContent = "❤️".repeat(state.hearts) + "🤍".repeat(3-state.hearts);
@@ -395,7 +392,7 @@ function renderHud(){
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc;
-  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
+  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true, d3:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
 function propsGo(on){ const s=$("world").querySelector(".kfScene"); if(s) s.classList.toggle("go",on); }
 
 function burstFx(centerEl, emoji, n=6){
@@ -575,6 +572,9 @@ function girlBase(){
 }
 function centerXof(el){ const r=el.getBoundingClientRect(); return r.left+r.width/2; }
 
+// 等旗桿／城堡真係停定先量位置（慢機嘅動畫會遲開始）；最多等多 1.5 秒
+const settled=(...els)=>Promise.race([Promise.all(els.flatMap(e=>e.getAnimations()).map(a=>a.finished.catch(()=>{}))), wait(1500)]);
+
 async function flagpoleSequence(){
   const girl=$("girl"), flag=$("flag"), castle=$("castle");
   flag.innerHTML=flagSVG(); flag.style.transition="none"; flag.style.left="120%";
@@ -584,7 +584,7 @@ async function flagpoleSequence(){
   worldScroll(true);
   flag.style.transition="left 2s linear"; flag.style.left="52%";
   castle.style.transition="left 2s linear"; castle.style.left="88%";
-  await wait(2050);
+  await wait(2050); await settled(flag,castle);
   worldScroll(false);
   // 量度女仔基準位置（此刻仲未有 WAAPI 動畫）+ 旗桿位置
   const gb=girlBase();
@@ -599,7 +599,7 @@ async function flagpoleSequence(){
   await wait(620);
   // 拉旗：旗仔沿桿向下滑到最低點（同時女仔沿桿滑落）
   const banner=flag.querySelector("#flagBanner");
-  if(banner) banner.animate([{transform:"translateY(0)"},{transform:"translateY(152px)"}],{duration:1100,easing:"ease-out",fill:"forwards"});
+  if(banner) banner.animate([{transform:"translateY(0)"},{transform:"translateY(132px)"}],{duration:1100,easing:"ease-out",fill:"forwards"});
   sfx.flag();
   girl.animate([{transform:`translate(${poleTx}px,${lift}px)`},{transform:`translate(${poleTx}px,0)`}],{duration:1100,easing:"ease-in",fill:"forwards"});
   await wait(1150);
@@ -614,7 +614,7 @@ async function flagpoleSequence(){
   worldScroll(true);
   flag.style.transition="left 1.9s linear"; flag.style.left="-25%";
   castle.style.transition="left 1.9s linear"; castle.style.left="42%";
-  await wait(1950);
+  await wait(1950); await settled(castle);
   worldScroll(false);
   // 量度城堡門口（開門前嘅完整門）：中心、底、高度
   const door=castle.querySelector("#castleDoor");

@@ -350,13 +350,13 @@ function endSkin(screen, o){
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
   const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
 }
-/* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 就當 emoji */
+/* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 就當 emoji。o.d3 = 用 3d/prop-*.webp（暫時得加減大冒險用嗰 14 款） */
 function scene(box, before, items, o){
   box.querySelectorAll(":scope > .kfScene").forEach(e=>e.remove());
   const el=mk("kfScene"+(o&&o.roll?" roll":"")); const half=o&&o.roll;
   mk("kfLight","",el);
   (half?[0,1]:[0]).forEach(k=>items.forEach(([n,x,b,h,mv],i)=>{
-    const p=document.createElement("i"); if(PROP.has(n)) p.innerHTML=`<img src="${ART}prop-${n}${Q}" alt="">`; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
+    const p=document.createElement("i"); if(PROP.has(n)) p.innerHTML=`<img src="${o&&o.d3?ART+"3d/prop-"+n+".webp?v=1":ART+"prop-"+n+Q}" alt="">`; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
     p.className = mv || (/tree|pine|palm|flower|tulip|bush/.test(n)?"sway":""); p.style.transform="translateX(-50%)";
     p.style.left=(half?(x+100*k)/2:x)+"%"; p.style.bottom=b+"%"; p.style.height=h+"vmin"; p.style.animationDelay=(-(i*.73)%4)+"s"; el.appendChild(p); }));
   box.insertBefore(el,before||null); return el;
