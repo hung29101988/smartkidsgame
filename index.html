@@ -45,14 +45,16 @@
 
   /* 貼紙簿 */
   .hbtns { position:relative; z-index:4; margin-top:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:12px 14px; }
-  #stickerBtn,#fitBtn { border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
+  #stickerBtn,#fitBtn,#roomLink { border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%);
     font-family:inherit; font-weight:900; font-size:clamp(19px,3.4vmin,26px); padding:10px 30px 12px; min-height:60px; box-shadow:0 6px 0 #c97400,0 12px 20px rgba(10,40,100,.3); }
   #fitBtn { color:#fff; background:linear-gradient(#ff9cc6 0,#ff6fa6 48%,#fb4f8f 52%,#ec3a7d 100%); box-shadow:0 6px 0 #ab1f55,0 12px 20px rgba(10,40,100,.3); text-shadow:0 2px 0 rgba(140,20,70,.45); }
+  #roomLink { position:relative; text-decoration:none; color:#fff; background:linear-gradient(#9fe08a 0,#62c552 48%,#46ad3c 52%,#36952f 100%); box-shadow:0 6px 0 #22691d,0 12px 20px rgba(10,40,100,.3); text-shadow:0 2px 0 rgba(20,80,20,.45); }
+  #roomNew { position:absolute; right:-8px; top:-12px; min-width:30px; height:30px; padding:0 7px; border:3px solid #fff; border-radius:50vmax; background:#ff3d5e; color:#fff; font:800 16px/24px 'Baloo 2',sans-serif; text-align:center; text-shadow:none; } #roomNew[hidden] { display:none; }
   #stickerBtn[hidden],#fitBtn[hidden] { display:none; }
   #girl { cursor:pointer; -webkit-user-drag:none; } #girl[src*="/of-"] { width:min(27vw,270px); height:auto; left:1%; }
   #fitBtn:active { box-shadow:0 2px 0 #ab1f55 !important; }
-  #stickerBtn:active,#fitBtn:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
+  #stickerBtn:active,#fitBtn:active,#roomLink:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
 
   /* 分類標題 */
   .sectitle { width:100%; max-width:1080px; padding:0 20px; margin-bottom:-14px; font-weight:900; color:#3b2a68; font-size:clamp(26px,5vmin,38px); }
@@ -76,7 +78,7 @@
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%); box-shadow:0 5px 0 rgba(0,0,0,.25); }
   .playPill::before { content:""; border-left:21px solid #7a3b00; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
   @media(max-width:900px){ header { padding-bottom:215px; min-height:0; } .hbtns { margin-top:16px; } .cast .c1,.cast .c3 { height:165px; } .cast .c2,.cast .c4 { height:115px; } .cast .c2 { left:25%; } .cast .c4 { right:25%; } }
-  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } #stickerBtn,#fitBtn { padding:10px 18px 12px; } #girl[src*="/of-"] { width:42vw; left:2%; } }
+  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } #stickerBtn,#fitBtn,#roomLink { padding:10px 18px 12px; } #girl[src*="/of-"] { width:42vw; left:2%; } }
   @media(prefers-reduced-motion:reduce){ .bob { animation:none; } .card,.cover { transition:none; } }
 
   /* 廣告位 */
@@ -127,7 +129,7 @@
       <div class="word"><span class="s1">Smart</span> <span class="s2">Kids</span></div>
     </div>
     <div class="tagline">GAME</div>
-    <div class="hbtns"><button id="fitBtn" hidden>👗 換衫</button><button id="stickerBtn" hidden>📒 我的貼紙簿</button></div>
+    <div class="hbtns"><button id="fitBtn" hidden>👗 換衫</button><a id="roomLink" href="games/supermarket/#room">🧸 我的房間<b id="roomNew" hidden></b></a><button id="stickerBtn" hidden>📒 我的貼紙簿</button></div>
   </header>
 
   <h2 class="sectitle">揀個遊戲，一齊玩住學！</h2>
@@ -253,7 +255,7 @@
 
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261228i"></script>
+  <script src="games/shared/kidfun.js?v=20261229a"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
@@ -270,7 +272,11 @@
         s.textContent='貼紙 '+K.pageCount(p.id)+'/'+p.items.length;
       });
     }
-    paint(); window.addEventListener('pageshow', paint);
+    // 房間掣上面嘅數字 = 仲未入房睇過嘅新獎品（同 room.js 一樣用 wg_room.seen）
+    function news(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem('wg_room')).seen||[]; }catch(e){}
+      var o=K.owned(), n=0; K.PAGES.forEach(function(p){ if(p.id!=='shop') p.items.forEach(function(i){ if(o.indexOf(i[0])>=0 && seen.indexOf('p-'+i[2].toLowerCase().replace(/ /g,'-'))<0) n++; }); });
+      var b=document.getElementById('roomNew'); b.hidden=!n; b.textContent=n; }
+    paint(); news(); window.addEventListener('pageshow', function(){ paint(); news(); });
   })();
   </script>
 

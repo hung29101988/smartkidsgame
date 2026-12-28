@@ -491,5 +491,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, stkSrc, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();
