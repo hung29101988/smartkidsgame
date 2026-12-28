@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#c8925a;display:flex;flex-wrap:wrap"><script>
+// 港幣硬幣（自己畫，跟真銀嘅排位、花邊、大細比例）→ assets/art/coin-<面值>.webp。$10 銀已經過時，唔好用，十蚊用紙幣。開 recv.py 後喺 console 行 saveAll()
+const S=400, C={1:{r:25.5,zh:"壹圓",en:"ONE DOLLAR"},2:{r:28,zh:"貳圓",en:"TWO DOLLARS"},5:{r:27,zh:"伍圓",en:"FIVE DOLLARS"}};
+const SER="'Times New Roman',Times,serif", ZH="'Songti TC','STSong','PMingLiU',serif";
+function coin(v){
+  const c=document.createElement("canvas"); c.width=c.height=S; const g=c.getContext("2d"), o=C[v], R=o.r/28*184, cx=S/2, cy=S/2-6;
+  const shape=k=>{ g.beginPath(); if(v===2){ for(let i=0;i<=360;i++){ const a=i*Math.PI/180, q=R*k*(.968+.032*Math.cos(a*12)); g.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q); } g.closePath(); } else g.arc(cx,cy,R*k,0,7); };
+  const thick=v===5?13:8;                                            // 銀邊厚度：$5 最厚
+  for(let d=thick;d>0;d--){ g.save(); g.translate(0,d); shape(1); g.fillStyle=d===thick?"#4d545c":d%4<2&&v!==2?"#8a929a":"#747c85"; g.fill(); g.restore(); }
+  const metal=(k,a,b,m,e)=>{ const q=g.createConicGradient(-.6,cx,cy); [[0,a],[.1,m],[.24,b],[.36,m],[.5,a],[.62,m],[.76,b],[.88,m],[1,a]].forEach(([p,t])=>q.addColorStop(p,t)); shape(k); g.fillStyle=q; g.fill(); if(e){ const l=g.createLinearGradient(cx-R*.6,cy-R*.8,cx+R*.5,cy+R*.8); l.addColorStop(0,"rgba(255,255,255,.62)"); l.addColorStop(.45,"rgba(255,255,255,.08)"); l.addColorStop(1,"rgba(40,50,60,.22)"); g.fillStyle=l; g.fill(); } };
+  metal(1,"#f6f7f6","#aab0b4","#d3d7d8"); shape(1); g.strokeStyle="#5d666e"; g.lineWidth=3; g.stroke();
+  shape(.945); g.strokeStyle="rgba(50,58,66,.6)"; g.lineWidth=5; g.stroke(); g.save(); g.translate(1.5,2.5); shape(.94); g.strokeStyle="rgba(255,255,255,.85)"; g.lineWidth=2.5; g.stroke(); g.restore();
+  metal(.93,"#eceeed","#bfc4c6","#d9dcdc",1);
+  g.save(); shape(.93); g.clip(); for(let i=0;i<900;i++){ g.fillStyle=`rgba(${i%2?"255,255,255":"70,80,90"},.07)`; g.fillRect((i*137.5)%S,(i*61.8)%S,2,2); } g.restore();
+  const ink=v===10?"#434c55":"#3f4850";
+  if(v===10){ const r=R*.665, q=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r); q.addColorStop(0,"#fbe48c"); q.addColorStop(.45,"#e9be4c"); q.addColorStop(1,"#c08f2a"); g.beginPath(); g.arc(cx,cy,r,0,7); g.fillStyle=q; g.fill(); g.strokeStyle="#6f5a2c"; g.lineWidth=4; g.stroke(); g.beginPath(); g.arc(cx+1,cy+2,r-4,0,7); g.strokeStyle="rgba(255,248,205,.8)"; g.lineWidth=2; g.stroke(); }
+  // 壓印字：右下白邊 + 深色字
+  const press=(t,x,y,rot,font,col,hi)=>{ g.save(); g.translate(x,y); g.rotate(rot); g.font=font; g.textAlign="center"; g.textBaseline="middle"; g.fillStyle=hi||"rgba(255,255,255,.95)"; g.fillText(t,1.8,2.2); g.fillStyle=col; g.fillText(t,0,0); g.restore(); };
+  const zr=R*(v===10?.815:.70), za=v===10?.40:.50, zs=R*(v===10?.24:.27); [...o.zh].forEach((ch,i)=>{ const a=(i?1:-1)*za; press(ch,cx+Math.sin(a)*zr,cy-Math.cos(a)*zr,a,`900 ${zs}px ${ZH}`,ink); });
+  const er=R*(v===10?.815:.79), es=R*(v===10?.19:.185), W=[...o.en]; g.font=`700 ${es}px ${SER}`; const w=W.map(ch=>g.measureText(ch).width*1.12), tot=w.reduce((a,b)=>a+b); let p=-tot/2; W.forEach((ch,i)=>{ const a=(p+w[i]/2)/er; p+=w[i]; press(ch,cx+Math.sin(a)*er,cy+Math.cos(a)*er,-a,`700 ${es}px ${SER}`,ink); });
+  // 大數字：真銀係雙線空心字；線加粗少少，縮細都睇到
+  const ns=R*(v===10?.98:1.02), ny=cy+R*(v===10?-.03:.03); g.font=`700 ${ns}px ${SER}`; g.textAlign="center"; g.textBaseline="alphabetic"; const m=g.measureText(String(v)), by=ny+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2-R*.04; g.lineJoin="round";
+  const nk=v===10?"#8a4b12":"#39424b"; g.strokeStyle=v===10?"rgba(255,247,200,.9)":"rgba(255,255,255,.95)"; g.lineWidth=R*.075; g.strokeText(v,cx+2.5,by+3); g.strokeStyle=nk; g.lineWidth=R*.062; g.strokeText(v,cx,by);
+  const f=g.createLinearGradient(0,by-ns*.7,0,by); f.addColorStop(0,v===10?"#fff0ae":"#ffffff"); f.addColorStop(1,v===10?"#e2b440":"#c9ced1"); g.fillStyle=f; g.fillText(v,cx,by);
+  press("1993",cx,cy+R*(v===10?.46:.49),0,`700 ${R*.135}px ${SER}`,nk,v===10?"rgba(255,247,200,.9)":0);
+  return c; }
+const cs={}; for(const v in C){ cs[v]=coin(+v); cs[v].style.width="300px"; document.body.append(cs[v]); } for(const v in C){ const i=new Image(); i.src=cs[v].toDataURL(); i.style.width="50px"; i.style.height="50px"; document.body.append(i); }
+window.saveAll=()=>Promise.all(Object.keys(cs).map(v=>new Promise(r=>cs[v].toBlob(r,"image/webp",.92)).then(b=>fetch("http://127.0.0.1:8746/w-coin-"+v,{method:"POST",mode:"no-cors",body:b}))));
+</script></body></html>

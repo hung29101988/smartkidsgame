@@ -140,15 +140,19 @@
       <span class="thumb"><img class="cover" src="assets/art/cover-math.webp?v=20261228b" alt="" width="960" height="720"></span>
       <span class="info"><div><div class="name">加減大冒險</div><div class="meta">幼兒加減 · 跳起執金幣</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card " style="--c:#c02a72;--d:#7d1248" href="games/english-fighter/">
+    <a class="card big" style="--c:#e8452f;--d:#a3230f" href="games/supermarket/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-shop.webp?v=20261228" alt="" width="960" height="720"><span class="tag">新遊戲</span></span>
+      <span class="info"><div><div class="name">小小超市</div><div class="meta">加數 · 用港幣買嘢</div></div><span class="playPill" aria-hidden="true"></span></span>
+    </a>
+    <a class="card big" style="--c:#c02a72;--d:#7d1248" href="games/english-fighter/">
       <span class="thumb"><img class="cover" src="assets/art/cover-english.webp?v=20261228c" alt="" width="960" height="720"></span>
       <span class="info"><div><div class="name">英文大擂台</div><div class="meta">英文單字 · 4 個回合</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card " style="--c:#6a4be0;--d:#4229a3" href="games/castle-defense/">
+    <a class="card big" style="--c:#6a4be0;--d:#4229a3" href="games/castle-defense/">
       <span class="thumb"><img class="cover" src="assets/art/cover-castle.webp?v=20261228c" alt="" width="960" height="720"></span>
       <span class="info"><div><div class="name">守城小英雄</div><div class="meta">英文單字 · 6 座城堡</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card " style="--c:#0f8f93;--d:#08656a" href="games/train-sort/">
+    <a class="card big" style="--c:#0f8f93;--d:#08656a" href="games/train-sort/">
       <span class="thumb"><img class="cover" src="assets/art/cover-train.webp?v=20261228c" alt="" width="960" height="720"><span class="tag">測試中</span></span>
       <span class="info"><div><div class="name">小火車排排坐</div><div class="meta">排序邏輯 · 9 個車站</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
@@ -176,6 +180,7 @@
     <ul>
       <li><strong>識字小戰士</strong>：用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</li>
       <li><strong>加減大冒險</strong>：孖寶兄弟式嘅橫向闖關遊戲，一邊跳跳跳一邊做個位數加減。答案唔會係負數，啱晒幼稚園小朋友初學計數。</li>
+      <li><strong>小小超市</strong>：扮去超市買嘢學加數！跟購物清單揀貨，嘟一嘟睇價錢，計出一共幾多蚊，再用港幣硬幣同紙幣畀錢。由 5 以內加到 20，仲有整十數加法。</li>
       <li><strong>英文大擂台</strong>：格鬥遊戲風格嘅英文學習，功夫造型小女孩對戰怪獸。字庫涵蓋顏色、動物、數字、食物等 16 個主題共 78 個英文單字，每盤隨機出 4 關，二揀一答啱就出招。</li>
       <li><strong>守城小英雄</strong>：怪獸嚟攻城喇！睇英文字揀啱圖案，生果動物士兵就會出閘迎擊。60 個英文單字，6 關城堡逐關升級，全英文語音。</li>
       <li><strong>小火車排排坐</strong>：升小一面試常見嘅排序題！將圖卡由細到大、由少到多、由矮到高咁排上車，排啱火車就開去下一站。訓練觀察、比較同邏輯思維。</li>
@@ -248,14 +253,14 @@
 
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261228h"></script>
+  <script src="games/shared/kidfun.js?v=20261228i"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
     var b=document.getElementById('stickerBtn'); b.hidden=false;
     b.addEventListener('click', K.openBook);
     var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/hero');
-    var link={literacy:'literacy-warrior',math:'math-adventure',english:'english-fighter',castle:'castle-defense',train:'train-sort'};
+    var link={literacy:'literacy-warrior',math:'math-adventure',english:'english-fighter',castle:'castle-defense',train:'train-sort',shop:'supermarket'};
     function paint(){
       b.textContent='📒 我的貼紙簿 '+K.owned().length+'/'+K.TOTAL;
       K.PAGES.forEach(function(p){

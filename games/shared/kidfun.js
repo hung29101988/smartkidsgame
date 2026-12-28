@@ -264,6 +264,7 @@ const SONGS = {
   math:    { bpm:126, mel:[72,72,0,76,0,72,79,0,77,0,74,0,71,0,0,0, 72,72,0,76,0,79,84,0,81,79,77,74,72,0,0,0], bass:[48,48,53,43,48,45,53,48] },
   english: { bpm:120, mel:[69,0,72,69,74,0,72,69,67,0,69,72,69,0,0,0, 76,0,74,72,74,0,72,69,67,69,72,67,69,0,0,0], bass:[45,45,43,45,45,50,43,45] },
   castle:  { bpm:108, mel:[65,0,69,72,0,72,74,72,70,0,67,0,69,0,0,0, 72,0,70,69,0,67,69,70,67,0,64,0,65,0,0,0], bass:[41,45,46,41,45,41,48,41] },
+  shop:    { bpm:118, mel:[67,0,64,67,72,0,71,69,67,0,64,0,62,64,65,0, 69,0,65,69,74,0,72,71,72,0,67,0,72,0,0,0], bass:[48,48,45,43,41,50,43,48] },
   train:   { bpm:116, mel:[60,64,67,64,72,0,67,0,65,69,72,69,67,0,0,0, 60,64,67,64,74,0,72,0,71,67,69,71,72,0,0,0], bass:[48,48,41,43,48,50,43,48] },
 };
 const musicOn = () => store.get("wg_music")!=="0";
@@ -399,6 +400,7 @@ const PAGES = [
   { id:"english", zh:"英文大擂台", items:[["🥊","拳套","boxing glove"],["⚽","足球","football"],["🏀","籃球","basketball"],["🎸","結他","guitar"],["🥁","鼓","drum"],["🎺","喇叭","trumpet"],["🎨","顏料","paint"],["🏆","獎盃","trophy"]] },
   { id:"castle", zh:"守城小英雄", items:[["🐙","八爪魚","octopus"],["🐳","鯨魚","whale"],["🐬","海豚","dolphin"],["🦀","螃蟹","crab"],["🐠","熱帶魚","fish"],["🐢","海龜","turtle"],["🦕","長頸龍","dinosaur"],["🦖","暴龍","T rex"]] },
   { id:"train", zh:"小火車排排坐", items:[["🚀","火箭","rocket"],["🚁","直升機","helicopter"],["🚒","消防車","fire engine"],["🚓","警車","police car"],["🚜","拖拉機","tractor"],["⛵","帆船","sailing boat"],["🎡","摩天輪","ferris wheel"],["🛸","飛碟","flying saucer"]] },
+  { id:"shop", zh:"小小超市", items:[["🍦","雪糕","ice cream"],["🍰","蛋糕","cake"],["🥛","牛奶","milk"],["🍞","麵包","bread"],["🍓","士多啤梨","strawberry"],["🍍","菠蘿","pineapple"],["🍉","西瓜","watermelon"],["🤖","機械人","robot"]] },
 ];
 /* 貼紙 3D 圖：emoji 仍然係 localStorage 入面嘅記號（唔好改，改咗小朋友會唔見貼紙），畫面就出圖。預設檔名 w-英文名 */
 const STK_IMG = { "🌟":"star", "🏰":"stk-castle", "🐠":"w-fish", "⛵":"w-boat" };
@@ -418,7 +420,7 @@ const SHOT={ chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:
 // 答錯嘅字：隔一題就再問（以前放隊尾，一場未完都輪唔到）
 const again=(queue,pool,item)=>{ if(queue.length<2) queue.push(...pool.filter(p=>p[0]!==item[0]).sort(()=>Math.random()-.5)); queue.splice(1,0,item); };
 const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win","3d/hero-retry":"idle","3d/kung-retry":"idle",
-  "3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
+  "3d/of-0-idle":"idle","3d/of-0-win":"win","3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
 /* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
 function dress(img, name){ if(!DRESS[name]) return; img.dataset.fit=DRESS[name]; img.dataset.base=img.src; paintFit(img); }
 function paintFit(img){ const id=fit(), p=img.dataset.fit; img.src=id==="0"?img.dataset.base:p[0]==="@"?`${ART}3d/${p.slice(1)}-${id}.webp?v=1`:fitSrc(id,p); }

@@ -294,6 +294,21 @@ def build(name):
         elif n=="egg": lathe([(0,.36),(.45,.42),(.74,.85),(.68,1.3),(.42,1.78),(.18,1.98),(0,2.02)],G("#f2d3ac","#fff3df")); face(1.10); limbs(1.0,.72,.4)
         elif n=="milk":
             box((0,0,1.0),(1.10,.80,1.30),WH,.06); box((0,0,.72),(1.13,.83,.50),BL,.05); v=[(-.55,-.40,1.63),(.55,-.40,1.63),(.55,.40,1.63),(-.55,.40,1.63),(-.55,-.03,2.05),(.55,-.03,2.05),(.55,.03,2.05),(-.55,.03,2.05)]; bv(mesh("rf",v,[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)],BL),.03); box((0,0,2.12),(1.10,.10,.20),WH,.03); face(1.24,.22); limbs(1.05,.54,.4)
+        elif n=="basket":                        # 超市籃：頁面將前面一截（籃邊以下）疊喺貨品上面，貨品就好似喺籃入面
+            R=G("#d81e2c","#ff5a4b",.1,1.2); W_=G("#ffb81f","#ffe04a",.1,1.2)
+            def rr(w,d,z,k=.28): P=[]; [P.append((sx*(w-k)+math.cos(t)*k,sy*(d-k)+math.sin(t)*k,z)) for sx,sy,t0 in ((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)) for t in (rad(t0+q*30) for q in range(4))]; return P
+            tube(rr(1.42,.86,1.12),.10,R,True); tube(rr(1.33,.80,.76),.045,R,True); tube(rr(1.27,.75,.44),.045,R,True); tube(rr(1.18,.68,.10),.09,R,True); box((0,0,.08),(2.1,1.2,.08),R)
+            for i in range(-5,6): x=i/5; [tube([(x*1.06,y*.68,.10),(x*1.24,y*.86,1.12)],.05,R) for y in (-1,1)]
+            for i in range(-2,3): y=i/3; [tube([(q*1.18,y*.68,.10),(q*1.42,y*.86,1.12)],.05,R) for q in (-1,1)]
+            box((0,-.84,.62),(1.0,.08,.52),WH,.05,(rad(10),0,0)); slab([(math.sin(-i*math.pi/5)*(.19 if i%2==0 else .09),.64+math.cos(i*math.pi/5)*(.19 if i%2==0 else .09)) for i in range(10)],-.96,-.88,W_,.02)
+            tube([(-1.36,.10,1.14),(-1.22,.34,1.86),(-.62,.50,2.30),(.62,.50,2.30),(1.22,.34,1.86),(1.36,.10,1.14)],.085,W_)
+        elif n=="cash register":                 # 收銀機：螢幕留空，銀碼由網頁寫上去
+            T=G("#1597a5","#4fd6d0",.0,1.5); D=G("#0f6f80","#1f98a6",0,.6); box((0,.05,.30),(2.30,1.40,.56),D,.10); box((0,-.68,.30),(1.96,.10,.36),T,.05); tube([(-.30,-.80,.30),(-.18,-.86,.30),(.18,-.86,.30),(.30,-.80,.30)],.05,YE)
+            v=[(-1.05,-.62,.56),(1.05,-.62,.56),(1.05,.62,.56),(-1.05,.62,.56),(-1.05,-.50,.74),(1.05,-.50,.74),(1.05,.62,1.34),(-1.05,.62,1.34)]; bv(mesh("rg",v,[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)],T),.09)
+            K=["#ffffff","#ffd23f","#ff7a8a"]
+            for r_ in range(3):
+                for c_ in range(5): t=(r_+.5)/3; box((-.72+c_*.36,-.44+t*.92,.80+t*.50),(.26,.22,.12),mat("k%d"%r_,K[2] if c_==4 else K[1] if c_==3 else K[0],rough=.3,coat=.5),.04,(rad(28),0,0))
+            cyl((0,.55,1.42),.12,.40,D); box((0,.42,2.02),(2.16,.26,.92),T,.10,(rad(-6),0,0)); box((0,.29,2.02),(1.90,.06,.68),mat("scr","#12313a",rough=.25,coat=.6),.04,(rad(-6),0,0))
         elif n=="cake":
             cyl((0,0,.36),1.08,.08,WH); cyl((0,0,.72),.90,.64,G("#ffd59a","#ffe6bb"),w=.06); cyl((0,0,1.08),.92,.20,G("#ff8fb5"),w=.08); [ball((math.cos(t)*.90,math.sin(t)*.90,.98),(.13,.10,.16+.05*(i%2)),G("#ff8fb5"),seg=20) for i,t in [(i,i/16*math.tau) for i in range(16)]]
             cyl((0,0,1.34),.58,.36,G("#fff3e0"),w=.06); cyl((0,0,1.54),.60,.12,G("#ff8fb5"),w=.05); [ball((math.cos(t)*.42,math.sin(t)*.42,1.66),(.10,.10,.12),RED,seg=20) for t in [i/6*math.tau+.3 for i in range(6)]]; cyl((0,0,1.80),.05,.40,BL,w=.01); lathe([(0,2.02),(.08,2.10),(.05,2.24),(0,2.34)],mat("fl","#ffb42e",emit=1.4)); face(.74,.24,.09,k=.85)
@@ -628,7 +643,7 @@ def build(name):
         else: return False
         return True
     if not (fruit() or animal() or things()): raise SystemExit("冇呢個字："+n)
-    root.rotation_euler=(0,0,rad(16)); bpy.context.view_layer.update()
+    root.rotation_euler=(rad(14),0,0) if n=="basket" else (rad(8),0,0) if n=="cash register" else (0,0,rad(16)); bpy.context.view_layer.update()
     pt=[o.matrix_world@Vector(c) for o in bpy.data.objects if o.type in("MESH","CURVE") for c in o.bound_box]; x0,x1=min(p.x for p in pt),max(p.x for p in pt); z0,z1=min(p.z for p in pt),max(p.z for p in pt)
     def area(loc,e,sz,col,tgt=(0,0,1.1)): l=bpy.data.lights.new("l","AREA"); l.energy=e; l.size=sz; l.color=col; o=bpy.data.objects.new("l",l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); sc.collection.objects.link(o)
     area((-3.2,-4.2,4.6),240,2.8,(1,.97,.9)); area((4,-3.6,2),105,4,(.88,.94,1)); area((2.6,3.4,4),330,2,(1,.95,.85)); area((-3.4,2.6,2.4),180,2,(1,.95,.85))
