@@ -157,6 +157,7 @@
   #qPics b { font-size:3.7vmin; line-height:4.1vmin; height:4.1vmin; font-weight:400; text-align:center; position:relative; transition:transform .15s; }
   #qPics b.gone::after { content:"✕"; position:absolute; inset:0; color:#d00; font-weight:900; font-size:4.6vmin; }
   #qPics b.gone span { opacity:.35; }
+  #qPics b img { display:block; width:100%; height:100%; object-fit:contain; } #qPics b span { display:block; height:100%; }
   #qPics b.count { transform:scale(1.5) translateY(-.6vmin); z-index:2; }
   /* 撳個泡泡 = 自己數：撳一下數一個，數過嘅有個數字 */
   #qBubble { cursor:pointer; }
@@ -395,7 +396,8 @@ const SCENES = [
   [["crystal",10,17,16],["lamp",30,17,28],["mushroom",46,17,12],["crystal",64,17,20],["lamp",86,17,28]],
   [["snowpine",8,17,28],["lamp",26,17,28],["snowman",44,17,16],["snowpine",62,17,24],["snowpine",74,17,30],["lamp",92,17,28]],
 ];
-const FRUITS = ["🍎","🍓","🍊","🐥","⭐","🌸","🍪","🐟"];
+const FRUITS = ["star","w-duck","w-football","w-fish","w-dog","w-flower","w-frog","w-sun"].map(n=>`<img src="../../assets/art/3d/${n}.webp?v=2" alt="" draggable="false">`);
+addEventListener("load",()=>setTimeout(()=>{ window._fr=FRUITS.map(h=>{ const d=document.createElement("div"); d.innerHTML=h; return d; }); },500));   // 預先載圖
 const combo = KidFun.streak($("hud"));
 let sceneNow = -1;
 const BACKS = ["meadow","desert","forest","dusk","night"];
