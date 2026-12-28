@@ -361,7 +361,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228e"></script>
+<script src="../shared/kidfun.js?v=20261228f"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -405,12 +405,14 @@ function monPose(u,pose,ms){ if(!u.isMon) return; clearTimeout(u.poseT);
   if(ms) u.poseT=setTimeout(()=>{ if(!u.dead) monPose(u,"idle"); },ms); }
 
 /* ================= 城堡（6 個階段，逐關升級）：城身 → 女仔 → 前面城齒 ================= */
-const GIRL=["idle","win","hurt"].map(p=>"g0-"+p);
+// 城牆上面嘅女仔著住衣櫃嗰套衫
+const skin=()=>{ const f=KidFun.fit(); return f==="0"?"g0-":`f-${f}-`; };
+const GIRL=()=>["idle","win","hurt"].map(p=>skin()+p);
 const castlePics=k=>[`castle${k}`,`castle${k}f`];
 function castleHTML(k,pose){ k=Math.min(5,k);
-  return `<div class="c3${k>=2?" tall":""}">${img3("castle"+k)}<div class="wgirl">${GIRL.map(n=>img3(n,n==="g0-"+(pose||"idle")?"on":"")).join("")}</div>${img3("castle"+k+"f")}</div>`; }
+  return `<div class="c3${k>=2?" tall":""}">${img3("castle"+k)}<div class="wgirl">${GIRL().map(n=>img3(n,n===skin()+(pose||"idle")?"on":"")).join("")}</div>${img3("castle"+k+"f")}</div>`; }
 let girlT=0;
-function girlPose(p,ms){ clearTimeout(girlT); $("castle").querySelectorAll(".wgirl img").forEach(i=>i.classList.toggle("on",i.src.includes("g0-"+p+"."))); if(ms) girlT=setTimeout(()=>girlPose("idle"),ms); }
+function girlPose(p,ms){ clearTimeout(girlT); $("castle").querySelectorAll(".wgirl img").forEach(i=>i.classList.toggle("on",i.src.includes("-"+p+"."))); if(ms) girlT=setTimeout(()=>girlPose("idle"),ms); }
 
 /* ================= 聲音 ================= */
 let actx=null;
@@ -658,7 +660,7 @@ async function answer(btn){
 /* ================= 場景佈置（每關唔同）================= */
 const BACKS = ["meadow","forest","desert","snow","night","candy"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
-setTimeout(()=>{ const l=map.current(); warm([...castlePics(l), ...GIRL, ...BANK[l].map(w=>wordPic(w[0]))]); },1200);   // 開始畫面靜靜預載
+setTimeout(()=>{ const l=map.current(); warm([...castlePics(l), ...GIRL(), ...BANK[l].map(w=>wordPic(w[0]))]); },1200);   // 開始畫面靜靜預載
 const SCENES = [
   [["house",56,33,18],["tree",38,31,20],["tree",84,32,20],["flower",46,3,8],["tulip",74,3,8],["bush",70,30,8],["balloon",66,64,20,"float"]],
   [["pine",40,31,22],["mushroom",54,28,9],["pine",90,31,22],["mushroom",72,3,8],["bush",66,30,8]],
@@ -750,7 +752,7 @@ async function levelClear(){
 }
 
 function showWin(){
-  $("winScore").textContent="★ "+S.learned.size+" words";
+  $("winScore").textContent="★ "+S.learned.size+(S.learned.size===1?" word":" words");
   $("winParty").innerHTML=S.soldiers.map(w=>`<div class="partyGuy">${picHTML(w)}</div>`).join("");
   const box=$("learnedWords"); box.innerHTML="";
   S.learned.forEach((icon,word)=>{ const c=document.createElement("div"); c.className="learnedChip";

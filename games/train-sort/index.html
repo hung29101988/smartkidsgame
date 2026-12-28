@@ -62,6 +62,7 @@
   #train { display:flex; align-items:flex-end; gap:0; padding:0 3vmin; justify-content:center; will-change:transform; z-index:2; }
   .loco { width:28vmin; max-width:210px; flex:none; position:relative; z-index:2; margin-right:-1vmin; }
   .loco img { width:100%; height:auto; display:block; pointer-events:none; } .loco .yeah { position:absolute; inset:0; visibility:hidden; }
+  .loco.fit img:first-child { margin-top:-6.85%; } .loco.fit .yeah { top:auto; bottom:0; }
   .loco.go .yeah { visibility:visible; } .loco.go img:first-child { visibility:hidden; }
   /* 3D 車卡：底圖係車框，.cbody 啱啱好喺框入面 */
   .carriage { flex:none; width:var(--cw,19vmin); aspect-ratio:480/526; touch-action:none; position:relative; background:center/100% 100% no-repeat; }
@@ -193,7 +194,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228e"></script>
+<script src="../shared/kidfun.js?v=20261228f"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -254,8 +255,10 @@ function preloadImgs(cb){
 }
 
 /* 火車頭：女仔坐喺車廂（平時／開車歡呼兩張疊埋） */
-const locoHTML=()=>`<img src="${D3}loco-idle${V3}" alt=""><img class="yeah" src="${D3}loco-win${V3}" alt="">`;
-KidFun.preload(["3d/loco-idle","3d/loco-win"]); [1,2,3,4,5].forEach(k=>{ new Image().src=D3+"wagon"+k+V3; });
+// 著緊衣櫃嘅衫 → loco-衫-idle/win（上面留多 6.85% 闊度畀高帽，用負 margin 收返，火車位置不變）
+const locoOf=()=>{ const f=KidFun.fit(); return f==="0"?"loco-":`loco-${f}-`; };
+const locoHTML=()=>`<img src="${D3}${locoOf()}idle${V3}" alt=""><img class="yeah" src="${D3}${locoOf()}win${V3}" alt="">`;
+[locoOf()+"idle",locoOf()+"win"].forEach(n=>{ new Image().src=D3+n+V3; }); [1,2,3,4,5].forEach(k=>{ new Image().src=D3+"wagon"+k+V3; });
 
 /* ===== 卡內容：優先用 MiniMax 圖，未有就用 SVG ===== */
 function cardContent(level, item){
@@ -377,7 +380,7 @@ function render(){
   $("station").textContent = "第 "+(lvl+1)+" 站";
   $("promptText").textContent = level.prompt;
   // 火車：車頭 + n 卡
-  let t = `<div class="loco">${locoHTML()}</div>`;
+  let t = `<div class="loco${KidFun.fit()==="0"?"":" fit"}">${locoHTML()}</div>`;
   for(let i=0;i<n;i++){
     const cid = slots[i];
     const filled = cid!=null;

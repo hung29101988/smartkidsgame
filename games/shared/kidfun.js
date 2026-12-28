@@ -414,10 +414,11 @@ const books=[]; const paintBooks=()=>books.forEach(f=>f());
 const FITS=[["0","平時裝","my jacket",0],["chef","廚師","chef",0],["fire","消防員","firefighter",2],["princess","公主","princess",4],["doctor","醫生","doctor",7],["pirate","海盜","pirate",11],["space","太空人","astronaut",16],["hero","超級英雄","superhero",22],["wizard","魔法師","wizard",30]];
 const fitSrc=(id,pose)=>`${ART}3d/of-${id}-${pose||"idle"}.webp?v=1`;
 const fit=()=>{ const id=store.get("wg_outfit"), f=FITS.find(f=>f[0]===id); return f&&owned().length>=f[3]?id:"0"; };
-const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win" };
+const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win","3d/hero-retry":"idle","3d/kung-retry":"idle",
+  "3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
 /* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
 function dress(img, name){ if(!DRESS[name]) return; img.dataset.fit=DRESS[name]; img.dataset.base=img.src; paintFit(img); }
-function paintFit(img){ const id=fit(); img.src=id==="0"?img.dataset.base:fitSrc(id,img.dataset.fit); }
+function paintFit(img){ const id=fit(), p=img.dataset.fit; img.src=id==="0"?img.dataset.base:p[0]==="@"?`${ART}3d/${p.slice(1)}-${id}.webp?v=1`:fitSrc(id,p); }
 function wear(id){ store.set("wg_outfit",id); document.querySelectorAll("img[data-fit]").forEach(paintFit); }
 /* 新衫！自動著上身 */
 function newFit(f, en){ return new Promise(res=>{

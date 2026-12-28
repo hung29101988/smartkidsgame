@@ -2,11 +2,12 @@
 # 姿勢：idle atk hurt win jump；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
 # 裝備 6 = 擂台裝（拳套、頭帶、腰帶），姿勢加 fidle fpunch fkick forb
 # 換裝衣櫃：裝備位寫 chef fire princess doctor pirate space hero wizard（姿勢 idle win）
+# 衣櫃名後面加 +（例如 chef+）= 著住嗰套衫打擂台：戴拳套、唔攞嘢（姿勢 fidle fpunch fkick forb hurt win）
 # 裝備：1 劍 2 +盾 3 +盔甲 4 +頭盔 5 +披風；加 icon = 只影最新嗰件裝備
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P")+1])))
 from kit import *
-a=sys.argv[sys.argv.index("--")+1:]; OF='' if a[1].isdigit() else a[1]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]) if a[1].isdigit() else 0,a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
+a=sys.argv[sys.argv.index("--")+1:]; FI=a[1].endswith('+'); a[1]=a[1].rstrip('+'); OF='' if a[1].isdigit() else a[1]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]) if a[1].isdigit() else 0,a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
 KF=GEAR==6; GEAR=0 if KF else GEAR; g=GEAR>0 or OF not in('','hero'); base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
 P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g else (.84,-.42,.86),lf=(.05,0),rf=(-.06,0),mouth="smile",eye="dot",z=0,sd=(.28,-.12,1)),
     "atk": dict(yaw=40,lean=4,roll=9,L=(-.84,-.30,.95),R=(1.0,-.62,1.28),lf=(-.34,.05),rf=(.36,.04),mouth="open",eye="fight",z=.04,sd=(.42,-.55,.72)),
@@ -139,10 +140,11 @@ for k,sx in (("L",-1),("R",1)):
     pit=Matrix.Rotation(rad(62 if base=='fkick' and fy>1 else -34 if fy<-.2 else (24 if fy>.2 else 0)),3,"X"); eu=pit.to_euler()
     ball(an+pit@Vector((0,-.10,-.115)),(.185,.285,.135),SHOE,eu); ball(an+pit@Vector((0,-.10,-.205)),(.195,.30,.062),SOLE,eu); ball(an+pit@Vector((0,-.27,-.13)),(.15,.125,.105),SOLE,eu)
     for q in (-.13,-.06): tube([an+pit@Vector((-.075,q-.02,.0+q*.25+.005)),an+pit@Vector((.075,q-.02,.0+q*.25+.005))],.018,SOLE)
-if KF:   # 擂台裝
+if KF or FI:   # 拳套
     GL=mat("gl","#f0283a",rough=.22,coat=.8); BELT=mat("belt","#26222e",rough=.6)
     for k,sx in (("L",-1),("R",1)):
         h=Vector(P[k]); s0=Vector((sx*.37,.02,1.18)); d=(h-(s0+h)/2-Vector((sx*.12,.02,-.14))).normalized(); ball(h+d*.07,(.25,.25,.24),GL); up=Vector((-sx,-.35,.35)).normalized(); up=(up-d*up.dot(d)).normalized(); ball(h+up*.17+d*.06,(.11,.11,.12),GL,seg=32); tube([h-d*.19,h-d*.09],.185,SOLE)
+if KF:   # 頭帶、腰帶
     tube([J(math.tau*i/24,.70,.02) for i in range(24)],.05,BELT,True); ball(J(0,.70,.08),(.09,.06,.08),BELT); [tube([J(0,.70,.09),J(sx*.18,.56,.13),J(sx*.30,.40,.12)],.045,BELT) for sx in (-1,1)]
     BR=Vector((hood.x*1.012,hood.y*1.02,hood.z*1.012)); pt=lambda i:Vector((math.sin(math.tau*i/32)*BR.x*.80,-math.cos(math.tau*i/32)*BR.y*.80+.05,BR.z*.62-math.cos(math.tau*i/32)*.02))
     v=[pt(i)*q+Vector((0,0,dz)) for q,dz in ((1.0,-.10),(1.045,-.09),(1.0,.10),(.93,.115)) for i in range(32)]; tohead(mesh("hb",v,[(j*32+i,j*32+(i+1)%32,(j+1)*32+(i+1)%32,(j+1)*32+i) for j in range(3) for i in range(32)],RED,1)); tohead(ball(pt(0)*1.04,(.10,.03,.10),SOLE)); tohead(ball(pt(0)*1.055,(.055,.03,.055),GOLD))
@@ -200,7 +202,7 @@ if GEAR>=5 or OF in('hero','wizard'):   # 披風
 NEW[5]=mark()-m0
 if OF:   # 衣櫃配件
     WHITE=mat("wh","#ffffff",rough=.5); DARK=mat("dk2","#232338",rough=.45,coat=.3); GEM=mat("gem","#ff4f93",rough=.08,coat=1); SKY=mat("sky","#6fd0ff",rough=.1,coat=1)
-    h=Vector(P["R"]); d=Vector(P["sd"]).normalized(); xa=Vector((0,-1,0)).cross(d).normalized()
+    h=Vector(P["R"]) if not FI else Vector((0,0,-60)); d=Vector(P.get("sd",(0,0,1))).normalized(); xa=Vector((0,-1,0)).cross(d).normalized()
     def lat(p,m,c=(0,0,0),n=64,rot=(0,0,0),yk=1,on=1):       # 旋轉體，預設黐頭
         v=[(math.cos(t)*r_,math.sin(t)*r_*yk,z) for r_,z in p for t in [i/n*math.tau for i in range(n)]]; o=mesh("la",v,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(p)-1) for i in range(n)],m,1); o.location=c; o.rotation_euler=rot; return tohead(o) if on else o
     def star(c,r,m,th=.05,ax=None,hd_=0):                        # 企身星星

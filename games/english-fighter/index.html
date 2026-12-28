@@ -184,7 +184,8 @@
   #winScreen #learnedWords { flex:0 0 auto; max-width:94vw; max-height:none; overflow:visible; }
   #winScreen .learnedChip { font-size:3.1vmin; padding:.4vmin 1.4vmin; }
   @media (orientation:portrait){ #winScreen .learnedChip { font-size:4.2vmin; padding:.7vmin 1.8vmin; } }
-  @media (orientation:landscape){ #winScreen .kfHero, #winScreen .kfHero img { height:18vmin; } #winScreen .kfHero img[src*="/of-"] { height:21vmin; } }
+  @media (orientation:landscape){ #winScreen { gap:1.4vmin !important; padding:2vmin !important; } #winScreen .endStars { font-size:5vmin !important; min-height:0; } #winScreen .endScore { font-size:5vmin !important; } #winScreen .endBtn { width:15vmin !important; height:15vmin !important; }
+    #winScreen .kfHero, #winScreen .kfHero img { height:18vmin; } #winScreen .kfHero img[src*="/of-"] { height:21vmin; } }
   .learnedChip { background:#fff; border-radius:3vmin; padding:.8vmin 2vmin; font-size:4.4vmin; font-weight:800; color:#4a3a26;
     box-shadow:0 .6vmin 0 rgba(0,0,0,.1); text-transform:lowercase; display:flex; align-items:center; gap:1vmin; }
   .learnedChip .icn { width:1.3em; height:1em; } .learnedChip .w3 { width:1.7em; height:1.6em; object-fit:contain; }
@@ -275,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228e"></script>
+<script src="../shared/kidfun.js?v=20261228f"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -316,7 +317,9 @@ const WORD_ICON = {};
 BANK.forEach(l=>l.pool.forEach(([w,ic])=>{ WORD_ICON[w]=ic; }));
 
 /* ================= 角色（3D；所有姿勢疊埋，淨係顯示一張，換姿勢唔會閃）================= */
-const KUNG=["fidle","fpunch","fkick","forb","hurt","win"].map(p=>"k-"+p);
+// 著緊衣櫃嘅衫 → k-衫-姿勢（戴住拳套打）；平時裝 → k-姿勢
+const skin=()=>{ const f=KidFun.fit(); return f==="0"?"k-":`k-${f}-`; };
+const kung=()=>["fidle","fpunch","fkick","forb","hurt","win"].map(p=>skin()+p);
 const FOES=[{k:2,n:3},{k:3,n:4},{k:5,n:5},{k:6,n:5}];       // 四關對手：八爪魚、刺刺怪、龍牛、大王
 const foeOf=()=>FOES[state.level%4];
 const foePics=f=>{ const a=[]; for(let h=0;h<f.n;h++) a.push(`m${f.k}-idle-${h}`,`m${f.k}-attack-${h}`,`m${f.k}-hurt-${h+1}`); return a; };
@@ -326,7 +329,7 @@ async function cast(box, names){
   im[0].classList.add("on"); box.replaceChildren(...im); }
 const show=(box,n)=>{ for(const i of box.children) i.classList.toggle("on",i.dataset.n===n); };
 let poseT={};
-function girlPose(p,ms){ clearTimeout(poseT.g); show($("plySprite"),"k-"+p); if(ms) poseT.g=setTimeout(()=>girlPose("fidle"),ms); }
+function girlPose(p,ms){ clearTimeout(poseT.g); show($("plySprite"),skin()+p); if(ms) poseT.g=setTimeout(()=>girlPose("fidle"),ms); }
 function foePose(p,ms){ clearTimeout(poseT.f); const f=foeOf(), h=Math.min(f.n-1,Math.max(0,Math.floor((1-state.oppHp/state.oppMaxHp)*f.n)));   // 越打越多膠布
   show($("oppSprite"),`m${f.k}-${p}-${p==="hurt"?h+1:h}`); if(ms) poseT.f=setTimeout(()=>foePose("idle"),ms); }
 
@@ -411,11 +414,12 @@ async function startBattle(){
   $("bubble").classList.remove("show");
   $("choices").classList.add("locked");
   document.querySelectorAll(".choice").forEach(b=>{ b.textContent=""; b.className="choice"; });
-  $("plyPortrait").innerHTML=pic("k-fidle"); $("oppPortrait").innerHTML=pic(`m${foeOf().k}-idle-0`);
+  $("plyPortrait").innerHTML=pic(skin()+"fidle"); $("oppPortrait").innerHTML=pic(`m${foeOf().k}-idle-0`);
   renderHp();
   // 出場
   const opp=$("oppSprite"), ply=$("plySprite");
-  opp.replaceChildren(); await Promise.all([cast(opp,foePics(foeOf())), ply.children.length?0:cast(ply,KUNG)]);
+  opp.replaceChildren(); await Promise.all([cast(opp,foePics(foeOf())), ply.dataset.skin===skin()?0:cast(ply,kung())]);
+  ply.dataset.skin=skin();
   opp.classList.toggle("big",foeOf().k>4); clearTimeout(poseT.f); foePose("idle"); girlPose("fidle");
   opp.parentElement.classList.remove("faint"); ply.parentElement.classList.remove("faint");
   if(state.level<3) warm(foePics(FOES[state.level+1]));
@@ -530,7 +534,7 @@ async function loseBattle(){
 
 const BACKS=["dojo","bamboo","pier","city"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
-setTimeout(()=>warm([...KUNG, ...foePics(FOES[0])]),1000);
+setTimeout(()=>warm([...kung(), ...foePics(FOES[0])]),1000);
 function showResult(won){
   KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:won?"3d/kung-win":"3d/kung-retry", title:won?"YOU WIN!":"TRY AGAIN!" });
   const scr = won ? "winScreen" : "overScreen";

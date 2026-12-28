@@ -422,7 +422,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228e"></script>
+<script src="../shared/kidfun.js?v=20261228f"></script>
 <script>
 "use strict";
 
@@ -880,7 +880,7 @@ async function loseBattle(){
 }
 
 function showResult(won){
-  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":KidFun.fit()==="0"?"3d/hero-retry":`3d/${skin(0)}-idle`, title:won?"識字冠軍！":"再試一次！" });
+  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":"3d/hero-retry", title:won?"識字冠軍！":"再試一次！" });
   $("resultStars").textContent = "⭐".repeat(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");
