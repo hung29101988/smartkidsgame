@@ -415,6 +415,8 @@ const FITS=[["0","平時裝","my jacket",0],["chef","廚師","chef",0],["fire","
 const fitSrc=(id,pose)=>`${ART}3d/of-${id}-${pose||"idle"}.webp?v=1`;
 const fit=()=>{ const id=store.get("wg_outfit"), f=FITS.find(f=>f[0]===id); return f&&owned().length>=f[3]?id:"0"; };
 const SHOT={ chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:"⚓", space:"🚀", hero:"⚡", wizard:"🔮" }, shot=()=>SHOT[fit()]||"";   // 每套衫自己嘅招式
+// 答錯嘅字：隔一題就再問（以前放隊尾，一場未完都輪唔到）
+const again=(queue,pool,item)=>{ if(queue.length<2) queue.push(...pool.filter(p=>p[0]!==item[0]).sort(()=>Math.random()-.5)); queue.splice(1,0,item); };
 const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win","3d/hero-retry":"idle","3d/kung-retry":"idle",
   "3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
 /* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
@@ -487,5 +489,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, openFits, dress, fit, shot, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();

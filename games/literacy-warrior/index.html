@@ -315,6 +315,8 @@
     padding:4vmin 6vmin 5vmin; text-align:center; box-shadow:0 1.6vmin 0 rgba(0,0,0,.22);
     max-width:88vmin; animation:explainPop .4s cubic-bezier(.34,1.56,.64,1); }
   @keyframes explainPop { from{ transform:scale(.6); opacity:0 } to{ transform:scale(1); opacity:1 } }
+  .explainInner.yes { border-color:#2fae52; animation-name:explainYes; } .explainInner.yes .explainHdr, .explainInner.yes #explainWord { color:#1f8a3d; }
+  @keyframes explainYes { from{ transform:rotateY(90deg) } to{ transform:none } }
   .explainHdr { font-size:5.2vmin; font-weight:900; color:#e0588a; }
   #explainIcon { font-size:24vmin; line-height:1; margin:.5vmin 0; }
   #explainIcon .icn { width:1.3em; height:1em; vertical-align:middle; }
@@ -422,7 +424,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228g"></script>
+<script src="../shared/kidfun.js?v=20261228h"></script>
 <script>
 "use strict";
 
@@ -493,8 +495,15 @@ async function explainWord(word){
   $("explainWord").textContent = word;
   $("explainDesc").textContent = "";
   $("explainCard").classList.add("show");
+  const inner=document.querySelector(".explainInner"), hdr=document.querySelector(".explainHdr");
+  inner.classList.remove("yes"); hdr.textContent="你揀咗";
   speak("你揀咗" + word);
-  await wait(1800);
+  await wait(1700);
+  // 跟住翻去啱嗰個字
+  $("explainIcon").innerHTML = state.icon; $("explainWord").textContent = state.word; hdr.textContent="呢個先係";
+  void inner.offsetWidth; inner.classList.add("yes");
+  speak("呢個先係" + state.word);
+  await wait(1900);
   $("explainCard").classList.remove("show");
   await wait(250);
 }
@@ -801,8 +810,7 @@ async function answer(btn){
     await wait(700);
 
     if(state.plyHp <= 0){ loseBattle(); return; }
-    // 答錯嘅字遲啲再問多次
-    state.queue.push([state.word, state.icon]);
+    KidFun.again(state.queue, LEVELS[state.level].pool, [state.word, state.icon]);   // 隔一題再問
   }
   nextQuestion();
 }

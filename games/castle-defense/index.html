@@ -361,7 +361,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228g"></script>
+<script src="../shared/kidfun.js?v=20261228h"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -639,7 +639,7 @@ async function answer(btn){
     await wait(700);
     nextQuestion();
   } else {
-    combo.miss();
+    combo.miss(); KidFun.again(S.queue, BANK[S.level], [S.word,S.icon]);   // 隔一題再問
     btn.classList.add("wrong");
     buttons.forEach(b=>{ if(b!==btn && b!==rightBtn) b.classList.add("dim"); });
     sfx.wrong();

@@ -276,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228g"></script>
+<script src="../shared/kidfun.js?v=20261228h"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -498,7 +498,11 @@ async function answer(btn){
     bi.innerHTML=wrongIcon;
     bi.style.fontSize=(!wrongIcon.startsWith("<") && [...wrongIcon].length>2) ? "11vmin" : "";
     $("bubble").classList.remove("show"); void $("bubble").offsetWidth; $("bubble").classList.add("show");
-    await wait(450); speakEn(itIsPhrase(wrongWord)); await wait(1300);
+    await wait(450); speakEn(itIsPhrase(wrongWord)); await wait(1400);
+    // 跟住出返啱嗰個：圖 + 讀音
+    bi.innerHTML=state.icon; bi.style.fontSize=(!state.icon.startsWith("<") && [...state.icon].length>2) ? "11vmin" : "";
+    $("bubble").classList.remove("show"); void $("bubble").offsetWidth; $("bubble").classList.add("show"); btn.classList.add("dim");
+    speakEn(state.word); await wait(1300);
     $("bubble").classList.remove("show");
     const ply=$("plySprite"), opp=$("oppSprite");
     opp.classList.remove("lungeL"); void opp.offsetWidth; opp.classList.add("lungeL"); foePose("attack",800);
@@ -509,7 +513,7 @@ async function answer(btn){
     state.plyHp--; renderHp();
     await wait(650);
     if(state.plyHp<=0){ loseBattle(); return; }
-    state.queue.push([state.word,state.icon]);
+    KidFun.again(state.queue, state.levels[state.level].pool, [state.word,state.icon]);   // 隔一題再問
   }
   nextQuestion();
 }
