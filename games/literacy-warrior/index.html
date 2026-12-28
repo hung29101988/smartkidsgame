@@ -172,6 +172,7 @@
   #bubbleTail { position:absolute; top:-4.6vmin; right:6vmin;
     width:9vmin; height:7vmin; overflow:visible; pointer-events:none; }
   #bubbleIcon { font-size:19vmin; line-height:1; pointer-events:none; }
+  img.w3 { width:1.15em; height:1em; object-fit:contain; vertical-align:middle; }
   #speakBtn { border:none; background:#ffe9b3; border-radius:50%; width:5.5vmin; height:5.5vmin;
     font-size:3vmin; cursor:pointer; box-shadow:0 .5vmin 0 #d8b96a; align-self:flex-end;
     pointer-events:none; }
@@ -470,6 +471,11 @@ const LEVELS = [
 ];
 const MAX_PLAYER_HP = 4;
 
+// 有 3D 圖嘅字用 3D 圖；哥哥弟弟、輪船等圖意思唔夠準，留返原本嗰個
+const WORD_3D = {"口":"w-mouth","手":"w-hands","水":"w-water","樹":"tree","眼":"w-eyes","鼻":"w-nose","日":"w-sun","月":"w-moon","羊":"w-sheep","兔":"w-rabbit","魚":"w-fish","豬":"w-pig","牛":"w-cow","狗":"w-dog","貓":"w-cat","馬":"w-horse","雞":"w-chicken","鴨":"w-duck","鳥":"w-bird","象":"w-elephant","虎":"w-tiger","熊":"w-bear","猴":"w-monkey","龜":"w-turtle","花":"w-flower","車":"w-car","星":"star","蛋":"w-egg","門":"w-door","帽":"w-hat","書":"w-book","波":"w-football","鞋":"w-shoes","蘋果":"w-apple","香蕉":"w-banana","西瓜":"w-watermelon","氣球":"w-balloon","提子":"w-grape","菠蘿":"w-pineapple","麵包":"w-bread","蛋糕":"w-cake","雪糕":"w-ice-cream","飛機":"w-plane"};
+const src3 = w => `/assets/art/3d/${WORD_3D[w]}.webp?v=2`;
+LEVELS.forEach(l=>l.pool.forEach(p=>{ if(WORD_3D[p[0]]) p[1]=`<img class="w3" src="${src3(p[0])}" alt="" draggable="false">`; }));
+
 // 字 → 圖（由字庫自動建）
 const WORD_ICON = {};
 LEVELS.forEach(l=>l.pool.forEach(([w,ic])=>{ WORD_ICON[w]=ic; }));
@@ -536,7 +542,7 @@ function pose(box, name, ms, back){   // ms 之後轉返 back
 }
 const girl = (p, ms) => pose($("plySprite"), `${skin(state.level)}-${p}`, ms, `${skin(state.level)}-idle`);
 const foe  = (p, ms) => { const k=foeOf(state.level), h=state.oppMaxHp-state.oppHp; pose($("oppSprite"), `m${k}-${p}-${h}`, ms, `m${k}-idle-${h}`); };
-const warm = lv => { if(lv<LEVELS.length) [...girlPics(lv), ...foePics(lv), "gear"+gearOf(lv)].forEach(n=>{ if(n!=="gear0") new Image().src = ART3(n); }); };
+const warm = lv => { if(lv<LEVELS.length) [...girlPics(lv), ...foePics(lv), "gear"+gearOf(lv)].forEach(n=>{ if(n!=="gear0") new Image().src = ART3(n); }), LEVELS[lv].pool.forEach(([w])=>{ if(WORD_3D[w]) new Image().src = src3(w); }); };
 
 /* ================= 聲音 ================= */
 let actx = null;
@@ -726,7 +732,7 @@ function nextQuestion(){
   // 對手「出招」— 顯示圖案（可以係 emoji 或 SVG）
   const bi = $("bubbleIcon");
   bi.innerHTML = icon;
-  bi.style.fontSize = (!icon.startsWith("<svg") && icon.length > 4) ? "13vmin" : "";
+  bi.style.fontSize = (!icon.startsWith("<") && icon.length > 4) ? "13vmin" : "";
   $("oppSprite").classList.remove("lungeL"); void $("oppSprite").offsetWidth;
   $("oppSprite").classList.add("lungeL");
   foe("attack", 700);
