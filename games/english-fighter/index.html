@@ -276,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228f"></script>
+<script src="../shared/kidfun.js?v=20261228g"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -472,11 +472,11 @@ async function answer(btn){
     ply.classList.remove("lungeR","palmR","kickR"); void ply.offsetWidth;
     if(power){
       KidFun.banner("SUPER!",1100); ply.classList.add("lungeR"); girlPose("forb"); await wait(300);
-      [0,1,2].forEach(k=>setTimeout(()=>flyFx(ENERGY_ORB, ply, opp), k*130));
+      [0,1,2].forEach(k=>setTimeout(()=>flyFx(KidFun.shot()||ENERGY_ORB, ply, opp), k*130));
       await wait(720); ply.classList.remove("lungeR"); void ply.offsetWidth; ply.classList.add("kickR"); girlPose("fkick",600); await wait(290);
       KidFun.flash(); KidFun.shake($("arena"));
     }
-    else if(atk==="energy"){ ply.classList.add("lungeR"); girlPose("forb",900); await flyFx(ENERGY_ORB, ply, opp); }
+    else if(atk==="energy"){ ply.classList.add("lungeR"); girlPose("forb",900); await flyFx(KidFun.shot()||ENERGY_ORB, ply, opp); }
     else if(atk==="palm"){ ply.classList.add("palmR"); girlPose("fpunch",560); await wait(250); }
     else { ply.classList.add("kickR"); girlPose("fkick",600); await wait(290); }
     sfx.hit();

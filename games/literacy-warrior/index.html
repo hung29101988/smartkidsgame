@@ -422,7 +422,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228f"></script>
+<script src="../shared/kidfun.js?v=20261228g"></script>
 <script>
 "use strict";
 
@@ -650,8 +650,6 @@ KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 KidFun.warmScenes(SCENES);
 // 每關件裝備有自己嘅招式
 const ATTACKS = ["⭐","🗡️","🌟","💫","⚡","🔥"];
-// 每套衫都有自己嘅招式
-const FIT_ATTACKS = { chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:"⚓", space:"🚀", hero:"⚡", wizard:"🔮" };
 const combo = KidFun.streak($("plyHpPanel"));
 $("plyHpPanel").insertAdjacentHTML("beforeend", `<div id="gearRow" aria-hidden="true"></div>`);
 // 關卡地圖：記住去到邊關，唔使次次由頭嚟過
@@ -766,7 +764,7 @@ async function answer(btn){
       ["🌈","⭐","💥","🌟"].forEach((e,i)=>setTimeout(()=>flyFx(e, ply, opp), i*110));
       await wait(760);
       KidFun.flash(); KidFun.shake($("arena"));
-    } else await flyFx(FIT_ATTACKS[KidFun.fit()] || ATTACKS[Math.min(state.level, ATTACKS.length-1)], ply, opp);
+    } else await flyFx(KidFun.shot() || ATTACKS[Math.min(state.level, ATTACKS.length-1)], ply, opp);
     sfx.hit();
     opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt");
     burstFx(opp, "✨", 6);
