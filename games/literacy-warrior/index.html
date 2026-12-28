@@ -414,7 +414,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228c"></script>
+<script src="../shared/kidfun.js?v=20261228d"></script>
 <script>
 "use strict";
 
@@ -626,13 +626,14 @@ function burstFx(centerEl, emoji, n=6){
 const BACKS = ["meadow","beach","forest","volcano","cave","space"];
 const SCENES = [
   [["bush",40,34,8],["flower",50,6,10],["tulip",57,14,8],["flower",36,26,7],["tulip",92,33,7],["🦋",42,62,6,"float"]],
-  [["umbrella",60,30,17],["🐚",48,8,6],["🦀",60,14,7,"cheer"],["palm",36,34,26]],
+  [["umbrella",94,31,20],["🐚",48,8,6],["🦀",60,14,7,"cheer"],["palm",36,34,26]],
   [["mushroom",50,8,11],["mushroom",57,20,7],["🦉",68,72,7,"float"],["bush",38,34,9],["mushroom",95,34,7]],
-  [["rock",38,30,8],["rock",58,10,10],["rock",95,34,8]],
+  [["rock",38,30,8],["rock",58,10,10],["volcano",95,33,17]],
   [["crystal",60,10,13],["lamp",44,34,22],["🦇",50,80,7,"float"],["crystal",95,34,13]],
   [["crystal",40,32,13],["🌟",52,82,6,"float"],["crystal",60,8,12],["🛸",36,74,8,"float"]],
 ];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
+KidFun.warmScenes(SCENES);
 // 每關件裝備有自己嘅招式
 const ATTACKS = ["⭐","🗡️","🌟","💫","⚡","🔥"];
 const combo = KidFun.streak($("plyHpPanel"));

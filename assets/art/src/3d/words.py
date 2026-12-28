@@ -488,6 +488,37 @@ def build(name):
                     u=k/N
                     for j in range(H+1): w=j/H; v.append((-2.1*u+(.42*u*u*(1-abs(2*w-1)) if u>.0 else 0),wv(u),.75+(w-.5)*1.5*(1-.10*u)-.08*u))
                 f=[(k*(H+1)+j,k*(H+1)+j+1,(k+1)*(H+1)+j+1,(k+1)*(H+1)+j) for k in range(N) for j in range(H)]; o=mesh("fl",v,f,fl,1); s_=o.modifiers.new("t","SOLIDIFY"); s_.thickness=.07; s_.offset=0; star5(-.92,.72,.42,wv(.44)-.13,wv(.44)-.05,YE)
+            elif q in("umbrella","balloon"):
+                def gores(p,ms,N,b,cz=0):              # 一瓣瓣彩布；b = 每瓣鼓起幾多
+                    for g_ in range(N):
+                        v=[];f=[];K=8
+                        for r_,z in p:
+                            for k in range(K+1): t=(g_+k/K)/N*math.tau+.2; e=1+b*math.sin(math.pi*k/K); v.append((math.cos(t)*r_*e,math.sin(t)*r_*e,cz+z))
+                        for j in range(len(p)-1):
+                            for k in range(K): f.append((j*(K+1)+k,j*(K+1)+k+1,(j+1)*(K+1)+k+1,(j+1)*(K+1)+k))
+                        o=mesh("go",v,f,ms[g_%len(ms)],1); s_=o.modifiers.new("t","SOLIDIFY"); s_.thickness=.05
+                if q=="umbrella":
+                    rd=G("#e0303a","#ff6a5e",1.9,2.9,.45,.3); gores([(1.42*math.sin(a),1.62+1.0*math.cos(a)) for a in [i/12*math.pi*.46 for i in range(13)]][::-1],(rd,WH),10,.035)
+                    tube([(0,0,2.62),(0,0,0)],.065,mat("po","#c98a4a",rough=.45,coat=.4)); ball((0,0,2.70),(.10,.10,.13),YE,seg=24); ball((0,0,-.02),(.52,.42,.15),mat("sd","#f3d08a",rough=.9)); root.rotation_euler=(0,0,0)
+                else:
+                    c=[G(*x) for x in (("#e0303a","#ff6a5e",1.2,3.2),("#f7b81a","#ffe066",1.2,3.2),("#2f86ea","#74bcff",1.2,3.2))]
+                    gores([(.34,1.02),(.44,1.12),(.72,1.45),(.98,1.85),(1.10,2.30),(1.02,2.75),(.76,3.10),(.40,3.30),(.02,3.36)],c,12,.05); tube([(math.cos(t)*.36,math.sin(t)*.36,1.02) for t in [i/32*math.tau for i in range(32)]],.05,WH,True)
+                    [tube([(x*.30,y*.26,1.02),(x*.27,y*.23,.50)],.025,TR) for x in (-1,1) for y in (-1,1)]; bk=G("#a5683a","#cf9358",0,.6,.7,.1); lathe([(0,0),(.26,0),(.32,.08),(.35,.30),(.36,.50),(.30,.50),(0,.44)],bk); [tube([(math.cos(t)*r_,math.sin(t)*r_,z) for t in [i/32*math.tau for i in range(32)]],w_,TR,True) for r_,z,w_ in ((.36,.50,.05),(.345,.26,.025),(.32,.10,.025))]
+            elif q=="volcano":
+                lathe([(1.55,0),(1.42,.14),(1.02,.72),(.70,1.30),(.52,1.72),(.44,1.76),(.36,1.62),(0,1.56)],mat("vo","#5d3340",rough=.8,coat=.05,col2="#a8685a",z0=0,z1=1.8),ribs=9,amp=.07)
+                lv=mat("lv","#ff5a12",rough=.3,coat=.6,col2="#ffc531",z0=.5,z1=1.8,emit=.25); ball((0,0,1.68),(.43,.40,.12),lv); bpy.context.view_layer.update()
+                [tube([(x0*.9,-.30,1.72)]+[hit(x0+(x1-x0)*t,1.62-(1.62-z1)*t)[0] for t in (0,.25,.5,.75,1)],w_,lv,rads=[.8,1,.95,.9,1,1.15]) and ball(hit(x1,z1)[0],(w_*1.3,w_*1.1,w_*1.5),lv,seg=24) for x0,x1,z1,w_ in ((-.24,-.46,.92,.10),(.02,.06,.55,.13),(.26,.52,1.05,.09))]
+                [ball((x,.05,z),(r_,)*3,mat("smk","#cfc8d6",rough=.9,col2="#ffffff",z0=1.9,z1=2.9),seg=32) for x,z,r_ in ((-.06,2.02,.20),(.12,2.28,.27),(-.12,2.42,.24),(.10,2.66,.30))]
+            elif q=="shell":
+                m=G("#f58a9c","#ffe3cf",.1,1.7,.35,.5); N=9
+                for i in range(N): t=(i-(N-1)/2)/((N-1)/2)*1.12; L=1.55-.28*abs(t)**2; tube([(math.sin(t)*.10,0,.22),(math.sin(t)*L*.55,-.20*math.cos(t),.22+math.cos(t)*L*.55),(math.sin(t)*L,-.02,.22+math.cos(t)*L)],.19,m,rads=[.35,.85,1.12])
+                ball((0,-.02,.20),(.30,.16,.17),m); [ball((x_,-.0,.16),(.20,.12,.13),m) for x_ in (-.30,.30)]
+            elif q=="bat":
+                b_=G("#5a3f9c","#8f6fd8",.5,1.9,.5,.15); w_=G("#3f2c78","#6a4cb8",.5,1.9,.5,.15)
+                for s_ in (-1,1):
+                    P=[(.25,1.45),(.85,1.95),(1.75,1.75),(1.62,1.15),(1.25,1.30),(1.10,.88),(.80,1.08),(.58,.72),(.25,.95)]; slab([(s_*x_,z_) for x_,z_ in (P if s_>0 else P[::-1])],.02,.12,w_,.03)
+                    tube([(s_*.30,.0,1.45),(s_*.85,-.0,1.92),(s_*1.74,.0,1.74)],.05,b_); lathe([(.17,1.72),(.13,1.95),(0,2.20)],b_,x=s_*.27)
+                ball((0,-.02,1.32),(.50,.42,.56),b_,seg=64); bpy.context.view_layer.update(); face(1.46,.18,.09,k=.75); [ball((s_*.13,-.10,.76),(.09,.12,.08),w_,seg=20) for s_ in (-1,1)]; root.rotation_euler=(0,0,0)
             else: return False
         else: return False
         return True

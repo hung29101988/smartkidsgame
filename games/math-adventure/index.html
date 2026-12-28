@@ -282,7 +282,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228c"></script>
+<script src="../shared/kidfun.js?v=20261228d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -383,7 +383,8 @@ const combo = KidFun.streak($("hud"));
 let sceneNow = -1;
 const BACKS = ["meadow","desert","forest","dusk","night"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"gnd-"+b]));
-setTimeout(()=>["pole","flag",...new Set(SCENES.flat().map(p=>p[0]))].forEach(n=>{ new Image().src="../../assets/art/3d/prop-"+n+".webp?v=1"; }),1200);   // 3D 佈置預先載入
+KidFun.warmScenes(SCENES);
+setTimeout(()=>["pole","flag"].forEach(n=>{ new Image().src="../../assets/art/3d/prop-"+n+".webp?v=1"; }),1200);   // 3D 佈置預先載入
 
 function renderHud(){
   $("hearts").textContent = "❤️".repeat(state.hearts) + "🤍".repeat(3-state.hearts);
@@ -392,7 +393,7 @@ function renderHud(){
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc;
-  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true, d3:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
+  const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
 function propsGo(on){ const s=$("world").querySelector(".kfScene"); if(s) s.classList.toggle("go",on); }
 
 function burstFx(centerEl, emoji, n=6){

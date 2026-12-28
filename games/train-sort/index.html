@@ -127,6 +127,7 @@
   .obj.tall { align-self:flex-end; width:auto; margin:0 auto; }
   .scene { width:100%; height:100%; object-fit:cover; border-radius:1.7vmin; }
   .counts { width:94%; height:94%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5%; }
+  .counts .obj { aspect-ratio:3/4; object-fit:contain; } .counts.c3 .obj, .counts.c4 .obj, .counts.c5 .obj { aspect-ratio:1; }   /* 高身圖（鴨仔）唔會俾卡切走 */
   .counts.c1 .obj { width:62% } .counts.c2 .obj { width:44% } .counts.c3 .obj { width:42% }
   .counts.c4 .obj { width:38% } .counts.c5 .obj { width:29% }
 
@@ -192,7 +193,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228c"></script>
+<script src="../shared/kidfun.js?v=20261228d"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -357,11 +358,12 @@ let lvl=0, items=[], slots=[], busy=false, fails=0, sceneNow=-1;
 const BACKS = ["meadow","beach","forest","snow"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 const SCENES = [
-  [["tree",5,0,34],["bush",26,8,13],["tree",94,0,32],["balloon",84,46,26,"float"]],
-  [["palm",5,0,40],["palm",95,0,42],["umbrella",74,10,24]],
+  [["tree",5,0,34],["bush",26,8,13],["tree",96,0,24],["balloon",92.5,56,16,"float"]],
+  [["palm",5,0,40],["palm",97,0,42],["umbrella",92,20,20]],
   [["pine",4,0,38],["mushroom",28,10,13],["pine",95,0,38],["mushroom",74,8,12]],
-  [["snowpine",5,0,38],["snowman",26,8,22],["snowpine",95,0,38]],
+  [["snowpine",5,0,38],["snowpine",97,0,38],["snowman",91.5,21,19]],
 ];
+KidFun.warmScenes(SCENES);
 
 function render(){
   const level=LEVELS[lvl];

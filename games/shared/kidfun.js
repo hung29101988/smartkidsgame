@@ -335,7 +335,7 @@ function cover(screen, o){
 
 /* ================= 場景佈置（自畫 SVG）================= */
 const ART="/assets/art/", Q=".webp?v=20261227b", art=n=>`url(${ART}${n}${Q})`;
-// 有圖嘅佈置（SVG 原稿喺 assets/art/src/props.js）
+// 有 3D 圖嘅佈置
 const PROP=new Set("tree pine snowpine palm bush flower tulip mushroom cactus rock crystal volcano house umbrella snowman lamp balloon".split(" "));
 /* 手繪背景：天空遠景 + 地面；horizon = 地平線喺由上數落嚟幾多 % */
 function backdrop(box, name, horizon){
@@ -350,13 +350,17 @@ function endSkin(screen, o){
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
   const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
 }
-/* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 就當 emoji。o.d3 = 用 3d/prop-*.webp（暫時得加減大冒險用嗰 14 款） */
+/* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 又唔喺 SC_EMO 就當 emoji。全部用 3D 圖（原稿 assets/art/src/3d/words.py） */
+const SC_EMO={ "🦋":"w-butterfly", "🦀":"w-crab", "🦉":"w-owl", "🦇":"prop-bat", "🐚":"prop-shell", "🌟":"star", "🛸":"w-flying-saucer", "🦄":"w-unicorn" };
+const scSrc=n=>PROP.has(n)?ART+"3d/prop-"+n+".webp?v=1":SC_EMO[n]?ART+"3d/"+SC_EMO[n]+".webp?v=2":"";
+// 開始畫面靜靜預載佈置圖
+const warmScenes=S=>setTimeout(()=>new Set(S.flat().map(p=>p[0])).forEach(n=>{ const u=scSrc(n); if(u) new Image().src=u; }),1200);
 function scene(box, before, items, o){
   box.querySelectorAll(":scope > .kfScene").forEach(e=>e.remove());
   const el=mk("kfScene"+(o&&o.roll?" roll":"")); const half=o&&o.roll;
   mk("kfLight","",el);
   (half?[0,1]:[0]).forEach(k=>items.forEach(([n,x,b,h,mv],i)=>{
-    const p=document.createElement("i"); if(PROP.has(n)) p.innerHTML=`<img src="${o&&o.d3?ART+"3d/prop-"+n+".webp?v=1":ART+"prop-"+n+Q}" alt="">`; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
+    const p=document.createElement("i"); const u=scSrc(n); if(u) p.innerHTML=`<img src="${u}" alt="">`; else { p.textContent=n; p.style.fontSize=h*.86+"vmin"; p.style.lineHeight=h+"vmin"; p.style.fontStyle="normal"; }
     p.className = mv || (/tree|pine|palm|flower|tulip|bush/.test(n)?"sway":""); p.style.transform="translateX(-50%)";
     p.style.left=(half?(x+100*k)/2:x)+"%"; p.style.bottom=b+"%"; p.style.height=h+"vmin"; p.style.animationDelay=(-(i*.73)%4)+"s"; el.appendChild(p); }));
   box.insertBefore(el,before||null); return el;
@@ -421,5 +425,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, backdrop, art, preload, endSkin, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();

@@ -361,7 +361,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261228c"></script>
+<script src="../shared/kidfun.js?v=20261228d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -667,6 +667,7 @@ const SCENES = [
   [["lamp",40,20,25],["crystal",57,29,12],["lamp",76,20,25],["🦇",60,72,6,"float"]],
   [["crystal",42,30,13],["mushroom",55,29,12],["🦄",70,30,13,"float"],["flower",88,28,10]],
 ];
+KidFun.warmScenes(SCENES);
 const combo = KidFun.streak($("hud"), $("monLeft"));
 // 關卡地圖：記住去到邊關
 const map = KidFun.levelMap($("startScreen"), $("playBtn"), { id:"castle", label:"Level ", icons:["🍎","🐶","🥕","🍍","🐼","🐉"],
