@@ -1,8 +1,8 @@
-/* 中文字卡（K1、K2 共用）。頁面先寫 window.CARDS={title, deck:[{c:"字",e:"emoji"}…]}，圖喺嗰頁嘅 img/01.jpg…
+/* 中文字卡（K1–K3 共用）。頁面先寫 window.CARDS={title, tall（圖係 3:4 直度就寫 1）, deck:[{c:"字",e:"emoji",w:"詞"}…]}（w 可以唔寫；有就喺字下面寫埋個詞，讀「左，左邊嘅左」），圖喺嗰頁嘅 img/01.jpg…
    睇圖 → 揭字 → 下一張；每 5 張有個小測驗（聽音、認字、揀圖），做完兩個測驗有一張貼紙。玩 10 分鐘抖 10 分鐘，同其他遊戲共用計時。要先載入 kidfun.js */
 (()=>{
 "use strict";
-const { title, deck:DECK } = window.CARDS, SET=5, $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const { title, tall, deck:DECK } = window.CARDS, SET=5, $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const css=document.createElement("style"); css.textContent=`
 *{ margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 html,body{ height:100%; overflow:hidden; } body{ font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#aee7ff; }
@@ -19,6 +19,7 @@ html,body{ height:100%; overflow:hidden; } body{ font-family:"PingFang HK","Ping
 .fcFace{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:6vmin; background:#fff; border:1.4vmin solid #fff; overflow:hidden; box-shadow:0 0 0 .6vmin rgba(43,47,107,.2),0 1.8vmin 0 #8aa6dc,0 3vmin 4vmin rgba(20,20,70,.35); display:flex; align-items:center; justify-content:center; }
 #fcPic{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; } #fcPic img{ width:100%; height:100%; object-fit:cover; border-radius:4.6vmin; } .fcEmo{ font-size:30vmin; line-height:1; }
 .fcBack{ transform:rotateY(180deg); background:radial-gradient(#fff,#fff0c4); border-color:#ffd34d; } #fcZi{ font-weight:900; color:#d62a4c; font-size:min(46vmin,300px); line-height:1; }
+.fcBack{ flex-direction:column; gap:3vmin; } #fcZi.two{ font-size:min(32vmin,210px); } #fcCi{ font-weight:900; color:#6b3503; font-size:min(12vmin,76px); line-height:1.25; padding:0 4vmin; border-radius:50vmax; background:#ffe27a; } #fcCi:empty{ display:none; } #fcQZi.two{ font-size:13.4vmin; }
 #fcSay{ position:absolute; top:2vmin; right:2vmin; z-index:3; width:11vmin; height:11vmin; border:.7vmin solid #fff; border-radius:50%; background:linear-gradient(#ffe88a,#ffb52e); box-shadow:0 .9vmin 0 #c87a12; font-size:5.4vmin; line-height:1; cursor:pointer; } #fcSay:active{ transform:translateY(.5vmin); }
 .fcTap{ position:absolute; left:50%; bottom:2vmin; font-size:9vmin; line-height:1; pointer-events:none; animation:fcTap 1.3s ease-in-out infinite; filter:drop-shadow(0 .4vmin .4vmin rgba(0,0,0,.3)); } @keyframes fcTap{ 0%,100%{ transform:translate(-50%,0) } 50%{ transform:translate(-50%,-2vmin) scale(.9) } }
 #fcNav{ flex:none; position:relative; z-index:4; display:flex; align-items:center; justify-content:center; gap:5vmin; padding-bottom:calc(3vmin + env(safe-area-inset-bottom)); }
@@ -30,6 +31,7 @@ html,body{ height:100%; overflow:hidden; } body{ font-family:"PingFang HK","Ping
 #fcQuiz{ position:fixed; inset:0; z-index:40; display:none; flex-direction:column; align-items:center; justify-content:center; gap:3vmin; background:radial-gradient(#8a68e8,#4a2fb0); } #fcQuiz.show{ display:flex; }
 #fcAsk{ display:flex; align-items:center; gap:3vmin; } #fcQZi{ width:30vmin; height:30vmin; border:1.2vmin solid #ffd34d; border-radius:6vmin; background:#fff; color:#d62a4c; font-weight:900; font-size:22vmin; line-height:1; font-family:inherit; cursor:pointer; box-shadow:0 1.4vmin 0 #b8860a; position:relative; } #fcQZi::after{ content:"🔊"; position:absolute; right:-3vmin; bottom:-3vmin; font-size:5vmin; width:9vmin; height:9vmin; line-height:9vmin; border-radius:50%; background:#fff; }
 #fcOpts{ display:flex; gap:3vmin; } #fcOpts button{ width:min(29vw,38vmin); aspect-ratio:1; border:1.2vmin solid #fff; border-radius:5vmin; overflow:hidden; background:#fff; box-shadow:0 1.4vmin 0 #2a1a78; cursor:pointer; padding:0; transition:transform .15s,opacity .2s; } #fcOpts img{ width:100%; height:100%; object-fit:contain; display:block; }
+#fcOpts.tall button{ aspect-ratio:3/4; } #fcOpts.tall img{ object-fit:cover; }
 #fcOpts .ok{ border-color:#35cc62; transform:scale(1.08); } #fcOpts .no{ opacity:.35; transform:scale(.92); }
 #restScreen{ position:fixed; inset:0; z-index:200; display:none; flex-direction:column; align-items:center; justify-content:center; gap:3vmin; color:#fff; text-align:center; overflow:hidden; background:radial-gradient(circle at 50% 32%,#41527f 0%,#28305a 52%,#161a35 100%); } #restScreen.show{ display:flex; }
 #restScreen .star{ position:absolute; opacity:.5; font-size:3vmin; animation:fcTwinkle 2.6s ease-in-out infinite; } @keyframes fcTwinkle{ 0%,100%{ opacity:.2; transform:scale(.8) } 50%{ opacity:.9; transform:scale(1.1) } }
@@ -39,9 +41,9 @@ html,body{ height:100%; overflow:hidden; } body{ font-family:"PingFang HK","Ping
 document.head.appendChild(css);
 document.body.insertAdjacentHTML("beforeend",`<a id="homeBtn" href="../../" aria-label="返回主頁">🏠</a>
 <div id="fc"><div id="fcTop"><div id="fcTitle">${title}</div><div id="fcDots" aria-hidden="true"></div></div>
-<div id="fcStage"><div id="fcCard"><div id="fcIn"><div class="fcFace"><div id="fcPic"></div><div class="fcTap">👆</div></div><div class="fcFace fcBack"><div id="fcZi"></div></div></div><button id="fcSay" aria-label="讀多次">🔊</button></div></div>
+<div id="fcStage"><div id="fcCard"><div id="fcIn"><div class="fcFace"><div id="fcPic"></div><div class="fcTap">👆</div></div><div class="fcFace fcBack"><div id="fcZi"></div><div id="fcCi"></div></div></div><button id="fcSay" aria-label="讀多次">🔊</button></div></div>
 <div id="fcNav"><button class="fcBtn" id="fcPrev" aria-label="上一張"></button><div class="fcGirl"></div><button class="fcBtn" id="fcNext" aria-label="下一張"></button></div></div>
-<div id="fcQuiz" role="dialog" aria-label="小測驗"><div id="fcAsk"><div class="fcGirl"></div><button id="fcQZi" aria-label="讀多次"></button></div><div id="fcOpts"></div></div>
+<div id="fcQuiz" role="dialog" aria-label="小測驗"><div id="fcAsk"><div class="fcGirl"></div><button id="fcQZi" aria-label="讀多次"></button></div><div id="fcOpts"${tall?' class="tall"':""}></div></div>
 <div id="restScreen">${[[14,18],[22,78],[40,10],[30,60],[68,84],[74,24]].map(([t,l],i)=>`<span class="star" style="top:${t}%;left:${l}%;animation-delay:${i*.35}s">✦</span>`).join("")}<div id="restMoon">🌙</div><div id="restTitle">抖一抖</div><div id="restSub">合埋眼，休息吓</div><div id="restTimer">10:00</div></div>`);
 KidFun.music("literacy",{beside:true}); KidFun.bookButton($("fcTop"));
 
@@ -62,6 +64,7 @@ const LAND=[["meadow",[["tree",9,30,26],["house",88,33,20],["flower",22,6,9],["t
 let land=-1; KidFun.preload(LAND.flatMap(l=>["back-"+l[0],"floor-"+l[0]])); KidFun.warmScenes(LAND.map(l=>l[1]));
 function scenery(){ const n=Math.floor(idx/10)%LAND.length; if(n===land) return; land=n; KidFun.backdrop($("fc"),LAND[n][0],62); KidFun.scene($("fc"),$("fcTop"),LAND[n][1]); }
 
+const nameOf=d=>d.w?`${d.c}，${d.w}嘅${d.c}`:d.c;   // 單字容易聽錯（長、開…），讀埋個詞就清楚
 const src=i=>"img/"+String(i+1).padStart(2,"0")+".jpg", done=new Set(), card=$("fcCard");
 let idx=0, tok=0, busy=false;
 DECK.forEach((_,i)=>{ new Image().src=src(i); });
@@ -70,9 +73,9 @@ function nav(){ $("fcPrev").disabled=idx===0&&!flipped();
   const s=setOf(idx)*SET, n=Math.min(SET,DECK.length-s); $("fcDots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${s+i===idx?"now":s+i<idx?"on":""}"></i>`).join("")+`<b>${setOf(idx)%2?"🎁":"⭐"}</b>`; }
 function render(){
   const inn=$("fcIn"), d=DECK[idx], t=++tok; inn.style.transition="none"; card.classList.remove("flip"); void inn.offsetWidth; inn.style.transition="";   // 即刻返正面，唔會閃到下一個字
-  $("fcZi").textContent=d.c; const im=new Image(); im.alt=d.c; im.draggable=false;
+  $("fcZi").textContent=d.c; $("fcZi").className=d.c.length>1?"two":""; $("fcCi").textContent=d.w||""; const im=new Image(); im.alt=d.c; im.draggable=false;
   const put=e=>{ if(t===tok) $("fcPic").replaceChildren(e); }; im.onload=()=>put(im); im.onerror=()=>{ const e=document.createElement("div"); e.className="fcEmo"; e.textContent=d.e; put(e); }; im.src=src(idx); if(im.complete&&im.naturalWidth) put(im);
-  document.querySelector(".fcTap").style.display=idx<2?"":"none"; scenery(); nav(); speak(d.c);
+  document.querySelector(".fcTap").style.display=idx<2?"":"none"; scenery(); nav(); speak(nameOf(d));
 }
 async function fwd(){
   if(busy) return;
@@ -82,7 +85,7 @@ async function fwd(){
   if(last){ KidFun.banner("全部識晒！",1600); KidFun.confetti(60); girl("win",2600); done.clear(); idx=0; await wait(1500); } else idx++;
   render();
 }
-function back(){ if(busy) return; if(flipped()){ card.classList.remove("flip"); speak(DECK[idx].c); nav(); } else if(idx>0){ idx--; render(); } }
+function back(){ if(busy) return; if(flipped()){ card.classList.remove("flip"); speak(nameOf(DECK[idx])); nav(); } else if(idx>0){ idx--; render(); } }
 
 /* 小測驗：兩題，聽住個字揀圖；揀錯會講返嗰幅圖係咩，再試 */
 const mix=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -96,16 +99,16 @@ async function quiz(g){
   girls();   // 啱啱解鎖新衫就即刻換
 }
 function ask(q,opts){ return new Promise(res=>{
-  const c=DECK[q].c, say=()=>speak(`邊幅圖係，${c}？`); let ok=false; $("fcQZi").textContent=c; $("fcQZi").onclick=()=>{ if(!ok) say(); };
+  const c=DECK[q].c, nm=nameOf(DECK[q]), say=()=>speak(`邊幅圖係，${nm}？`); let ok=false; $("fcQZi").textContent=c; $("fcQZi").className=c.length>1?"two":""; $("fcQZi").onclick=()=>{ if(!ok) say(); };
   $("fcOpts").innerHTML=opts.map((o,i)=>`<button data-o="${o}" aria-label="第 ${i+1} 幅圖"><img src="${src(o)}" alt="" draggable="false"></button>`).join(""); say();
   $("fcOpts").onclick=async e=>{ const b=e.target.closest("button"); if(!b||ok||b.classList.contains("no")) return; const o=+b.dataset.o;
-    if(o!==q){ b.classList.add("no"); girl("hurt",1200); KidFun.jingle([300,240],.12); speak(`呢個係，${DECK[o].c}。邊幅係，${c}？`); return; }
+    if(o!==q){ b.classList.add("no"); girl("hurt",1200); KidFun.jingle([300,240],.12); speak(`呢個係，${DECK[o].w||DECK[o].c}。邊幅係，${DECK[q].w||c}？`); return; }
     ok=true; b.classList.add("ok"); girl("win",1700); KidFun.jingle([523,659,784,1047],.08); KidFun.confetti(20); speak("啱喇！"+c); await wait(1700); res(); };
 }); }
 
 /* 撳、撥、鍵盤 */
 let sx=0, sy=0, swiped=false;
-card.addEventListener("click",()=>{ if(!swiped) fwd(); }); $("fcSay").addEventListener("click",e=>{ e.stopPropagation(); speak(DECK[idx].c); });
+card.addEventListener("click",()=>{ if(!swiped) fwd(); }); $("fcSay").addEventListener("click",e=>{ e.stopPropagation(); speak(nameOf(DECK[idx])); });
 card.addEventListener("pointerdown",e=>{ sx=e.clientX; sy=e.clientY; });
 card.addEventListener("pointerup",e=>{ const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){ swiped=true; setTimeout(()=>swiped=false,450); dx>0?back():fwd(); } });
 $("fcPrev").addEventListener("click",back); $("fcNext").addEventListener("click",()=>fwd());

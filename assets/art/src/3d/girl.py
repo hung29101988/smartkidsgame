@@ -1,5 +1,5 @@
 # 熊仔耳連帽外套女仔（3D）。用法：Blender -b -P girl.py -- 姿勢 裝備0-5 輸出.png 闊度 samples threads [icon]
-# 姿勢：idle atk hurt win jump；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
+# 姿勢：idle atk hurt win jump cry sleep；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
 # 裝備 6 = 擂台裝（拳套、頭帶、腰帶），姿勢加 fidle fpunch fkick forb
 # 換裝衣櫃：裝備位寫 chef fire princess doctor pirate space hero wizard（姿勢 idle win）
 # 衣櫃名後面加 +（例如 chef+）= 著住嗰套衫打擂台：戴拳套、唔攞嘢（姿勢 fidle fpunch fkick forb hurt win）
@@ -19,6 +19,8 @@ P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g e
     "fkick":dict(yaw=60,lean=-9,roll=0,L=(-.74,-.46,1.24),R=(.86,-.20,1.12),lf=(1.08,.66),rf=(-.04,0),mouth="open",eye="fight",z=.10),
     "forb":dict(yaw=52,lean=7,roll=0,L=(-.30,-1.18,1.16),R=(.36,-1.18,1.16),lf=(.36,.02),rf=(-.40,.04),mouth="open",eye="fight",z=0),
     "run": dict(yaw=60,lean=9,roll=0,mouth="smile",eye="dot",sd=(.25,-1.0,.85)),
+    "cry": dict(yaw=10,lean=0,roll=-5,L=(-.50,-.92,1.46),R=(.80,-.50,.90),lf=(.04,0),rf=(-.04,0),mouth="ouch",eye="shut",z=0,sd=(.28,-.12,1)),
+    "sleep":dict(yaw=0,lean=0,roll=6,L=(-.72,-.50,.90),R=(.72,-.50,.90),lf=(.03,0),rf=(-.03,0),mouth="smile",eye="shut",z=0,sd=(.28,-.12,1)),
     "back":dict(yaw=180,lean=0,roll=0,mouth="smile",eye="dot",sd=(.3,-.1,1)) }[base]
 if base in("run","back"):   # 腳：着地向後掃，離地向前提；手腳相反
     n_=8 if base=="run" else 4; ph=math.tau*FR_/n_; k=1 if base=="run" else .55
@@ -82,6 +84,11 @@ def dome(u,v_,ru,rv,m,s=.985,dep=.045):
 for sx in (-1,1):
     if P["eye"] in ("dot","fight"):
         dome(sx*23,-9,.112,.128,EYE); q=H(sx*23,-9,1.03); tohead(ball(q+Vector((.036,-.02,.05)),(.034,.018,.036),SHINE)); tohead(ball(q+Vector((-.036,-.018,-.045)),(.016,.01,.016),SHINE))
+    elif P["eye"]=="shut":      # 合埋眼（瞓覺／喊）
+        tohead(tube([H(sx*17,-8,1.014),H(sx*20,-12,1.016),H(sx*24,-13.2,1.016),H(sx*28,-12,1.014),H(sx*31,-8,1.012)],.03,EYE,rads=[.7,1,1,1,.7]))
+        if base=="cry":
+            TEAR=mat("tear","#59b8ff",rough=.08,coat=1,emit=.25)
+            for u,v,q in ((24,-18,.07),(26,-25,.09),(27,-33,.11)): dome(sx*u,v,q*.75,q,TEAR,1.0,.04)
     elif P["eye"]=="ouch": tohead(tube([H(sx*29,-3,1.012),H(sx*18,-9,1.016),H(sx*29,-15,1.012)],.03,EYE,rads=[.7,1,.7]))
     else: tohead(tube([H(sx*23-7,-11.5,1.012),H(sx*23,-4.5,1.016),H(sx*23+7,-11.5,1.012)],.027,EYE,rads=[.7,1,.7]))
     tohead(tube([*([H(sx*16,2,1.014),H(sx*22,4.5,1.014),H(sx*29,7,1.012)] if P['eye']=='fight' else [H(sx*17,7,1.012),H(sx*23,5,1.014),H(sx*29,1.5,1.012)] if P['eye']=='ouch' else [H(sx*19,3.5,1.012),H(sx*23.5,6,1.014),H(sx*28,3.5,1.012)])],.02,HAIR,rads=[.5,1,.5])); dome(sx*35,-20,.155,.095,BLUSH,.985,.026)
