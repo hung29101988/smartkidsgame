@@ -179,7 +179,12 @@
   .endStars { font-size:7vmin; letter-spacing:1vmin; min-height:8vmin; }
   .endScore { font-size:7vmin; font-weight:900; color:#4a3a26; background:rgba(255,255,255,.85);
     border-radius:4vmin; padding:1vmin 5vmin; box-shadow:0 1vmin 0 rgba(0,0,0,.12); }
-  #learnedWords { flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:1.4vmin; max-width:120vmin; max-height:28vmin; overflow-y:auto; }
+  #learnedWords { display:flex; flex-wrap:wrap; justify-content:center; gap:1vmin; }
+  /* 今盤 18–20 個字要一眼睇晒，唔使捲（蓋過 kidfun.js 嘅 .kfEnd 設定） */
+  #winScreen #learnedWords { flex:0 0 auto; max-width:94vw; max-height:none; overflow:visible; }
+  #winScreen .learnedChip { font-size:3.1vmin; padding:.4vmin 1.4vmin; }
+  @media (orientation:portrait){ #winScreen .learnedChip { font-size:4.2vmin; padding:.7vmin 1.8vmin; } }
+  @media (orientation:landscape){ #winScreen .kfHero, #winScreen .kfHero img { height:18vmin; } }
   .learnedChip { background:#fff; border-radius:3vmin; padding:.8vmin 2vmin; font-size:4.4vmin; font-weight:800; color:#4a3a26;
     box-shadow:0 .6vmin 0 rgba(0,0,0,.1); text-transform:lowercase; display:flex; align-items:center; gap:1vmin; }
   .learnedChip .icn { width:1.3em; height:1em; } .learnedChip .w3 { width:1.7em; height:1.6em; object-fit:contain; }
@@ -278,11 +283,6 @@ const wait = ms => new Promise(r=>setTimeout(r,ms));
 const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
-/* ================= 顏色圖示 ================= */
-function colorIcon(c){
-  return `<svg class="icn" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="42" fill="${c}" stroke="rgba(0,0,0,.22)" stroke-width="3"/><ellipse cx="38" cy="34" rx="15" ry="9" fill="rgba(255,255,255,.55)"/></svg>`;
-}
-const COL = { red:"#e23b3b", blue:"#3f7fd0", green:"#3fb44a", yellow:"#f5c518", pink:"#ff8fb5" };
 const ENERGY_ORB = `<svg viewBox="0 0 100 100" style="width:13vmin;height:13vmin;overflow:visible"><defs><radialGradient id="eorb" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#9fe4ff"/><stop offset="1" stop-color="#2c8fd6"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(159,228,255,.45)" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="url(#eorb)"/><ellipse cx="40" cy="36" rx="11" ry="7" fill="rgba(255,255,255,.7)"/></svg>`;
 
 /* ================= 3D 圖（assets/art/3d；Blender 原稿喺 assets/art/src/3d）================= */
@@ -293,22 +293,22 @@ const W3=w=>pic("w-"+w,"icn w3");
 
 /* ================= 字庫（英文）：16 個主題，每盤隨機抽 4 關 ================= */
 const BANK = [
-  { hp:5, name:"顏色", pool:[["red",colorIcon(COL.red)],["blue",colorIcon(COL.blue)],["green",colorIcon(COL.green)],["yellow",colorIcon(COL.yellow)],["pink",colorIcon(COL.pink)]] },
+  { hp:5, name:"顏色", pool:[["red",W3("red")],["blue",W3("blue")],["green",W3("green")],["yellow",W3("yellow")],["pink",W3("pink")]] },
   { hp:5, name:"動物", pool:[["dog",W3("dog")],["cat",W3("cat")],["bird",W3("bird")],["sheep",W3("sheep")],["fish",W3("fish")]] },
-  { hp:4, name:"身體", pool:[["eyes","👀"],["nose","👃"],["mouth","👄"],["hands","✋"]] },
-  { hp:4, name:"家人", pool:[["mother","👩"],["father","👨"],["brother","👦"],["sister","👧"]] },
-  { hp:5, name:"食物", pool:[["apple",W3("apple")],["banana",W3("banana")],["egg","🥚"],["milk","🥛"],["cake","🍰"]] },
+  { hp:4, name:"身體", pool:[["eyes",W3("eyes")],["nose",W3("nose")],["mouth",W3("mouth")],["hands",W3("hands")]] },
+  { hp:4, name:"家人", pool:[["mother",W3("mother")],["father",W3("father")],["brother",W3("brother")],["sister",W3("sister")]] },
+  { hp:5, name:"食物", pool:[["apple",W3("apple")],["banana",W3("banana")],["egg",W3("egg")],["milk",W3("milk")],["cake",W3("cake")]] },
   { hp:5, name:"動物2", pool:[["pig",W3("pig")],["cow",W3("cow")],["duck",W3("duck")],["rabbit",W3("rabbit")],["bear",W3("bear")]] },
-  { hp:5, name:"交通", pool:[["car","🚗"],["bus","🚌"],["boat","⛵"],["plane","✈️"],["train","🚂"]] },
-  { hp:5, name:"大自然", pool:[["sun","☀️"],["moon","🌙"],["star","⭐"],["tree","🌳"],["flower","🌸"]] },
-  { hp:5, name:"數字", pool:[["one","1️⃣"],["two","2️⃣"],["three","3️⃣"],["four","4️⃣"],["five","5️⃣"]] },
+  { hp:5, name:"交通", pool:[["car",W3("car")],["bus",W3("bus")],["boat",W3("boat")],["plane",W3("plane")],["train",pic("loco-idle","icn w3")]] },
+  { hp:5, name:"大自然", pool:[["sun",W3("sun")],["moon",W3("moon")],["star",pic("star","icn w3")],["tree",pic("tree","icn w3")],["flower",W3("flower")]] },
+  { hp:5, name:"數字", pool:[["one",W3("one")],["two",W3("two")],["three",W3("three")],["four",W3("four")],["five",W3("five")]] },
   { hp:5, name:"動物園", pool:[["lion",W3("lion")],["tiger",W3("tiger")],["elephant",W3("elephant")],["monkey",W3("monkey")],["horse",W3("horse")]] },
   { hp:5, name:"水果", pool:[["orange",W3("orange")],["strawberry",W3("strawberry")],["watermelon",W3("watermelon")],["pear",W3("pear")],["peach",W3("peach")]] },
-  { hp:5, name:"衣服", pool:[["shirt","👕"],["dress","👗"],["hat","🧢"],["shoes","👟"],["socks","🧦"]] },
-  { hp:5, name:"屋企", pool:[["bed","🛏️"],["chair","🪑"],["door","🚪"],["book","📖"],["cup","🥤"]] },
-  { hp:5, name:"小昆蟲", pool:[["bee",W3("bee")],["butterfly","🦋"],["frog",W3("frog")],["snail","🐌"],["ant","🐜"]] },
-  { hp:5, name:"食物2", pool:[["bread","🍞"],["rice","🍚"],["ice cream","🍦"],["water","💧"],["juice","🧃"]] },
-  { hp:5, name:"玩具", pool:[["ball","⚽"],["balloon","🎈"],["kite","🪁"],["drum","🥁"],["robot","🤖"]] },
+  { hp:5, name:"衣服", pool:[["shirt",W3("shirt")],["dress",W3("dress")],["hat",W3("hat")],["shoes",W3("shoes")],["socks",W3("socks")]] },
+  { hp:5, name:"屋企", pool:[["bed",W3("bed")],["chair",W3("chair")],["door",W3("door")],["book",W3("book")],["cup",W3("cup")]] },
+  { hp:5, name:"小昆蟲", pool:[["bee",W3("bee")],["butterfly",W3("butterfly")],["frog",W3("frog")],["snail",W3("snail")],["ant",W3("ant")]] },
+  { hp:5, name:"食物2", pool:[["bread",W3("bread")],["rice",W3("rice")],["ice cream",W3("ice-cream")],["water",W3("water")],["juice",W3("juice")]] },
+  { hp:5, name:"玩具", pool:[["ball",pic("ball","icn w3")],["balloon",W3("balloon")],["kite",W3("kite")],["drum",W3("drum")],["robot",W3("robot")]] },
 ];
 const MAX_PLY_HP = 5;
 const LEVELS_PER_GAME = 4;
@@ -419,6 +419,7 @@ async function startBattle(){
   opp.classList.toggle("big",foeOf().k>4); clearTimeout(poseT.f); foePose("idle"); girlPose("fidle");
   opp.parentElement.classList.remove("faint"); ply.parentElement.classList.remove("faint");
   if(state.level<3) warm(foePics(FOES[state.level+1]));
+  state.levels.slice(state.level,state.level+2).forEach(l=>warm(l.pool.map(p=>p[1].match(/data-n="([^"]+)/)[1])));   // 今關同下一關嘅字圖預先載入
   opp.parentElement.style.transform=""; ply.parentElement.style.transform=""; opp.parentElement.style.opacity="1"; ply.parentElement.style.opacity="1";
   KidFun.banner("ROUND "+(state.level+1), 1300); speakEn("Round "+ROUND[state.level%4]+"! Fight!");
   await wait(1500);
