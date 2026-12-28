@@ -211,6 +211,16 @@ const MEASURE = [
   {type:"size",   dir:"desc", obj:"star",  n:4, prompt:"由大到細排！"},
   {type:"height", dir:"desc", obj:"tree",  n:4, prompt:"由高到矮排！"},
   {type:"count",  dir:"asc",  obj:"apple", n:5, prompt:"由少到多排！"},
+  {type:"size",   dir:"asc",  obj:"elephant", n:3, prompt:"由細到大排！"},
+  {type:"count",  dir:"asc",  obj:"fish",  n:3, prompt:"由少到多排！"},
+  {type:"height", dir:"asc",  obj:"tulip", n:3, prompt:"由矮到高排！"},
+  {type:"size",   dir:"asc",  obj:"sun", n:4, prompt:"由細到大排！"},
+  {type:"size",   dir:"desc", obj:"dog",   n:4, prompt:"由大到細排！"},
+  {type:"height", dir:"asc",  obj:"robot", n:4, prompt:"由矮到高排！"},
+  {type:"height", dir:"desc", obj:"snowman", n:4, prompt:"由高到矮排！"},
+  {type:"count",  dir:"desc", obj:"banana", n:4, prompt:"由多到少排！"},
+  {type:"count",  dir:"asc",  obj:"butterfly", n:4, prompt:"由少到多排！"},
+  {type:"count",  dir:"desc", obj:"car",   n:5, prompt:"由多到少排！"},
 ];
 // 故事排序池（每個故事角色一致；emoji 係後備，有圖時用圖）
 const STORIES = [
@@ -241,9 +251,11 @@ let LEVELS = buildPlaylist();
 /* ===== MiniMax 圖預載（未有圖時 fallback 返 SVG）===== */
 const ASSET_V = "20261015";                       // 換圖後 bump 一下，令瀏覽器/CDN 快取失效
 const D3="../../assets/art/3d/", V3=".webp?v=2";        // 3D 圖（Blender 原稿喺 assets/art/src/3d）
-const OBJ3={ball:"ball",star:"star",tree:"tree",apple:"w-apple",duck:"w-duck",strawberry:"w-strawberry"};
+const OBJ3={ball:"ball",star:"star",tree:"tree",apple:"w-apple",duck:"w-duck",strawberry:"w-strawberry",
+  tulip:"prop-tulip",snowman:"prop-snowman"};
+["elephant","fish","sun","dog","robot","banana","butterfly","car"].forEach(k=>OBJ3[k]="w-"+k);
 const IMGSRC = k => OBJ3[k] ? D3+OBJ3[k]+V3 : "img/"+k+".jpg?v="+ASSET_V;
-const IMG_KEYS = (()=>{ const s=new Set(["ball","apple","star","duck","strawberry","tree"]);
+const IMG_KEYS = (()=>{ const s=new Set(MEASURE.map(l=>l.obj));
   STORIES.forEach(st=>(st.imgs||[]).forEach(k=>s.add(k))); return [...s]; })();
 const IMGREADY = {};
 function preloadImgs(cb){
