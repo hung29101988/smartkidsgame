@@ -307,6 +307,40 @@ def build(name):
             tube([(-1.15,0,1.10),(-.6,0,1.0),(.3,0,1.0),(1.02,0,1.0)],.42,WH,rads=[.35,.9,1.05,.8]); ball((1.0,0,1.0),(.38,.335,.335),WH); slab([(-.95,1.15),(-.62,1.15),(-.95,1.85),(-1.25,1.85)],-.05,.05,RED,.03); 
             for s in (-1,1): o=slab([(-.42,0),(.34,0),(-.10,1.15),(-.48,1.15)],-.05,.05,BL,.04); o.rotation_euler=(rad(118) if s<0 else rad(-62),0,0); o.location=(0,s*.30,.90)
             [ball((x,-.40,1.16),(.085,.05,.10),GLASS,seg=20) for x in (-.55,-.28,-.01)]; ball((.92,-.20,1.17),(.20,.16,.12),GLASS); bpy.context.view_layer.update(); eyes(1.10,.13,.06,.55); line([(.45,.96),(.55,.92),(.65,.96)],.018,LIP)
+        # 識字小戰士第一關：山 火 木 石 雲 雨 心
+        elif n=="mountain":
+            def peak(x,y,r_,h,c1,c2):
+                lathe([(r_,0),(r_*.86,h*.16),(r_*.60,h*.45),(r_*.32,h*.76),(r_*.13,h*.95),(0,h)],mat("mt",c1,rough=.7,coat=.1,col2=c2,z0=0,z1=h),ribs=7,amp=.06,x=x).location.y=y
+                k=.985; lathe([(r_*.47,h*.64),(r_*.36,h*.74),(r_*.17,h*.93),(0,h*1.03)],mat("sn","#a9cdf5",rough=.5,col2="#eaf4ff",z0=h*.62,z1=h),ribs=7,amp=.22,x=x).location.y=y
+            peak(.78,.35,.95,1.55,"#4d8f55","#9a86b8"); peak(-.25,0,1.35,2.35,"#3f8a4a","#8b78b0"); bpy.context.view_layer.update(); face(.92,.25,.10,-.25)
+        elif n=="fire":
+            def flame(c1,c2,k,y): return lathe([(0,0),(.46*k,.08*k),(.78*k,.52*k),(.66*k,1.05*k),(.36*k,1.55*k),(.14*k,2.02*k),(0,2.35*k)],G(c1,c2,.2,1.9*k),yk=.75)
+            flame("#ff3d14","#ff9a1f",1,0); [lathe([(0,.25),(.26,.35),(.34,.72),(.20,1.12),(.07,1.48),(0,1.62)],G("#ff3d14","#ff9a1f",.2,1.5),x=x_,yk=.8) for x_ in (-.60,.60)]
+            q=lathe([(0,.10),(.34,.16),(.54,.50),(.42,.92),(.17,1.30),(0,1.58)],G("#ffc21f","#ffe86a",.2,1.4),yk=.6); q.location.y=-.40; bpy.context.view_layer.update(); face(.72,.20,.09,k=.85)
+        elif n=="wood":
+            BK=mat("bk","#7a4a26",rough=.75,coat=.05); EN=mat("en","#e9bd84",rough=.6,coat=.1); RG=mat("rg","#b57a42",rough=.6)
+            def log(cx,cz,r_,L,f_=0):
+                o=lathe([(r_*.96,-L/2),(r_,-L/2+.05),(r_,L/2-.05),(r_*.96,L/2)],BK,ribs=14,amp=.05); o.rotation_euler=(rad(90),0,0); o.location=(cx,0,cz)
+                ball((cx,-L/2,cz),(r_*.93,.05,r_*.93),EN); [tube([(cx+math.cos(t)*r_*k_,-L/2-.05*math.sqrt(1-(k_*.93)**2)-.004,cz+math.sin(t)*r_*k_) for t in [i/28*math.tau for i in range(28)]],.014,RG,True) for k_ in ((.80,) if f_ else (.75,.48,.22))]
+            log(-.56,.50,.50,1.7); log(.56,.50,.50,1.7); log(0,1.36,.52,1.7,1); bpy.context.view_layer.update(); face(1.42,.19,.085,k=.8); leaf((.38,-.70,1.72),(.8,-.2,.6),.42,.15)
+        elif n=="stone":
+            SG=mat("sg","#6f7389",rough=.7,coat=.1,col2="#b4b8c8",z0=.1,z1=1.7); S2=mat("s2","#8b8796",rough=.7,coat=.1,col2="#cbc8d4",z0=0,z1=.8)
+            def st(x,y,z,a_,b_,c_,rz,m):              # 有稜角嘅石
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); o=bpy.context.object; o.location=(x,y,z); o.scale=(a_,b_,c_); o.rotation_euler=(.25,.18,rz); fin(o,m)
+                for q in o.data.polygons: q.use_smooth=False
+                b=o.modifiers.new("b","BEVEL"); b.width=.16; b.segments=5; b.limit_method="NONE"; o.data.shade_smooth(); return o
+            st(0,.1,.88,1.18,.95,1.02,.35,SG); st(.98,-.55,.30,.44,.40,.38,1.0,S2); bpy.context.view_layer.update(); face(.92,.25,.10,-.08); [leaf((x,-.80,.02),(d,-.1,1),.46,.09,GRN) for x,d in ((-.80,-.5),(-.73,0),(-.66,.5))]
+        elif n in("cloud","rain"):
+            c1=("#6fb4ff","#d9edff") if n=="cloud" else ("#7f93b8","#c9d6ea"); CL=mat("cl",c1[0],rough=.65,coat=.05,col2=c1[1],z0=.9,z1=1.7)
+            [ball((x,y,z),(r_,r_*.8,r_*k_),CL) for x,y,z,r_,k_ in ((0,0,1.55,.72,1),(-.68,.05,1.30,.50,1),(.70,.05,1.34,.54,1),(-1.12,.08,1.14,.32,1),(1.16,.08,1.14,.34,1),(0,.05,1.12,.95,.42))]; bpy.context.view_layer.update(); face(1.45,.25,.10)
+            if n=="rain": [lathe([(0,0),(.09,.03),(.13,.13),(.08,.26),(0,.42)],G("#1f8ff0","#6cc8ff",0,.6,.1,1),cz=z,x=x) for x,z in ((-.85,.28),(-.42,.02),(0,.30),(.42,.02),(.85,.28))]
+        elif n=="heart":
+            v=[]; f=[]; N=64; K=20
+            for j in range(K+1):
+                a_=math.pi*j/K; w_=math.sin(a_)**.75; y=-.42*math.cos(a_)
+                for i in range(N): t=i/N*math.tau; v.append((w_*16*math.sin(t)**3*.066,y,1.18+w_*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))*.066))
+            f=[(j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i) for j in range(K) for i in range(N)]
+            mesh("heart",v,f,G("#e0123c","#ff5a7a",.3,2,.18,1),1); bpy.context.view_layer.update(); face(1.28,.26,.10); limbs(1.05,.80,.4,.18)
         elif n=="sun": ball((0,0,1.1),(.68,.60,.68),YE); [tube([(math.cos(t)*.72,0,1.1+math.sin(t)*.72),(math.cos(t)*1.10,0,1.1+math.sin(t)*1.10)],.15,G("#ff9a1f"),rads=[1.1,.15]) for t in [i/12*math.tau for i in range(12)]]; face(1.16)
         elif n=="moon":
             A=[rad(62)+i/12*rad(236) for i in range(13)]; tube([(math.cos(t)*.66+.15,0,1.1+math.sin(t)*.80) for t in A],.40,G("#ffd23f","#fff08a"),rads=[.06,.30,.52,.72,.88,.97,1,.97,.88,.72,.52,.30,.06])
