@@ -327,10 +327,12 @@ function receipt(){ $("receipt").innerHTML=`<h3>🧾 多謝！</h3>`+got.map(g=>
 /* ================= 完成 ================= */
 async function finish(r){
   busy=true; drawTrips(); KidFun.reach("shop",Math.min(lv+1,LEVELS.length-1)); await KidFun.award("shop"); while(resting()) await wait(400); if(!alive(r)) return;
-  document.querySelector("#winScreen .endScore").textContent=`🛍️ ${bought.length} 件 ・ $${spent}`; $("bought").innerHTML=bought.map(img).join("");
+  document.querySelector("#winScreen .endScore").textContent=`🛍️ ${bought.length} 件 ・ $${spent}`; $("bought").innerHTML=bought.map(img).join(""); Room.add(bought);
   KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:"購物冠軍！" }); map.draw(); showScreen("winScreen"); KidFun.confetti(60); kaching(); speak("買齊晒喇！你好叻呀！");
 }
-function newGame(i){ if(resting()) return; engaged=true; lastTick=Date.now(); run++; lv=i; trip=0; bought=[]; spent=0; counting=scanBusy=false; showScreen("gameScreen"); warm(L().goods); startTrip(); }
+function newGame(i){ if(resting()) return; engaged=true; lastTick=Date.now(); run++; lv=i; trip=0; bought=[]; spent=0; counting=scanBusy=false; showScreen("gameScreen"); cashier(); warm(L().goods); startTrip(); }
+// 每關換一隻怪獸做收銀員
+const cashier=()=>document.querySelectorAll(".mon").forEach(i=>{ i.src=`/assets/art/3d/m${lv+1}-${i.dataset.m}.webp?v=1`; });
 const warm=a=>a.forEach(k=>{ new Image().src=src(k); });
 
 /* ================= 事件 ================= */
@@ -356,7 +358,7 @@ function resting(){ return $("restScreen").classList.contains("show"); }
 const fmtTime=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
 function resetIdle(){ const a=get("wg_lastActive"); if(restUntil<=Date.now()&&playMs>0&&a&&Date.now()-a>=LIMIT){ playMs=0; put("wg_playMs",0); } }
 function enterRest(){ $("restScreen").classList.add("show"); $("restTimer").textContent=fmtTime(restUntil-Date.now()); speak("玩咗好耐喇，抖一抖，合埋眼休息吓，等陣再玩啦",true); }
-function endRest(){ $("restScreen").classList.remove("show"); playMs=0; restUntil=0; lastTick=0; engaged=$("gameScreen").classList.contains("show"); put("wg_playMs",0); try{ localStorage.removeItem("wg_restUntil"); }catch(e){} if(engaged&&!busy) speak(prompt); }   // 返去啱啱嗰一步
+function endRest(){ $("restScreen").classList.remove("show"); playMs=0; restUntil=0; lastTick=0; const inRoom=$("roomScreen").classList.contains("show"); engaged=inRoom||$("gameScreen").classList.contains("show"); put("wg_playMs",0); try{ localStorage.removeItem("wg_restUntil"); }catch(e){} if(engaged&&(inRoom||!busy)) speak(prompt); }   // 返去啱啱嗰一步
 function timeTick(){ const now=Date.now();
   if(restUntil>now){ if(!resting()) enterRest(); $("restTimer").textContent=fmtTime(restUntil-now); return; }
   if(resting()){ endRest(); return; }
@@ -366,6 +368,7 @@ setInterval(timeTick,1000);
 document.addEventListener("visibilitychange",()=>{ lastTick=0; if(document.visibilityState==="visible") resetIdle(); });
 resetIdle(); if(restUntil>Date.now()) enterRest();
 </script>
+<script src="room.js?v=1"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f28d4375be774f74a246a442967a04f9"}'></script>
 </body>
