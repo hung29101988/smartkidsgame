@@ -178,6 +178,13 @@
 
   #plyHpPanel { flex-wrap:wrap; max-width:36vmin; }
   #plyHpPanel .kfStreak { margin:0 auto; }
+  /* 換咗衫：升級攞到嘅裝備喺血量框入面排一行 */
+  #plyHpPanel.fit { bottom:5%; row-gap:.8vmin; }
+  #gearRow { display:none; flex:0 0 100%; justify-content:center; gap:.7vmin; }
+  .fit #gearRow { display:flex; }
+  #gearRow i { width:5.2vmin; height:5.2vmin; border-radius:50%; background:#efe8d2; display:flex; align-items:center; justify-content:center; }
+  #gearRow img { width:4vmin; height:4vmin; object-fit:contain; filter:brightness(0); opacity:.18; }
+  #gearRow .got { background:linear-gradient(#fff6c4,#ffd766); } #gearRow .got img { filter:none; opacity:1; }
 
   /* 自訂 SVG 圖示（跟字體大小縮放） */
   .icn { width:1.3em; height:1em; display:inline-block; vertical-align:middle; overflow:visible; }
@@ -245,6 +252,7 @@
   }
   #victoryGirl { z-index:1; width:34vmin; height:34vmin; animation: happyJump .7s ease-in-out infinite; }
   #victoryGirl img { width:136%; margin:-18%; }
+  #victoryGirl.fit { margin-top:5vmin; }   /* 高帽唔好撞到「升級」 */
   @keyframes happyJump { 0%,100%{ transform:translateY(0) } 40%{ transform:translateY(-5vmin) } }
   #newGear {
     z-index:1; width:21vmin; height:21vmin; border-radius:50%;
@@ -496,7 +504,13 @@ async function explainWord(word){
    怪獸 m{1-6}-{idle|attack|hurt}-{傷勢}；傷勢每次加一樣：眼淚→膠布→繃帶→膠布→眼淚 */
 const ART3 = n => `/assets/art/3d/${n}.webp?v=1`;
 const gearOf = lv => Math.min(lv, 5), foeOf = lv => lv % 6 + 1;
-const girlPics = lv => ["idle","atk","hurt","win"].map(p=>`g${gearOf(lv)}-${p}`);
+// 著緊衣櫃嘅衫 → 用嗰套（f-衫-姿勢），裝備改喺血量框顯示；平時裝照舊著裝備上身
+const skin = lv => { const f=KidFun.fit(); return f==="0" ? "g"+gearOf(lv) : "f-"+f; };
+const girlPics = lv => ["idle","atk","hurt","win"].map(p=>`${skin(lv)}-${p}`);
+function renderGear(){
+  $("plyHpPanel").classList.toggle("fit", KidFun.fit()!=="0");
+  $("gearRow").innerHTML = [1,2,3,4,5].map(i=>`<i class="${i<=gearOf(state.level)?"got":""}"><img src="${ART3("gear"+i)}" alt=""></i>`).join("");
+}
 const foePics = lv => { const a=[], k=foeOf(lv); for(let h=0; h<LEVELS[lv].hp; h++) a.push(`m${k}-idle-${h}`, `m${k}-attack-${h}`, `m${k}-hurt-${h+1}`); return a; };
 const pic = n => `<img src="${ART3(n)}" data-n="${n}" alt="" draggable="false">`;
 // 成關嘅圖一次過疊好，換姿勢只係換邊張見到 → 唔會閃
@@ -511,7 +525,7 @@ function pose(box, name, ms, back){   // ms 之後轉返 back
   [...box.children].forEach(i=>i.classList.toggle("on", i.dataset.n===name));
   if(ms) box._back = setTimeout(()=>pose(box, back), ms);
 }
-const girl = (p, ms) => pose($("plySprite"), `g${gearOf(state.level)}-${p}`, ms, `g${gearOf(state.level)}-idle`);
+const girl = (p, ms) => pose($("plySprite"), `${skin(state.level)}-${p}`, ms, `${skin(state.level)}-idle`);
 const foe  = (p, ms) => { const k=foeOf(state.level), h=state.oppMaxHp-state.oppHp; pose($("oppSprite"), `m${k}-${p}-${h}`, ms, `m${k}-idle-${h}`); };
 const warm = lv => { if(lv<LEVELS.length) [...girlPics(lv), ...foePics(lv), "gear"+gearOf(lv)].forEach(n=>{ if(n!=="gear0") new Image().src = ART3(n); }); };
 
@@ -636,7 +650,10 @@ KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 KidFun.warmScenes(SCENES);
 // 每關件裝備有自己嘅招式
 const ATTACKS = ["⭐","🗡️","🌟","💫","⚡","🔥"];
+// 每套衫都有自己嘅招式
+const FIT_ATTACKS = { chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:"⚓", space:"🚀", hero:"⚡", wizard:"🔮" };
 const combo = KidFun.streak($("plyHpPanel"));
+$("plyHpPanel").insertAdjacentHTML("beforeend", `<div id="gearRow" aria-hidden="true"></div>`);
 // 關卡地圖：記住去到邊關，唔使次次由頭嚟過
 const map = KidFun.levelMap($("titleScreen"), $("playBtn"), { id:"literacy", icons:["🌳","🏖️","🌲","🌋","💎","👑"],
   pick:i=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(i); } });
@@ -647,7 +664,7 @@ async function startBattle(){
   state.oppMaxHp = lv.hp; state.oppHp = lv.hp;
   state.plyHp = MAX_PLAYER_HP;
   state.queue = shuffle(lv.pool);
-  renderHp();
+  renderHp(); renderGear();
 
   showScreen("battleScreen");
   // 場景跟關卡：平原→沙灘→森林→火山→幽谷→深淵
@@ -749,7 +766,7 @@ async function answer(btn){
       ["🌈","⭐","💥","🌟"].forEach((e,i)=>setTimeout(()=>flyFx(e, ply, opp), i*110));
       await wait(760);
       KidFun.flash(); KidFun.shake($("arena"));
-    } else await flyFx(ATTACKS[Math.min(state.level, ATTACKS.length-1)], ply, opp);
+    } else await flyFx(FIT_ATTACKS[KidFun.fit()] || ATTACKS[Math.min(state.level, ATTACKS.length-1)], ply, opp);
     sfx.hit();
     opp.classList.remove("hurt"); void opp.offsetWidth; opp.classList.add("hurt");
     burstFx(opp, "✨", 6);
@@ -817,7 +834,8 @@ async function winBattle(){
 function showVictory(){
   return new Promise(res=>{
     const vs = $("victoryScreen");
-    $("victoryGirl").innerHTML = pic(`g${gearOf(state.level)}-win`);
+    $("victoryGirl").innerHTML = pic(skin(state.level)+"-win");
+    $("victoryGirl").classList.toggle("fit", KidFun.fit()!=="0");
     $("newGear").innerHTML = pic("gear" + gearOf(state.level));
     vs.classList.add("show");
     // 紙碎
@@ -862,7 +880,7 @@ async function loseBattle(){
 }
 
 function showResult(won){
-  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":"3d/hero-retry", title:won?"識字冠軍！":"再試一次！" });
+  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":KidFun.fit()==="0"?"3d/hero-retry":`3d/${skin(0)}-idle`, title:won?"識字冠軍！":"再試一次！" });
   $("resultStars").textContent = "⭐".repeat(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");

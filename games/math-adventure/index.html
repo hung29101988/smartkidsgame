@@ -709,7 +709,7 @@ async function gameOver(){
   sfx.lose();
   await wait(1100);
   $("overScore").textContent = "🚩 " + state.idx + "/10";
-  KidFun.endSkin($("overScreen"), { lose:true, img:"3d/hero-retry", title:"再試一次！" });
+  KidFun.endSkin($("overScreen"), { lose:true, img:state.fit==="0"?"3d/hero-retry":`3d/f-${state.fit}-idle`, title:"再試一次！" });
   showScreen("overScreen");
 }
 
