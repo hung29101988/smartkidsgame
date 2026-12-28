@@ -115,6 +115,14 @@
   #ground.scroll { animation:groundScroll .5s linear infinite; }
   @keyframes groundScroll { from{background-position:0 0,0 0,0 0} to{background-position:0 0,-36px 0,0 0} }
 
+  /* 換咗衫：執到嘅裝備排喺上面 */
+  #gearRow { position:absolute; z-index:30; right:2.4vmin; top:2.8vmin; display:flex; gap:.8vmin; pointer-events:none; }
+  #gearRow i { width:6.4vmin; height:6.4vmin; border-radius:50%; background:rgba(255,255,255,.42); border:.5vmin solid rgba(255,255,255,.75); display:flex; align-items:center; justify-content:center; }
+  #gearRow img { width:4.6vmin; height:4.6vmin; object-fit:contain; filter:brightness(0); opacity:.22; }
+  @media (max-aspect-ratio:1/1){ #gearRow { right:auto; left:14vmin; top:14vmin; } #gearRow i { width:8vmin; height:8vmin; } #gearRow img { width:6vmin; height:6vmin; } }
+  #gearRow .got { background:linear-gradient(#fffbe0,#ffe28a); border-color:#fff; box-shadow:0 .5vmin 0 #d6952a; } #gearRow .got img { filter:none; opacity:1; }
+  #gearRow .pop { animation:gearPop .7s cubic-bezier(.34,1.56,.64,1); } @keyframes gearPop { 0%{ transform:scale(.2); } 60%{ transform:scale(1.5); } 100%{ transform:none; } }
+
   /* 小女孩 */
   #girl { position:absolute; left:20%; bottom:18%; width:24vmin; height:30vmin; z-index:20; }
   #girl img, #monsterSprite img { position:absolute; left:50%; opacity:0; pointer-events:none; }
@@ -233,6 +241,7 @@
     <span id="progress">🚩 0/10</span>
     <span id="coins"><i class="coinIco"></i><span id="coinN">0</span></span>
   </div>
+  <div id="gearRow" aria-hidden="true" style="display:none"></div>
   <div id="world">
     <div id="bgFar"></div>
     <div class="cloud cl1"></div>
@@ -294,7 +303,10 @@ const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
    女仔 g{裝備0-5}-{idle|run0-7|jump|hurt|win}，g5-back0-3 = 入城堡背面；怪獸 m{1-6}-{idle-0|attack-0|hurt-1} */
 const pic = n => `<img src="/assets/art/3d/${n}.webp?v=1" data-n="${n}" alt="" draggable="false">`;
 const RUN = [0,1,2,3,4,5,6,7];
-const girlPics = g => ["idle","jump","hurt","win",...RUN.map(i=>"run"+i),...(g===5?["back0","back1","back2","back3"]:[])].map(n=>`g${g}-${n}`);
+// 著緊衣櫃嘅衫：成場用嗰套（f-衫-姿勢.webp），裝備改為喺上面一行細圖顯示；平時裝就照舊著裝備（g0–g5）
+const skin = g => state.fit!=="0" ? "f-"+state.fit : "g"+g;
+const tallHat = () => state.fit==="chef" || state.fit==="wizard";
+const girlPics = g => ["idle","jump","hurt","win",...RUN.map(i=>"run"+i),...(g===5||state.fit!=="0"?["back0","back1","back2","back3"]:[])].map(n=>`${skin(g)}-${n}`);
 const FOES = [1,2,3,1,4,2,3,4,5,6];                 // 十隻怪獸，最後一隻係大王
 const foePics = i => { const k=FOES[i%10]; return [`m${k}-idle-0`,`m${k}-attack-0`,`m${k}-hurt-1`]; };
 // 成套圖載好先一次過換入去，之後換姿勢只係換邊張見到 → 唔會閃
@@ -311,7 +323,7 @@ const foe = p => { const k=FOES[state.idx%10]; show($("monsterSprite"), `m${k}-$
 let poseT=0;
 function girl3(p){
   clearInterval(poseT); const g=$("girl"), n=p==="run"?8:p==="back"?4:0; g.dataset.pose=p; let i=0;
-  const go=()=>show(g, `g${state.gear}-${p}${n?i++%n:""}`); go();
+  const go=()=>show(g, `${skin(state.gear)}-${p}${n?i++%n:""}`); go();
   if(n) poseT=setInterval(go, p==="run"?72:150);
 }
 const warm = a => a.forEach(n=>{ new Image().src=`/assets/art/3d/${n}.webp?v=1`; });
@@ -370,7 +382,7 @@ function makeQuestion(i){
 
 /* ================= 遊戲狀態 ================= */
 const ENCOUNTER = "58%";
-const state = { hearts:3, idx:0, gear:0, coins:0, dead:false, busy:false, walking:false, hop:null, power:false };
+const state = { hearts:3, idx:0, gear:0, fit:"0", coins:0, dead:false, busy:false, walking:false, hop:null, power:false };
 const SCENES = [
   [["tree",8,17,27],["bush",24,17,9],["flower",33,17,10],["house",50,17,22],["tulip",64,17,9],["tree",78,17,30],["bush",92,17,8]],
   [["cactus",10,17,20],["rock",28,17,8],["cactus",46,17,15],["palm",66,17,30],["rock",84,17,10]],
@@ -392,6 +404,10 @@ function renderHud(){
   $("coinN").textContent = state.coins;
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
+function renderGear(pop){
+  const r=$("gearRow"); r.style.display=state.fit!=="0"?"":"none";
+  r.innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=state.gear?"got":""}${pop&&i===state.gear?" pop":""}"><img src="../../assets/art/3d/gear${i}.webp?v=1" alt=""></i>`).join("");
+}
 function setScene(idx){ const sc="sc"+Math.min(4,Math.floor(idx/2)); $("world").className=sc;
   const n=Math.min(4,Math.floor(idx/2)); if(n!==sceneNow){ sceneNow=n; KidFun.scene($("world"), $("ground"), SCENES[n], {roll:true}); $("bgFar").style.backgroundImage=KidFun.art("back-"+BACKS[n]); $("ground").style.backgroundImage=KidFun.art("gnd-"+BACKS[n]); } }
 function propsGo(on){ const s=$("world").querySelector(".kfScene"); if(s) s.classList.toggle("go",on); }
@@ -537,7 +553,7 @@ const GEAR_NAME = ["執到把劍","執到個盾","執到件盔甲","執到個頭
 async function treasureChest(){
   state.gear++;
   const chest=$("chest"), girl=$("girl");
-  const dress=cast(girl._next||(girl._next=document.createElement("div")), girlPics(state.gear));   // 靜靜雞載定新裝
+  const same=state.fit!=="0", dress=same?null:cast(girl._next||(girl._next=document.createElement("div")), girlPics(state.gear));   // 靜靜雞載定新裝
   await cast(chest, ["chest0","chest1"]); chest.style.display="block";
   chest.animate([{transform:"translateY(20vmin) scale(.5)",opacity:0},{transform:"translateY(0) scale(1)",opacity:1}],{duration:420,easing:"cubic-bezier(.34,1.56,.64,1)",fill:"forwards"});
   sfx.jump();
@@ -546,7 +562,8 @@ async function treasureChest(){
   await wait(420);
   show(chest,"chest1"); chest.insertAdjacentHTML("beforeend", pic("gear"+state.gear).replace("<img",`<img class="loot"`)); sfx.right(); burstFx(chest,"✨",10);
   await wait(620); await dress;
-  girl.replaceChildren(...girl._next.children); girl3("win");
+  if(!same) girl.replaceChildren(...girl._next.children);
+  renderGear(true); girl3("win");
   girl.animate([{transform:"scale(1)"},{transform:"scale(1.14)"},{transform:"scale(1)"}],{duration:480});
   burstFx(girl,"⭐",6);
   speak(GEAR_NAME[state.gear-1] || "執到裝備");
@@ -593,7 +610,7 @@ async function flagpoleSequence(){
   flag.style.transform="";
   const poleTx=Math.round(centerXof(flag)-gb.cx);
   // 跳幾高：最多 44vmin，但個頭唔好出界
-  const lift=-Math.round(Math.max(8*gb.vmin, Math.min(44*gb.vmin, $("world").clientHeight*.82-gb.height*1.12)));
+  const lift=-Math.round(Math.max(8*gb.vmin, Math.min(44*gb.vmin, $("world").clientHeight*.82-gb.height*(tallHat()?1.4:1.12))));
   // 跳起捉住旗桿頂
   sfx.jump(); girl3("jump");
   girl.animate([{transform:"translate(0,0)"},{transform:`translate(${poleTx}px,${lift}px)`}],{duration:600,easing:"ease-out",fill:"forwards"});
@@ -629,7 +646,7 @@ async function flagpoleSequence(){
   girl3("back");
   const girlVisH=gb.height;                 // 可見身高
   const feetGap=0;                          // 鞋底就係元素底
-  const scale=Math.max(.32, Math.min(1, (doorH*0.85)/girlVisH));   // 啱啱細過道門
+  const scale=Math.max(.32, Math.min(1, (doorH*(tallHat()?.7:.85))/girlVisH));   // 啱啱細過道門
   girl.style.transformOrigin="50% 100%";
   const ty=Math.round(doorBottom-(gb.bottom-feetGap*scale));  // 鞋底對齊門底
   const doorTx=Math.round(doorCx-gb.cx);                       // 中心對齊門口
@@ -651,6 +668,7 @@ async function flagpoleSequence(){
 // resume＝由跌低嗰隻怪獸繼續，唔使由頭嚟過
 async function runGame(resume){
   if(!resume){ state.idx=0; state.gear=0; state.coins=0; }
+  state.fit=KidFun.fit(); renderGear();
   state.hearts=3; state.dead=false; state.busy=false; state.walking=false; state.hop=null; state.power=false; combo.miss();
   renderHud();
   showScreen("gameScreen");
@@ -679,7 +697,8 @@ async function runGame(resume){
     await defeatAndJump();
     // 每打贏兩隻怪獸開一個寶箱（共 5 件裝備）
     if(state.idx % 2 === 0 && state.gear < 5){ await treasureChest(); if(state.hearts<3){ state.hearts++; renderHud(); } }   // 寶箱順手加返粒心
-    if(state.idx === 5) await KidFun.award("math");      // 行到一半有份禮物
+    if(state.idx === 5){ await KidFun.award("math");      // 行到一半有份禮物
+      if(KidFun.fit()!==state.fit){ state.fit=KidFun.fit(); await cast(girl, girlPics(state.gear)); girl3("idle"); renderGear(); } }   // 啱啱解鎖新衫 → 即刻著住繼續行
   }
   await flagpoleSequence();
 }

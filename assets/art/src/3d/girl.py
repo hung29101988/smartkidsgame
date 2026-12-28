@@ -209,8 +209,9 @@ if OF:   # 衣櫃配件
     def hp(u,v_,k=1.02): q=H(u,v_,k,hood); return q                # 帽面一點（同 H 一樣角度）
     def belt(z,m,d_=.05,r_=.05): tube([J(math.tau*i/24,z,d_) for i in range(24)],r_,m,True)
     tl=(rad(-6),0,0)
+    LOW=.17 if size==560 else 0      # 遊戲圖（560）個帽矮少少，唔會出界
     if OF=="chef":
-        lat([(.60,.86),(.66,.90),(.66,1.30),(.60,1.34)],WHITE); [tohead(ball((math.cos(t)*.44,math.sin(t)*.44,1.55),(.37,.37,.33),WHITE)) for t in [i/7*math.tau for i in range(7)]]; tohead(ball((0,0,1.68),(.56,.56,.36),WHITE)); lat([(.672,1.0),(.69,1.04),(.69,1.12),(.672,1.16)],RED)
+        lat([(.60,.86),(.66,.90),(.66,1.30),(.60,1.34)],WHITE); [tohead(ball((math.cos(t)*.44,math.sin(t)*.44,1.55-LOW),(.37,.37,.33),WHITE)) for t in [i/7*math.tau for i in range(7)]]; tohead(ball((0,0,1.68-LOW),(.56,.56,.36),WHITE)); lat([(.672,1.0),(.69,1.04),(.69,1.12),(.672,1.16)],RED)
         tube([J(math.tau*i/24,1.36,.05) for i in range(24)],.085,RED,True); ball(J(0,1.31,.12),(.10,.08,.08),RED); [tube([J(0,1.30,.13),J(s_*.22,1.17,.12)],.06,RED,rads=[1,1.3]) for s_ in (-1,1)]
         [ball(J(s_*rad(34),z,.03),(.04,.03,.04),DARK,seg=20) for s_ in (-1,1) for z in (.72,.88,1.04)]
         ST=mat("ste","#c3cede",rough=.18,coat=.8); tube([h-d*.30,h+d*.55],.045,ST); c_=h+d*.70; lat([(0,-.20),(.15,-.15),(.22,0),(.235,.06),(.20,.06),(.13,-.08),(0,-.10)],ST,tuple(c_),on=0,rot=(rad(55),0,0))
