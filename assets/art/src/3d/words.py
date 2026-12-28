@@ -341,6 +341,38 @@ def build(name):
                 for i in range(N): t=i/N*math.tau; v.append((w_*16*math.sin(t)**3*.066,y,1.18+w_*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))*.066))
             f=[(j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i) for j in range(K) for i in range(N)]
             mesh("heart",v,f,G("#e0123c","#ff5a7a",.3,2,.18,1),1); bpy.context.view_layer.update(); face(1.28,.26,.10); limbs(1.05,.80,.4,.18)
+        # 第二、四關：牙 虹 電 雷 冰 雪 草 筆 燈
+        elif n=="tooth":
+            TW=mat("tw","#dbe7f7",rough=.18,coat=1,col2="#ffffff",z0=.3,z1=1.6); [tube([(s_*.36,0,1.15),(s_*.42,0,.70),(s_*.30,0,.22)],.34,TW,rads=[1.1,.85,.35]) for s_ in (-1,1)]
+            ball((0,0,1.35),(.80,.55,.52),TW); [ball((s_*.36,0,1.62),(.42,.46,.34),TW) for s_ in (-1,1)]; bpy.context.view_layer.update(); face(1.38,.25,.10); limbs(1.15,.72,.4,foot=0)
+        elif n=="rainbow":
+            for i,c in enumerate(("#f0323c","#ff8a1f","#ffd22e","#3fbf4a","#2f8df5","#8a4fe0")): R_=1.42-i*.165; tube([(math.cos(t)*R_,0,.35+math.sin(t)*R_) for t in [j/16*math.pi for j in range(17)]],.088,G(c,None,r=.35))
+            CL=mat("cl","#8cc4ff",rough=.65,coat=.05,col2="#e3f1ff",z0=.1,z1=.75); [ball((s_*1.02+x,-.12,z),(r_,r_*.8,r_*.85),CL) for s_ in (-1,1) for x,z,r_ in ((0,.42,.36),(-.34,.30,.25),(.34,.30,.25))]; bpy.context.view_layer.update(); [eyes(.42,.11,.055,s_*1.02) for s_ in (-1,1)]
+        elif n in("lightning","thunder"):
+            Z=[(-.12,2.30),(-.72,1.08),(-.16,1.08),(-.44,.10),(.70,1.42),(.10,1.42),(.52,2.30)]
+            if n=="lightning": slab(Z,-.20,.20,G("#ff9d00","#ffe23a",.2,2.2),.07); bpy.context.view_layer.update(); face(1.36,.17,.085,-.03,k=.75)
+            else:
+                slab([(x*.62,z*.62-.18) for x,z in Z],-.12,.12,G("#ff9d00","#ffe23a",0,1.2),.05); CL=mat("cl","#4d5580",rough=.65,coat=.05,col2="#98a3cc",z0=.9,z1=2)
+                [ball((x,-.1+y,z),(r_,r_*.8,r_*k_),CL) for x,y,z,r_,k_ in ((0,0,1.65,.72,1),(-.68,.05,1.40,.50,1),(.70,.05,1.44,.54,1),(-1.12,.08,1.24,.32,1),(1.16,.08,1.24,.34,1),(0,.05,1.22,.95,.42))]; bpy.context.view_layer.update(); face(1.55,.25,.10)
+        elif n=="ice":
+            IC=mat("ic","#58b8f5",rough=.05,coat=1,col2="#d6f3ff",z0=.1,z1=1.7); o=box((0,0,.85),(1.45,1.30,1.45),IC,.20); root.rotation_euler=(0,0,0); bpy.context.view_layer.update()
+            [tube([(x,-.67,z),(x+.16,-.67,z+.16)],.028,SHN) for x,z in ((-.54,1.18),(-.54,1.02))]; face(.92,.26,.10); [ball((x,-.55,.07),(w_,.22,.06),mat("pd","#8fd4ff",rough=.05,coat=1)) for x,w_ in ((-.45,.42),(.40,.52))]
+        elif n=="snow":
+            SF=mat("sf","#4fa8f2",rough=.25,coat=.8,col2="#a9dcff",z0=.1,z1=2.2)
+            for i in range(6):
+                t=i/6*math.tau+math.pi/2; d=Vector((math.cos(t),0,math.sin(t))); c_=Vector((0,0,1.15)); tube([c_,c_+d*.6,c_+d*1.12],.085,SF)
+                for k_,l_ in ((.55,.34),(.83,.24)): [tube([c_+d*k_,c_+d*k_+Vector((math.cos(t+q*.95),0,math.sin(t+q*.95)))*l_],.07,SF) for q in (-1,1)]
+            ball((0,-.05,1.15),(.46,.20,.46),SF); bpy.context.view_layer.update(); face(1.20,.17,.08,k=.75)
+        elif n=="grass":
+            GA=[M("#2f8f35","#8ede55",.0,1.5),M("#3aa53c","#a8ea62",.0,1.4)]
+            for y_,k_ in ((.18,1),(-.12,.72)):
+                for i in range(13): q=(i-6)/6; leaf((q*.85,y_+.05*(i%2),.02),(q*.55+.10*math.sin(i*2.1),-.05,1),(1.75-.65*abs(q)+.22*math.sin(i*2.7))*k_,.15,GA[i%2])
+            ball((0,.05,.03),(1.08,.42,.13),GA[0])
+        elif n=="pencil":
+            lathe([(.30,.62),(.30,2.0)],G("#ffb31f","#ffd84a"),n=6*12); lathe([(.30,2.0),(.31,2.02),(.31,2.20),(.30,2.22)],mat("fe","#b9c3cf",rough=.2,coat=.8)); lathe([(.29,2.22),(.29,2.40),(.20,2.50),(0,2.52)],G("#ff7f96")); lathe([(0,.08),(.10,.24),(.29,.62)],mat("wd","#f1cf9c",rough=.6)); lathe([(0,.06),(.05,.14),(.105,.25)],DK); bpy.context.view_layer.update(); face(1.45,.13,.075,k=.62); limbs(1.15,.27,.4,foot=0)
+        elif n=="lamp":
+            lathe([(.24,.55),(.30,.70),(.62,1.18),(.70,1.55),(.52,1.98),(.22,2.17),(0,2.20)],mat("lb","#ffd03a",rough=.06,coat=1,col2="#fff2a0",z0=.7,z1=2.2,emit=.12)); lathe([(0,.08),(.14,.10),(.25,.22),(.27,.55),(.26,.60)],mat("mt","#93a0b3",rough=.25,coat=.8)); [tube([(math.cos(t)*.27,math.sin(t)*.27,z) for t in [j/24*math.tau for j in range(24)]],.035,mat("m2","#6f7d92",rough=.3),True) for z in (.26,.38,.50)]
+            [tube([(math.cos(t)*.95,0,1.5+math.sin(t)*.95),(math.cos(t)*1.18,0,1.5+math.sin(t)*1.18)],.05,YE) for t in (0,.6,1.2,1.94,2.54,math.pi)]; bpy.context.view_layer.update(); face(1.50,.22,.095)
         elif n=="sun": ball((0,0,1.1),(.68,.60,.68),YE); [tube([(math.cos(t)*.72,0,1.1+math.sin(t)*.72),(math.cos(t)*1.10,0,1.1+math.sin(t)*1.10)],.15,G("#ff9a1f"),rads=[1.1,.15]) for t in [i/12*math.tau for i in range(12)]]; face(1.16)
         elif n=="moon":
             A=[rad(62)+i/12*rad(236) for i in range(13)]; tube([(math.cos(t)*.66+.15,0,1.1+math.sin(t)*.80) for t in A],.40,G("#ffd23f","#fff08a"),rads=[.06,.30,.52,.72,.88,.97,1,.97,.88,.72,.52,.30,.06])
