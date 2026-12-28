@@ -72,6 +72,32 @@ css.textContent = `
 .kfOver .kfStk.big{ font-size:36vmin; animation:kfPop .6s cubic-bezier(.34,1.56,.64,1); }
 @keyframes kfPop{ from{ transform:scale(0) rotate(-40deg); } }
 
+/* 衣櫃 */
+.kfFit{ position:fixed; inset:0; z-index:150; display:flex; align-items:stretch; overflow:hidden; background:radial-gradient(circle at 28% 52%,#fff7d6 0,#ffd3ea 34%,#b79bff 100%); touch-action:manipulation; -webkit-user-select:none; user-select:none; animation:kfFade .2s; }
+@keyframes kfFade{ from{ opacity:0; } }
+.kfFit *{ box-sizing:border-box; }
+.kfFit .stage{ position:relative; flex:0 0 42%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0 0 5vmin; }
+.kfFit .stage::after{ content:""; position:absolute; bottom:6vmin; width:46vmin; height:11vmin; border-radius:50%; background:linear-gradient(#fff,#ffd98a); box-shadow:0 2vmin 0 #e8a93c,0 3.4vmin 3vmin rgba(60,20,90,.35); }
+.kfFit .stage img{ position:relative; z-index:1; width:50vmin; height:auto; margin-bottom:5vmin; cursor:pointer; filter:drop-shadow(0 1vmin 1vmin rgba(60,20,90,.25)); transform-origin:50% 100%; }
+.kfFit .stage img.pop{ animation:kfWear .6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes kfWear{ 0%{ transform:scale(1.12,.78); } 45%{ transform:translateY(-6vmin) scale(.95,1.08); } 100%{ transform:none; } }
+.kfFit .nm{ position:absolute; z-index:2; top:3vmin; left:3vmin; padding:1vmin 3.4vmin; border-radius:50vmax; background:#fff; color:#5a2ca0; font-weight:900; font-size:5vmin; box-shadow:0 .7vmin 0 #c9b2f5; }
+.kfFit .side{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; padding:13vmin 3vmin 3vmin 0; gap:2vmin; }
+.kfFit .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2vmin; justify-content:center; }
+.kfFit .grid button{ position:relative; height:22vmin; padding:0; border:.8vmin solid #fff; border-radius:4vmin; overflow:hidden; cursor:pointer; background:linear-gradient(#fff,#ffe9f5); box-shadow:0 .9vmin 0 #a487e0; }
+.kfFit .grid button:active{ transform:translateY(.5vmin); box-shadow:0 .4vmin 0 #a487e0; }
+.kfFit .grid img{ position:absolute; left:50%; top:4%; width:27vmin; max-width:none; margin-left:-13.5vmin; height:auto; pointer-events:none; }
+.kfFit .grid .on{ border-color:#ffc02e; background:linear-gradient(#fffbe0,#ffe28a); } .kfFit .grid .on::after{ content:"✓"; position:absolute; right:1vmin; top:1vmin; width:6vmin; height:6vmin; border-radius:50%; background:#33b24a; color:#fff; font:900 4vmin/6vmin sans-serif; }
+.kfFit .grid .lock{ background:linear-gradient(#d9cdf5,#bba8e8); } .kfFit .grid .lock img{ filter:brightness(0); opacity:.32; }
+.kfFit .grid b{ position:absolute; left:50%; bottom:1vmin; transform:translateX(-50%); padding:.4vmin 2vmin; border-radius:50vmax; background:#fff; color:#5a2ca0; font-size:3.6vmin; font-weight:900; white-space:nowrap; }
+.kfFit .grid .no{ animation:kfNo .35s; } @keyframes kfNo{ 25%{ transform:translateX(-1.2vmin); } 75%{ transform:translateX(1.2vmin); } }
+.kfFit .kfX{ position:absolute; z-index:3; right:2.5vmin; top:2.5vmin; width:10vmin; height:10vmin; min-width:44px; min-height:44px; border-radius:50%; border:.7vmin solid #fff; background:#ff5f93; color:#fff; font-size:5vmin; line-height:1; font-weight:900; padding:0; cursor:pointer; box-shadow:0 .8vmin 0 #b52a5c; }
+@media (max-aspect-ratio:1/1){ .kfFit{ flex-direction:column; background:radial-gradient(circle at 50% 26%,#fff7d6 0,#ffd3ea 34%,#b79bff 100%); } .kfFit .stage{ flex:0 1 46%; } .kfFit .side{ flex:1; justify-content:flex-start; padding:3vmin; } .kfFit .stage img{ width:58vmin; } .kfFit .grid button{ height:min(26vmin,15vh); } }
+@media (min-aspect-ratio:16/9){ .kfFit .stage img{ width:56vmin; } }
+.kfOver .kfNew{ width:62vmin; height:auto; animation:kfWear .7s cubic-bezier(.34,1.56,.64,1); }
+.kfStage img[data-fit][src*="/of-"]{ width:40vmin; max-width:40vmin !important; height:auto !important; } .kfHero img[src*="/of-"]{ height:30vmin; } #resultScreen .kfHero img[src*="/of-"]{ height:25vmin; }
+@media (max-aspect-ratio:3/4){ .kfStage img[data-fit][src*="/of-"]{ width:33vmin; max-width:33vmin !important; } }
+@media (prefers-reduced-motion: reduce){ .kfFit *, .kfOver .kfNew{ animation:none !important; } }
 .kfSheet{ position:fixed; inset:0; z-index:150; background:#fff3cf; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y;
   font-family:'Baloo 2',"PingFang HK","PingFang TC",sans-serif; padding:16px 16px 40px; color:#5b4a32; }
 .kfSheet .kfHead{ display:flex; align-items:center; justify-content:space-between; max-width:760px; margin:0 auto 12px; text-align:left; }
@@ -327,7 +353,7 @@ function cover(screen, o){
   document.body.dataset.kf=o.id; screen.classList.add("kfCover"); screen.style.backgroundImage=`url(${A}bg-${o.id}${q})`;
   const t=screen.querySelector(".logo,.stitle"), name=t.textContent.trim();
   t.innerHTML=`<img class="kfLogo" src="${A}logo-${o.id}${q}" alt="${name}">`;
-  const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+(n.includes("/")?n:"spr-"+n)+q; e.alt=""; return e; };
+  const st=mk("kfStage"+(o.wide?" wide":"")), btn=document.getElementById("playBtn"), im=n=>{ const e=new Image(); e.src=A+(n.includes("/")?n:"spr-"+n)+q; e.alt=""; dress(e,n); return e; };
   t.insertAdjacentElement("afterend",st);
   if(o.wide){ st.append(im(o.wide),btn); } else st.append(im(o.left),btn,im(o.right));
   const map=screen.querySelector(".kfMap"); if(map) st.insertAdjacentElement("afterend",map);
@@ -348,7 +374,7 @@ function preload(names){ const go=()=>names.forEach(n=>{ new Image().src=ART+n+Q
 function endSkin(screen, o){
   screen.classList.add("kfEnd"); screen.classList.toggle("lose",!!o.lose); screen.querySelectorAll(":scope > .kfRays, :scope > .kfRibbon, :scope > .kfHero").forEach(e=>e.remove());
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
-  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; screen.prepend(r,t,h);
+  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; dress(h.querySelector("img"),o.img); screen.prepend(r,t,h);
 }
 /* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 又唔喺 SC_EMO 就當 emoji。全部用 3D 圖（原稿 assets/art/src/3d/words.py） */
 const SC_EMO={ "🦋":"w-butterfly", "🦀":"w-crab", "🦉":"w-owl", "🦇":"prop-bat", "🐚":"prop-shell", "🌟":"star", "🛸":"w-flying-saucer", "🦄":"w-unicorn" };
@@ -383,6 +409,38 @@ function owned(){ try{ const a=JSON.parse(store.get("wg_stickers")||"[]"); retur
 function pageCount(id){ const s=new Set(owned()), p=PAGES.find(p=>p.id===id); return p?p.items.filter(([e])=>s.has(e)).length:0; }
 const books=[]; const paintBooks=()=>books.forEach(f=>f());
 
+/* ================= 衣櫃 =================
+   [id, 中文, 英文, 要幾多張貼紙]。圖：3d/of-id-idle.webp、of-id-win.webp（原稿 girl.py）。著緊邊件存喺 wg_outfit */
+const FITS=[["0","平時裝","my jacket",0],["chef","廚師","chef",0],["fire","消防員","firefighter",2],["princess","公主","princess",4],["doctor","醫生","doctor",7],["pirate","海盜","pirate",11],["space","太空人","astronaut",16],["hero","超級英雄","superhero",22],["wizard","魔法師","wizard",30]];
+const fitSrc=(id,pose)=>`${ART}3d/of-${id}-${pose||"idle"}.webp?v=1`;
+const fit=()=>{ const id=store.get("wg_outfit"), f=FITS.find(f=>f[0]===id); return f&&owned().length>=f[3]?id:"0"; };
+const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win" };
+/* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
+function dress(img, name){ if(!DRESS[name]) return; img.dataset.fit=DRESS[name]; img.dataset.base=img.src; paintFit(img); }
+function paintFit(img){ const id=fit(); img.src=id==="0"?img.dataset.base:fitSrc(id,img.dataset.fit); }
+function wear(id){ store.set("wg_outfit",id); document.querySelectorAll("img[data-fit]").forEach(paintFit); }
+/* 新衫！自動著上身 */
+function newFit(f, en){ return new Promise(res=>{
+  const el=mk("kfOver",`<div class="rays"></div>`,document.body), h=mk("kfTitle","",el), im=new Image(); im.className="kfNew"; im.alt=""; im.src=fitSrc(f[0],"win"); el.appendChild(im);
+  h.textContent=en?"New costume: "+f[2]+"!":"有新衫："+f[1]+"！"; wear(f[0]); jingle([523,659,784,1047,1319,1568],.09); confetti(50); say(en?"You got a new costume! "+f[2]:"有新衫呀！"+f[1],en?"en":"zh");
+  let done=false; const close=()=>{ if(done) return; done=true; el.remove(); res(); }; setTimeout(()=>el.addEventListener("click",close),900); setTimeout(close,4200); }); }
+function openFits(){
+  const n=owned().length, el=mk("kfFit","",document.body); el.setAttribute("role","dialog"); el.setAttribute("aria-label","我的衣櫃"); let cur=fit(), t=0, tap=0;
+  el.innerHTML=`<div class="stage"><span class="nm"></span><img alt="" draggable="false"></div><div class="side"><div class="grid">`+FITS.map(f=>`<button data-id="${f[0]}" class="${n>=f[3]?"":"lock"}" aria-label="${f[1]}${n>=f[3]?"":"（要 "+f[3]+" 張貼紙）"}"><img src="${fitSrc(f[0])}" alt="" draggable="false">${n>=f[3]?"":`<b>📒 ${n}/${f[3]}</b>`}</button>`).join("")+`</div></div><button class="kfX" aria-label="關閉">✕</button>`;
+  const big=el.querySelector(".stage img"), nm=el.querySelector(".nm");
+  const paint=()=>{ const f=FITS.find(f=>f[0]===cur); nm.textContent=f[1]; big.src=fitSrc(cur); el.querySelectorAll(".grid button").forEach(b=>b.classList.toggle("on",b.dataset.id===cur)); };
+  const cheer=()=>{ clearTimeout(t); big.src=fitSrc(cur,"win"); big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop"); t=setTimeout(()=>{ big.src=fitSrc(cur); },1500); };
+  el.addEventListener("click",ev=>{
+    if(ev.target.closest(".kfX")){ clearTimeout(t); el.remove(); return; }
+    const f=FITS.find(f=>f[0]===cur);
+    if(ev.target===big){ cheer(); jingle([659,880],.08); say(++tap%2?f[2]:f[1],tap%2?"en":"zh"); return; }     // 撳個女仔：英文、中文輪住讀
+    const b=ev.target.closest(".grid button"); if(!b) return; const g=FITS.find(f=>f[0]===b.dataset.id);
+    if(n<g[3]){ b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); jingle([330,262],.1); say("再儲"+(g[3]-n)+"張貼紙，就有"+g[1]+"啦！"); return; }
+    cur=g[0]; tap=0; wear(cur); paint(); cheer(); jingle([523,659,784,1047],.07); confetti(18); say(g[1]); });
+  say("揀件衫著啦！");
+  paint(); FITS.forEach(f=>{ if(n>=f[3]) new Image().src=fitSrc(f[0],"win"); }); el.querySelector(".kfX").focus({preventScroll:true});
+}
+
 /* 開禮物攞貼紙。先攞呢隻遊戲嗰頁，齊咗先攞其他頁 */
 function award(id, o){
   const en=o&&o.lang==="en", have=owned(), set=new Set(have);
@@ -397,7 +455,9 @@ function award(id, o){
     const g=document.createElement("button"); g.className="kfGift"; g.innerHTML=`<img src="${ART}3d/w-gift.webp?v=2" alt="" draggable="false">`; g.setAttribute("aria-label",h.textContent); el.appendChild(g);
     jingle([659,784,988],.1); say(h.textContent,en?"en":"zh");
     let opened=false, done=false;
-    function close(){ if(done) return; done=true; el.remove(); res(got); }
+    const gift=got&&FITS.find(f=>f[3]===have.length);   // 儲夠貼紙有新衫
+    if(gift) new Image().src=fitSrc(gift[0],"win");
+    function close(){ if(done) return; done=true; el.remove(); gift?newFit(gift,en).then(()=>res(got)):res(got); }
     function open(){ if(opened) return; opened=true;
       const stk=mk("kfStk big","",null); stk.innerHTML=got?stkImg(got[0]).replace(' loading="lazy"',""):`<img src="${ART}3d/w-trophy.webp?v=2" alt="">`; g.replaceWith(stk);
       const name = got ? (en?got[2]:got[1]) : (en?"You have every sticker!":"貼紙全部齊晒！");
@@ -425,5 +485,5 @@ function bookButton(parent){
   const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, openBook, openFits, dress, fit, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();

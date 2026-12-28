@@ -1,12 +1,13 @@
 # 熊仔耳連帽外套女仔（3D）。用法：Blender -b -P girl.py -- 姿勢 裝備0-5 輸出.png 闊度 samples threads [icon]
 # 姿勢：idle atk hurt win jump；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
 # 裝備 6 = 擂台裝（拳套、頭帶、腰帶），姿勢加 fidle fpunch fkick forb
+# 換裝衣櫃：裝備位寫 chef fire princess doctor pirate space hero wizard（姿勢 idle win）
 # 裝備：1 劍 2 +盾 3 +盔甲 4 +頭盔 5 +披風；加 icon = 只影最新嗰件裝備
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P")+1])))
 from kit import *
-a=sys.argv[sys.argv.index("--")+1:]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]),a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
-KF=GEAR==6; GEAR=0 if KF else GEAR; g=GEAR>0; base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
+a=sys.argv[sys.argv.index("--")+1:]; OF='' if a[1].isdigit() else a[1]; pose,GEAR,out,size,spp,thr=a[0],int(a[1]) if a[1].isdigit() else 0,a[2],int(a[3]),int(a[4]),int(a[5]); ICON=len(a)>6; FUR=False
+KF=GEAR==6; GEAR=0 if KF else GEAR; g=GEAR>0 or OF not in('','hero'); base=pose.rstrip('0123456789'); FR_=int(pose[len(base):] or 0)
 P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g else (.84,-.42,.86),lf=(.05,0),rf=(-.06,0),mouth="smile",eye="dot",z=0,sd=(.28,-.12,1)),
     "atk": dict(yaw=40,lean=4,roll=9,L=(-.84,-.30,.95),R=(1.0,-.62,1.28),lf=(-.34,.05),rf=(.36,.04),mouth="open",eye="fight",z=.04,sd=(.42,-.55,.72)),
     "hurt":dict(yaw=20,lean=-4,roll=-11,L=(-.98,-.30,1.22),R=(1.0,-.25,1.25),lf=(.20,.16),rf=(-.05,0),mouth="ouch",eye="ouch",z=.02,sd=(.75,-.1,.7)),
@@ -27,6 +28,11 @@ FURM=mat("fur","#cb9058",rough=.85,sss=.1,coat=0,col2="#dba66e",z0=0,z1=2.6); EA
 RIM=mat("rim","#a06a40",rough=.75,coat=0); SKIN=mat("skin","#ffdcb8",rough=.45,sss=.18,coat=.08); HAIR=mat("hair","#2f1b14",rough=.34,coat=.35); HAIRL=mat("hairl","#54332a",rough=.4); EYE=mat("eyeb","#1c0f0c",rough=.06,coat=1); SHINE=mat("shine","#ffffff",emit=1.6)
 BLUSH=mat("blush","#ff9d92",rough=.6,coat=0); NOSE=mat("nose","#e2625c",rough=.3); LINE=mat("line","#4a2418",rough=.5); MOUTH=mat("mouth","#8c1f33",rough=.5); TONGUE=mat("tongue","#ff7d92",rough=.35)
 JACK=mat("jacket","#c98d55",rough=.8,sss=.05,coat=0); RIB=mat("rib","#a56c40",rough=.85,coat=0); TEE=mat("tee","#ff7fa8",rough=.7,coat=0); JEAN=mat("jean","#4a7fcb",rough=.8,coat=0); CUFF=mat("cuff","#a9cbf2",rough=.8,coat=0); SHOE=mat("shoe","#ff5f93",rough=.4,coat=.3); SOLE=mat("sole","#ffffff",rough=.5); CORD=mat("cord","#fff3dc",rough=.6,coat=0); ZIP=mat("zip","#ffd98a",rough=.3); PINK=mat("pink","#ff5f93",rough=.35,coat=.5); STEEL=mat("steel","#a9bddb",rough=.2,coat=.6); GOLD=mat("gold","#ffc02e",rough=.25,coat=.6); BLUE=mat("blue","#2f7be8",rough=.3,coat=.6); RED=mat("red","#e8313f",rough=.5,coat=.15); GRIP=mat("grip","#7a4323",rough=.5)
+HOODM=JACK
+if OF:   # 換裝：身、T 恤、褲、鞋、袖口顏色
+    c={"chef":("#f4f4fa","#ffffff","#4d5670","#e8313f","#dcdcea"),"fire":("#f5b21c","#2b3557","#2f3c66","#2a2a36","#d8dde8"),"princess":("#ff8fbd","#ffd3e6","#ffc4dd","#ffc02e","#ffffff"),"doctor":("#f6f8ff","#59b8ee","#4aa7dc","#ffffff","#dfe6f5"),
+       "pirate":("#c9283a","#ffffff","#2c3350","#5a3420","#ffc02e"),"space":("#f3f5fb","#f3f5fb","#e6eaf5","#2f7be8","#2f7be8"),"hero":("#2f7be8","#2f7be8","#2f7be8","#e8313f","#e8313f"),"wizard":("#6a3fd0","#8f6cf0","#4b2ba6","#ffc02e","#ffc02e")}[OF]
+    JACK,TEE,JEAN,SHOE,RIB=[mat("o%d"%i,x,rough=r_,coat=.15) for i,(x,r_) in enumerate(zip(c,(.6,.6,.7,.35,.55)))]; CUFF=RIB
 HC=Vector((0,0,2.18)); head=bpy.data.objects.new("head",None); sc.collection.objects.link(head); head.parent=root; head.location=HC
 FR=Vector((1.0,.90,.94))
 def H(u,v,s=1,R=FR):   # 頭面上一點：u 左右、v 上下（度），由正面數
@@ -47,7 +53,7 @@ for j in range(K+1):
         t=i/N*math.tau; q0=opening(t); e=j/K; q=q0+(180-q0)*e; bulge=1-.055*(1-min(1,e*7))**2; v.append(H(math.cos(t)*q,math.sin(t)*q,bulge,hood))
 for j in range(K):
     for i in range(N): p,q=j*N+i,j*N+(i+1)%N; f.append((p,p+N,q+N,q))
-hd=tohead(mesh("hood",v,f,JACK))
+hd=tohead(mesh("hood",v,f,HOODM))
 tohead(tube([H(math.cos(i/40*math.tau)*opening(i/40*math.tau),math.sin(i/40*math.tau)*opening(i/40*math.tau),.955,hood) for i in range(40)],.05,RIM,True))
 # 頭髮：帽洞同臉之間，斜陰 + 兩邊短髮（輪廓跟 icon）
 px=[(-46,-40),(-47,-22),(-48,-6),(-46,0),(-39,7),(-28,10),(-14,10.5),(-2,9.5),(6,7.5),(8,11.5),(15,17),(24,22),(29,17),(37,9),(44,0),(46,-6),(46,-20),(43,-34)]
@@ -94,7 +100,7 @@ else:
 for sx in (-1,1):
     tohead(ORB((.40,.20,.42),(sx*1.20,.10,.46),EAR,(0,sx*.25,-sx*.12)))
     tohead(ORB((.27,.09,.30),(sx*1.215,-.075,.45),INNER2,(0,sx*.25,-sx*.12))); tohead(ORB((.225,.07,.25),(sx*1.235,-.125,.435),INNER,(0,sx*.25,-sx*.12)))
-for x,y,w in [] if GEAR>3 else [(-.16,.2,.8),(.02,.3,1),(.19,.19,.8)]: tohead(tube([(x*.2,-.02,1.08),(x*.55,-.04,1.08+y*.6),(x*1.15,-.06,1.1+y)],.05*w,FURM,rads=[1.1,.9,.1]))
+for x,y,w in [] if GEAR>3 or OF not in('','princess','hero') else [(-.16,.2,.8),(.02,.3,1),(.19,.19,.8)]: tohead(tube([(x*.2,-.02,1.08),(x*.55,-.04,1.08+y*.6),(x*1.15,-.06,1.1+y)],.05*w,FURM,rads=[1.1,.9,.1]))
 # 身：T 恤 + 開胸外套 + 牛仔褲 + 波鞋
 bz=P["z"]; Z=[(.56,.52),(.62,.565),(.80,.57),(1.0,.54),(1.16,.48),(1.28,.40),(1.38,.30)]
 def rx(z):
@@ -116,7 +122,7 @@ tube([J(gap(.6)+(math.tau-2*gap(.6))*i/30,.6,.0) for i in range(31)],.05,RIB)
 for sx in (-1,1):
     tube([J(sx*gap(z),z,.012) for z in (.58,.75,.95,1.15,1.34)],.024,ZIP)
     tube([J(sx*rad(42),.74,.014),J(sx*rad(58),.84,.014),J(sx*rad(66),.90,.012)],.02,RIB)      # 袋口
-    if GEAR>2: continue
+    if GEAR>2 or OF: continue
     c0=J(sx*rad(22),1.27,.05); tube([c0,c0+Vector((sx*.02,-.05,-.12)),c0+Vector((0,-.05,-.27))],.018,CORD); ball(c0+Vector((0,-.05,-.29)),(.03,.03,.04),CORD,seg=24)
 v=[J(0,.90,-.04)+Vector((0,-.02,0))]; hs=[]                                             # 心口粉白星星
 for i in range(10): rr=.10 if i%2==0 else .048; an=i*math.pi/5; q=J(math.asin(max(-1,min(1,math.sin(an)*rr/.5))),.97+math.cos(an)*rr,-.043); hs.append(q)
@@ -180,7 +186,8 @@ if GEAR>=4:   # 頭盔：扣喺帽上面，熊仔耳照露出嚟
     for i in range(6): t=math.tau*(i+.5)/6-math.pi/2; tohead(ball(E(rad(A),t,1.05),(.036,)*3,STEEL,seg=20))
     for i in range(9): q=30-i*11; b=E(rad(abs(q)),-math.pi/2 if q>=0 else math.pi/2,1.0); w=.17+.05*math.sin(math.pi*i/8); tohead(ball(b*(1+.105),(.085,.13,w),RED,((T@Vector((0,0,1))).angle(b.normalized())*(1 if q>=0 else -1)+rad(TL),0,0),32))
 NEW[4]=mark()-m0; m0=mark()
-if GEAR>=5:   # 披風
+if GEAR>=5 or OF in('hero','wizard'):   # 披風
+    CAPE=mat('cp','#7d4be8',rough=.5) if OF=='wizard' else RED
     n,k=60,20; v=[]; f=[]; back=.55 if base in("atk","run","jump") else .12
     for j in range(k+1):
         e=j/k; z=1.33-(.86 if base=='back' else 1.12)*e
@@ -188,9 +195,73 @@ if GEAR>=5:   # 披風
             t=i/n; an=rad(62+236*t); rr=.43+(.62)*e**.8; fold=.055*e*math.sin(t*math.tau*5.5); v.append(Vector((math.sin(an)*(rr+fold),-math.cos(an)*(rr*.8+fold)+.03+back*e*e,z+.05*e*math.cos(t*math.tau*5.5))))
     for j in range(k):
         for i in range(n): p=j*(n+1)+i; f.append((p,p+1,p+n+2,p+n+1))
-    mesh("cape",v,f,RED,1).modifiers.new("t","SOLIDIFY").thickness=.03
+    mesh("cape",v,f,CAPE,1).modifiers.new("t","SOLIDIFY").thickness=.03
     for sx in (-1,1): ball((sx*.36,-.24,1.33),(.075,.06,.075),GOLD)
 NEW[5]=mark()-m0
+if OF:   # 衣櫃配件
+    WHITE=mat("wh","#ffffff",rough=.5); DARK=mat("dk2","#232338",rough=.45,coat=.3); GEM=mat("gem","#ff4f93",rough=.08,coat=1); SKY=mat("sky","#6fd0ff",rough=.1,coat=1)
+    h=Vector(P["R"]); d=Vector(P["sd"]).normalized(); xa=Vector((0,-1,0)).cross(d).normalized()
+    def lat(p,m,c=(0,0,0),n=64,rot=(0,0,0),yk=1,on=1):       # 旋轉體，預設黐頭
+        v=[(math.cos(t)*r_,math.sin(t)*r_*yk,z) for r_,z in p for t in [i/n*math.tau for i in range(n)]]; o=mesh("la",v,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(len(p)-1) for i in range(n)],m,1); o.location=c; o.rotation_euler=rot; return tohead(o) if on else o
+    def star(c,r,m,th=.05,ax=None,hd_=0):                        # 企身星星
+        ax=ax or Vector((0,-1,0)); q=Vector((0,-1,0)).rotation_difference(ax).to_matrix(); v=[Vector(c)+q@Vector((math.sin(i*math.pi/5)*(r if i%2==0 else r*.47),0,math.cos(i*math.pi/5)*(r if i%2==0 else r*.47))) for i in range(10)]+[Vector(c)+q@Vector((0,-th,0)),Vector(c)+q@Vector((0,th,0))]
+        o=mesh("sta",v,[(i,(i+1)%10,10) for i in range(10)]+[((i+1)%10,i,11) for i in range(10)],m); [setattr(p_,"use_smooth",False) for p_ in o.data.polygons]; return tohead(o) if hd_ else o
+    def hp(u,v_,k=1.02): q=H(u,v_,k,hood); return q                # 帽面一點（同 H 一樣角度）
+    def belt(z,m,d_=.05,r_=.05): tube([J(math.tau*i/24,z,d_) for i in range(24)],r_,m,True)
+    tl=(rad(-6),0,0)
+    if OF=="chef":
+        lat([(.60,.86),(.66,.90),(.66,1.30),(.60,1.34)],WHITE); [tohead(ball((math.cos(t)*.44,math.sin(t)*.44,1.55),(.37,.37,.33),WHITE)) for t in [i/7*math.tau for i in range(7)]]; tohead(ball((0,0,1.68),(.56,.56,.36),WHITE)); lat([(.672,1.0),(.69,1.04),(.69,1.12),(.672,1.16)],RED)
+        tube([J(math.tau*i/24,1.36,.05) for i in range(24)],.085,RED,True); ball(J(0,1.31,.12),(.10,.08,.08),RED); [tube([J(0,1.30,.13),J(s_*.22,1.17,.12)],.06,RED,rads=[1,1.3]) for s_ in (-1,1)]
+        [ball(J(s_*rad(34),z,.03),(.04,.03,.04),DARK,seg=20) for s_ in (-1,1) for z in (.72,.88,1.04)]
+        ST=mat("ste","#c3cede",rough=.18,coat=.8); tube([h-d*.30,h+d*.55],.045,ST); c_=h+d*.70; lat([(0,-.20),(.15,-.15),(.22,0),(.235,.06),(.20,.06),(.13,-.08),(0,-.10)],ST,tuple(c_),on=0,rot=(rad(55),0,0))
+    elif OF=="fire":
+        hr=Vector((hood.x*1.05,hood.y*1.06,hood.z*1.10)); R_=mat("rr","#e22531",rough=.22,coat=.9); A=62
+        prof=[(math.sin(rad(A)*j/14),math.cos(rad(A)*j/14)) for j in range(15)]; o=lat([(max(.001,a_)*hr.x,b_*hr.z) for a_,b_ in prof],R_,yk=hr.y/hr.x,rot=(rad(-9),0,0)); o=lat([(1.08,.55),(1.36,.44),(1.40,.47),(1.36,.52),(1.06,.62)],R_,yk=.97,rot=(rad(-9),0,0))
+        T_=Matrix.Rotation(rad(-9),3,"X"); [tohead(tube([T_@Vector((math.sin(q)*hr.x*1.01*math.cos(t),math.sin(q)*hr.y*1.01*math.sin(t),math.cos(q)*hr.z*1.01)) for q in [rad(x_) for x_ in (4,20,36,50)]],.045,GOLD)) for t in [i/6*math.tau+math.pi/6 for i in range(6)]]
+        pc=T_@Vector((0,-hr.y*.80,hr.z*.72)); n_=Vector((0,-.80,.55)).normalized(); tohead(ball(pc,(.27,.07,.31),GOLD,Vector((0,-1,0)).rotation_difference(n_).to_euler())); star(pc+n_*.06,.19,WHITE,.05,n_,1)
+        for z in (.72,1.02): tube([J(gap(z)+.05+(math.tau-2*gap(z)-.1)*i/30,z,.02) for i in range(31)],.052,mat("rf","#eef3ff",rough=.25,coat=.8))
+        ST=mat("ste","#d8a02a",rough=.2,coat=.8); tube([h-d*.35+Vector((.12,.1,-.35)),h-d*.28,h+d*.05],.075,RED); tube([h,h+d*.45],.085,ST,rads=[1,.8]); tube([h+d*.42,h+d*.56],.12,ST,rads=[.9,1.1])
+    elif OF=="princess":
+        for k_ in range(3):                                   # 三層裙
+            r0,r1,z0,z1=.52+.06*k_,.78+.13*k_,.98-.16*k_,.62-.16*k_; n=96; v=[(math.sin(t)*(r0+(r1-r0)*e)*(1+.05*e*math.cos(t*14)),-math.cos(t)*(r0+(r1-r0)*e)*.92*(1+.05*e*math.cos(t*14)),z0+(z1-z0)*e**1.3) for e in [j/8 for j in range(9)] for t in [i/n*math.tau for i in range(n)]]
+            o=mesh("sk",v,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(8) for i in range(n)],[mat("s0","#ff8fbd",rough=.5,coat=.2),mat("s1","#ffb3d2",rough=.5,coat=.2),mat("s2","#ffd6e8",rough=.5,coat=.2)][k_],1); o.modifiers.new("t","SOLIDIFY").thickness=.03
+        belt(.98,GOLD,.06,.05); [ball(J(rad(s_*20),1.0,.10),(.11,.05,.07),GEM,(0,s_*.4,0)) for s_ in (-1,1)]; ball(J(0,1.0,.12),(.055,)*3,GOLD,seg=24)
+        A=[rad(x_) for x_ in range(-62,63,2)]; cr=lambda t,z:Vector((math.sin(t)*hood.x*.66,-math.cos(t)*hood.y*.66-.02,hood.z*.80+z)); v=[]; f=[]
+        for i,t in enumerate(A): hh=.14+.30*abs(math.cos(t*4.35))**1.5*(1.15-abs(t)*.55); v+=[cr(t,-.10),cr(t,hh)]
+        f=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(len(A)-1)]; o=tohead(mesh("ti",v,f,GOLD)); o.modifiers.new("t","SOLIDIFY").thickness=.06
+        [tohead(ball(cr(rad(t*41.4),(.14+.30*(1.15-abs(rad(t*41.4))*.55))+.03),(.06,)*3,WHITE,seg=24)) for t in (-1,0,1)]; tohead(ball(cr(0,.13)+Vector((0,-.05,0)),(.10,.05,.13),GEM)); [tohead(ball(cr(rad(s_*41.4),.10)*1.04,(.065,.05,.08),SKY)) for s_ in (-1,1)]
+        tube([h-d*.25,h+d*.62],.035,WHITE); star(h+d*.82,.28,GOLD,.08)
+    elif OF=="doctor":
+        o=lat([(1.0,0),(1.0,.13)],WHITE); bpy.data.objects.remove(o); q=[Vector((math.sin(t)*hood.x*.80,-math.cos(t)*hood.y*.80,hood.z*.62)) for t in [i/32*math.tau for i in range(32)]]; tohead(tube(q,.075,WHITE,True)); ST=mat("ste","#cfd9ea",rough=.12,coat=1); n_=Vector((0,-.86,.42)).normalized(); c_=Vector((0,-hood.y*.86,hood.z*.70)); e=Vector((0,-1,0)).rotation_difference(n_).to_euler(); tohead(ball(c_,(.27,.06,.27),ST,e)); tohead(ball(c_+n_*.055,(.20,.02,.20),mat('mir','#eef4ff',rough=.08,coat=1),e)); tohead(ball(c_+n_*.07,(.06,.03,.06),DARK,e,24))
+        SC=mat("sc","#2f3c66",rough=.35,coat=.6); tube([J(rad(-70),1.36,.05),J(rad(-34),1.20,.07),J(rad(-14),1.02,.08),J(0,.92,.09),J(rad(14),1.02,.08),J(rad(34),1.20,.07),J(rad(70),1.36,.05)],.034,SC); tube([J(0,.92,.09),J(rad(6),.80,.10),J(rad(16),.72,.09)],.034,SC); ball(J(rad(18),.70,.10),(.10,.05,.10),ST)
+        c_=h+Vector((.02,-.05,-.42)); bg=mat("bg","#e8313f",rough=.4,coat=.5); bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.location=c_; o.scale=(.56,.24,.40); m_=o.modifiers.new("b","BEVEL"); m_.width=.09; m_.segments=5; fin(o,bg); tube([c_+Vector((-.14,0,.18)),h+Vector((-.10,-.03,-.03)),h+Vector((.10,-.03,-.03)),c_+Vector((.14,0,.18))],.032,WHITE); [ball(c_+Vector((s_*.055,-.125,.035)),(.085,.03,.085),WHITE,seg=32) for s_ in (-1,1)]; ball(c_+Vector((0,-.125,-.03)),(.10,.03,.10),WHITE,(0,rad(45),0),32)
+    elif OF=="pirate":
+        o=lat([(.001,1.22),(.45,1.18),(.78,.98),(.92,.66),(.94,.58)],DARK,rot=tl); n=96; v=[]                 # 三角帽：帽邊三面反上
+        for j in range(9):
+            e=j/8
+            for i in range(n): t=i/n*math.tau; up_=.5+.5*math.cos(3*(t+math.pi/2)); r_=.92+e*(.62-.34*up_); v.append((math.cos(t)*r_*1.05,math.sin(t)*r_,.60+e**1.1*(.12+.52*up_)))
+        o=tohead(mesh("br",v,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(8) for i in range(n)],DARK,1)); o.modifiers.new("t","SOLIDIFY").thickness=.06; o.rotation_euler=tl
+        o=tohead(tube([Vector(v[8*n+i*4]) for i in range(24)],.045,GOLD,True)); o.rotation_euler=tl; q=Vector((0,-1.27,.93)); tohead(ball(q+Vector((0,.0,.03)),(.17,.06,.155),WHITE)); tohead(ball(q+Vector((0,-.005,-.12)),(.095,.05,.07),WHITE)); [tohead(ball(q+Vector((s_*.065,-.055,.02)),(.038,.02,.045),DARK,seg=20)) for s_ in (-1,1)]
+        belt(.66,mat("be","#5a3420",rough=.5),.05,.065); ball(J(0,.66,.10),(.12,.05,.10),GOLD); [tube([J(-gap(z)+2*gap(z)*i/6,z,-.03) for i in range(7)],.032,mat("sp","#2f55b8",rough=.6)) for z in (.78,.90,1.14,1.26)]
+        BR=mat("br2","#b5752f",rough=.3,coat=.6); [tube([h+d*a_,h+d*b_],r_,m_) for a_,b_,r_,m_ in ((-.25,.12,.075,BR),(.12,.42,.10,BR),(.42,.74,.13,BR),(-.27,-.20,.095,GOLD),(.09,.15,.115,GOLD),(.39,.45,.145,GOLD),(.70,.78,.155,GOLD))]; ball(h+d*.78,(.11,.11,.11),SKY)
+    elif OF=="space":
+        big=Vector((hood.x*1.10,hood.y*1.12,hood.z*1.10)); v=[]
+        for j in range(K+1):
+            for i in range(N): t=i/N*math.tau; q0=opening(t)-3; q=q0+(180-q0)*j/K; v.append(H(math.cos(t)*q,math.sin(t)*q,1,big))
+        tohead(mesh("hel",v,[(j*N+i,(j+1)*N+i,(j+1)*N+(i+1)%N,j*N+(i+1)%N) for j in range(K) for i in range(N)],WHITE)); tohead(tube([H(math.cos(i/40*math.tau)*(opening(i/40*math.tau)-3),math.sin(i/40*math.tau)*(opening(i/40*math.tau)-3),1,big) for i in range(40)],.085,BLUE,True))
+        tohead(tube([Vector((.42,.1,1.10)),Vector((.50,.1,1.62))],.03,DARK)); tohead(ball((.50,.1,1.68),(.10,)*3,RED,seg=32)); tohead(tube([Vector((-.14,-.62,1.10)),Vector((-.14,.55,1.12))],.05,RED)); tohead(tube([Vector((.14,-.62,1.10)),Vector((.14,.55,1.12))],.05,BLUE))
+        bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.location=J(0,.88,.06); o.scale=(.50,.16,.32); m_=o.modifiers.new("b","BEVEL"); m_.width=.05; m_.segments=4; fin(o,mat("pn","#cfd7e8",rough=.35,coat=.5)); [ball(J(0,.88,.06)+Vector((x_,-.09,z_)),(.045,.03,.045),m_,seg=20) for x_,z_,m_ in ((-.15,.07,RED),(0,.07,GOLD),(.15,.07,BLUE))]; tube([J(0,.88,.06)+Vector((-.15,-.09,-.06)),J(0,.88,.06)+Vector((.15,-.09,-.06))],.03,SKY)
+        bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.location=(0,.62,.98); o.scale=(.86,.34,.80); m_=o.modifiers.new("b","BEVEL"); m_.width=.1; m_.segments=4; fin(o,WHITE)
+        tube([h-d*.32,h+d*.95],.03,DARK); xa=-xa; fc=h+d*.70+xa*.04; v=[fc+xa*(.62*u)+d*(.24*w_)+Vector((0,.05*math.sin(u*5),0)) for u in [i/8 for i in range(9)] for w_ in (-1,1)]; o=mesh("fg",v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(8)],BLUE,1); o.modifiers.new("t","SOLIDIFY").thickness=.04; star(fc+xa*.32+Vector((0,-.07,0)),.15,GOLD,.04)
+    elif OF=="hero":
+        def patch(u0,ru,rv,v0,k=1.012):                       # 貼面嘅眼罩（薄，唔會遮住對眼）
+            n=48; v=[H(u0+math.cos(i/n*math.tau)*ru*q/8,v0+math.sin(i/n*math.tau)*rv*q/8,k-(.03 if q==8 else 0)) for q in range(9) for i in range(n)]; tohead(mesh("mk",v,[(q*n+i,(q+1)*n+i,(q+1)*n+(i+1)%n,q*n+(i+1)%n) for q in range(8) for i in range(n)],RED))
+        [patch(s_*22,15.5,13.5,-7) for s_ in (-1,1)]; patch(0,12,6,-5,1.008)
+        belt(.64,GOLD,.05,.06); ball(J(0,.64,.10),(.12,.05,.10),RED); star(J(0,1.0,.07),.22,GOLD,.06)
+    elif OF=="wizard":
+        PU=mat("pu","#5b35c4",rough=.5,coat=.3,col2="#8d63f2",z0=2.6,z1=4.4); lat([(.90,.60),(1.44,.50),(1.48,.54),(1.44,.59),(.90,.70)],PU,rot=tl,yk=.95); pts=[Vector((0,.02,.55)),Vector((0,.04,.95)),Vector((.03,.06,1.35)),Vector((.16,.08,1.72)),Vector((.42,.06,1.96))]
+        o=tube(pts,.98,PU,rads=[1,.72,.42,.20,.05]); tohead(o); o.rotation_euler=tl; o=lat([(.99,.62),(1.02,.66),(.95,.84),(.90,.86)],GOLD,rot=tl,yk=.97); [star(c_,r_,GOLD,.05,Vector(n_).normalized(),1) for c_,r_,n_ in (((0,-.72,1.12),.20,(0,-1,.45)),((-.46,-.60,1.02),.12,(-.5,-1,.4)))]
+        tube([J(rad(-60),1.35,.06),J(0,1.24,.10),J(rad(60),1.35,.06)],.03,GOLD); WD=mat("wd3","#8a5a2c",rough=.6); tube([h-d*.55,h+d*.62],.05,WD); ball(h+d*.80,(.21,)*3,mat("orb","#6fe0ff",rough=.05,coat=1,emit=.35)); [ball(h+d*.80+xa*x_+d*z_+Vector((0,-.1,0)),(.05,)*3,GOLD,seg=16) for x_,z_ in ((-.30,.1),(.28,.22),(.05,.36))]
 head.rotation_euler=(0,rad(P["roll"]*1.5),rad(0 if base=="back" else -P["yaw"]*.28)); root.rotation_euler=(rad(P["lean"]),rad(P["roll"]),rad(P["yaw"])); root.location=(0,0,bz)
 def area(loc,e,sz,col,tgt=(0,0,1.7)): l=bpy.data.lights.new("l","AREA"); l.energy=e; l.size=sz; l.color=col; o=bpy.data.objects.new("l",l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); sc.collection.objects.link(o)
 area((-3.4,-5,5.6),390,3,(1,.96,.9)); area((4.4,-4,2.4),150,4,(.86,.92,1)); area((2.8,3.6,5),480,2,(1,.93,.8)); area((-3.8,2.8,3.4),300,2,(1,.9,.75))

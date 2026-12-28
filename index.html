@@ -38,16 +38,21 @@
   .tagline { position:relative; z-index:2; margin-top:10px; font-family:'Baloo 2',sans-serif; line-height:1.15; letter-spacing:.3em; font-size:clamp(22px,4.6vmin,38px); font-weight:800; color:#fff; background:#ef3f72; border-radius:50vmax; padding:4px 22px 4px 34px;
     border:4px solid #fff; box-shadow:0 5px 0 #b3204c,0 10px 18px rgba(10,40,100,.25); }
   .cast img { position:absolute; bottom:36px; width:auto; z-index:1; }
-  .cast .c1 { left:3%; height:min(42%,250px); } .cast .c2 { left:19%; height:min(27%,160px); bottom:52px; }
-  .cast .c3 { right:3%; height:min(42%,250px); } .cast .c4 { right:24%; height:min(27%,160px); bottom:52px; }
+  .cast .c1 { left:3%; height:min(42%,250px); } .cast .c2 { left:18.5%; height:min(27%,160px); bottom:52px; }
+  .cast .c3 { right:3%; height:min(42%,250px); } .cast .c4 { right:20.5%; height:min(27%,160px); bottom:52px; }
   .bob { animation:bob 2.6s ease-in-out infinite; } .cast .c2 { animation-delay:-.8s; } .cast .c3 { animation-delay:-1.4s; } .cast .c4 { animation-delay:-2s; }
   @keyframes bob { 50%{ transform:translateY(-10px); } }
 
   /* 貼紙簿 */
-  #stickerBtn { position:relative; z-index:4; margin-top:auto; border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
+  .hbtns { position:relative; z-index:4; margin-top:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:12px 14px; }
+  #stickerBtn,#fitBtn { border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%);
     font-family:inherit; font-weight:900; font-size:clamp(19px,3.4vmin,26px); padding:10px 30px 12px; min-height:60px; box-shadow:0 6px 0 #c97400,0 12px 20px rgba(10,40,100,.3); }
-  #stickerBtn:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
+  #fitBtn { color:#fff; background:linear-gradient(#ff9cc6 0,#ff6fa6 48%,#fb4f8f 52%,#ec3a7d 100%); box-shadow:0 6px 0 #ab1f55,0 12px 20px rgba(10,40,100,.3); text-shadow:0 2px 0 rgba(140,20,70,.45); }
+  #stickerBtn[hidden],#fitBtn[hidden] { display:none; }
+  #girl { cursor:pointer; -webkit-user-drag:none; } #girl[src*="/of-"] { width:min(27vw,270px); height:auto; left:1%; }
+  #fitBtn:active { box-shadow:0 2px 0 #ab1f55 !important; }
+  #stickerBtn:active,#fitBtn:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
 
   /* 分類標題 */
   .sectitle { width:100%; max-width:1080px; padding:0 20px; margin-bottom:-14px; font-weight:900; color:#3b2a68; font-size:clamp(26px,5vmin,38px); }
@@ -70,8 +75,8 @@
   .playPill { flex:none; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:4px solid #fff;
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%); box-shadow:0 5px 0 rgba(0,0,0,.25); }
   .playPill::before { content:""; border-left:21px solid #7a3b00; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
-  @media(max-width:900px){ header { padding-bottom:215px; min-height:0; } #stickerBtn { margin-top:16px; } .cast .c1,.cast .c3 { height:165px; } .cast .c2,.cast .c4 { height:115px; } .cast .c2 { left:25%; } .cast .c4 { right:25%; } }
-  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } }
+  @media(max-width:900px){ header { padding-bottom:215px; min-height:0; } .hbtns { margin-top:16px; } .cast .c1,.cast .c3 { height:165px; } .cast .c2,.cast .c4 { height:115px; } .cast .c2 { left:25%; } .cast .c4 { right:25%; } }
+  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } #stickerBtn,#fitBtn { padding:10px 18px 12px; } #girl[src*="/of-"] { width:42vw; left:2%; } }
   @media(prefers-reduced-motion:reduce){ .bob { animation:none; } .card,.cover { transition:none; } }
 
   /* 廣告位 */
@@ -116,13 +121,13 @@
 <body>
 
   <header>
-    <div class="cast" aria-hidden="true"><img class="c1 bob" src="assets/art/3d/hero.webp?v=1" alt=""><img class="c2 bob" src="assets/art/3d/w-apple.webp?v=2" alt=""><img class="c4 bob" src="assets/art/3d/foe-green.webp?v=1" alt=""><img class="c3 bob" src="assets/art/3d/foe.webp?v=1" alt=""></div>
+    <div class="cast" aria-hidden="true"><img class="c1 bob" id="girl" src="assets/art/3d/hero.webp?v=1" alt=""><img class="c2 bob" src="assets/art/3d/w-apple.webp?v=2" alt=""><img class="c4 bob" src="assets/art/3d/foe-green.webp?v=1" alt=""><img class="c3 bob" src="assets/art/3d/foe.webp?v=1" alt=""></div>
     <div class="brandLogo">
       <img class="mascot" src="assets/mascot.png?v=20260921" alt="Smart Kids Game 吉祥物" width="150" height="136">
       <div class="word"><span class="s1">Smart</span> <span class="s2">Kids</span></div>
     </div>
     <div class="tagline">GAME</div>
-    <button id="stickerBtn" hidden>📒 我的貼紙簿</button>
+    <div class="hbtns"><button id="fitBtn" hidden>👗 換衫</button><button id="stickerBtn" hidden>📒 我的貼紙簿</button></div>
   </header>
 
   <h2 class="sectitle">揀個遊戲，一齊玩住學！</h2>
@@ -243,12 +248,13 @@
 
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261228d"></script>
+  <script src="games/shared/kidfun.js?v=20261228e"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
     var b=document.getElementById('stickerBtn'); b.hidden=false;
     b.addEventListener('click', K.openBook);
+    var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/hero');
     var link={literacy:'literacy-warrior',math:'math-adventure',english:'english-fighter',castle:'castle-defense',train:'train-sort'};
     function paint(){
       b.textContent='📒 我的貼紙簿 '+K.owned().length+'/'+K.TOTAL;
