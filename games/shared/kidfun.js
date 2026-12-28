@@ -74,7 +74,7 @@ css.textContent = `
 
 .kfSheet{ position:fixed; inset:0; z-index:150; background:#fff3cf; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y;
   font-family:'Baloo 2',"PingFang HK","PingFang TC",sans-serif; padding:16px 16px 40px; color:#5b4a32; }
-.kfSheet header{ position:static; display:flex; align-items:center; justify-content:space-between; max-width:760px; margin:0 auto 12px; text-align:left; }
+.kfSheet .kfHead{ display:flex; align-items:center; justify-content:space-between; max-width:760px; margin:0 auto 12px; text-align:left; }
 .kfSheet h2{ font-size:28px; font-weight:900; }
 .kfSheet .kfX{ width:56px; height:56px; border-radius:50%; border:3px solid #5b4a32; background:#fff; font-size:26px; line-height:1; cursor:pointer; color:#5b4a32; padding:0; }
 .kfSheet section{ max-width:760px; margin:0 auto 16px; background:#fff; border-radius:22px; padding:14px 16px; box-shadow:0 5px 0 rgba(0,0,0,.08); }
@@ -83,6 +83,9 @@ css.textContent = `
 @media(min-width:620px){ .kfGrid{ grid-template-columns:repeat(8,1fr); } }
 .kfGrid button{ aspect-ratio:1/1; border:none; border-radius:16px; background:#f4ecd6; font-size:clamp(34px,9vw,46px); line-height:1; padding:0; cursor:pointer; }
 .kfGrid button:disabled{ cursor:default; } .kfGrid button:disabled span{ filter:brightness(0); opacity:.13; }
+.kfGrid span{ display:block; width:100%; height:100%; padding:9%; box-sizing:border-box; } .kfGrid img{ display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.kfGrid .kfStk{ filter:drop-shadow(1.3px 0 .4px #fff) drop-shadow(-1.3px 0 .4px #fff) drop-shadow(0 1.3px .4px #fff) drop-shadow(0 -1.3px .4px #fff) drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
+.kfGift img,.kfStk.big img{ display:block; width:40vmin; height:40vmin; object-fit:contain; pointer-events:none; }
 .kfGrid button:not(:disabled):active{ transform:scale(1.15) rotate(6deg); }
 /* 封面式開始畫面 */
 .screen.kfCover{ background-position:center bottom !important; background-size:cover !important; background-repeat:no-repeat !important; justify-content:center; gap:2.4vmin !important; padding-top:13vmin; }
@@ -367,6 +370,10 @@ const PAGES = [
   { id:"castle", zh:"守城小英雄", items:[["🐙","八爪魚","octopus"],["🐳","鯨魚","whale"],["🐬","海豚","dolphin"],["🦀","螃蟹","crab"],["🐠","熱帶魚","fish"],["🐢","海龜","turtle"],["🦕","長頸龍","dinosaur"],["🦖","暴龍","T rex"]] },
   { id:"train", zh:"小火車排排坐", items:[["🚀","火箭","rocket"],["🚁","直升機","helicopter"],["🚒","消防車","fire engine"],["🚓","警車","police car"],["🚜","拖拉機","tractor"],["⛵","帆船","sailing boat"],["🎡","摩天輪","ferris wheel"],["🛸","飛碟","flying saucer"]] },
 ];
+/* 貼紙 3D 圖：emoji 仍然係 localStorage 入面嘅記號（唔好改，改咗小朋友會唔見貼紙），畫面就出圖。預設檔名 w-英文名 */
+const STK_IMG = { "🌟":"star", "🏰":"stk-castle", "🐠":"w-fish", "⛵":"w-boat" };
+const stkSrc=e=>{ const it=PAGES.flatMap(p=>p.items).find(i=>i[0]===e); return `${ART}3d/${STK_IMG[e]||"w-"+it[2].toLowerCase().replace(/ /g,"-")}.webp?v=2`; };
+const stkImg=e=>`<img src="${stkSrc(e)}" alt="" draggable="false" loading="lazy">`;
 const TOTAL = PAGES.reduce((s,p)=>s+p.items.length,0);
 function owned(){ try{ const a=JSON.parse(store.get("wg_stickers")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function pageCount(id){ const s=new Set(owned()), p=PAGES.find(p=>p.id===id); return p?p.items.filter(([e])=>s.has(e)).length:0; }
@@ -380,14 +387,15 @@ function award(id, o){
   const got = mine.length ? mine[0] : rest.length ? pick(rest) : null;
   if(got){ have.push(got[0]); store.set("wg_stickers",JSON.stringify(have)); paintBooks(); }
   return new Promise(res=>{
+    if(got) new Image().src=stkSrc(got[0]);   // 開禮物之前預先載入
     const el=mk("kfOver",`<div class="rays"></div>`,document.body);
     const h=mk("kfTitle","",el); h.textContent = en?"Tap the present!":"撳開份禮物！";
-    const g=document.createElement("button"); g.className="kfGift"; g.textContent="🎁"; g.setAttribute("aria-label",h.textContent); el.appendChild(g);
+    const g=document.createElement("button"); g.className="kfGift"; g.innerHTML=`<img src="${ART}3d/w-gift.webp?v=2" alt="" draggable="false">`; g.setAttribute("aria-label",h.textContent); el.appendChild(g);
     jingle([659,784,988],.1); say(h.textContent,en?"en":"zh");
     let opened=false, done=false;
     function close(){ if(done) return; done=true; el.remove(); res(got); }
     function open(){ if(opened) return; opened=true;
-      const stk=mk("kfStk big","",null); stk.textContent=got?got[0]:"💖"; g.replaceWith(stk);
+      const stk=mk("kfStk big","",null); stk.innerHTML=got?stkImg(got[0]).replace(' loading="lazy"',""):`<img src="${ART}3d/w-trophy.webp?v=2" alt="">`; g.replaceWith(stk);
       const name = got ? (en?got[2]:got[1]) : (en?"You have every sticker!":"貼紙全部齊晒！");
       h.textContent = name; jingle([523,659,784,1047,1319],.08); confetti(36);
       say(got ? (en?"You got a sticker! "+name:"攞到貼紙！"+name) : name, en?"en":"zh");
@@ -399,9 +407,9 @@ function award(id, o){
 function openBook(){
   const set=new Set(owned());
   const el=mk("kfSheet","",document.body); el.setAttribute("role","dialog"); el.setAttribute("aria-label","我的貼紙簿");
-  el.innerHTML=`<header><h2>📒 我的貼紙簿 ${set.size}/${TOTAL}</h2><button class="kfX" aria-label="關閉">✕</button></header>`+
+  el.innerHTML=`<div class="kfHead"><h2>📒 我的貼紙簿 ${set.size}/${TOTAL}</h2><button class="kfX" aria-label="關閉">✕</button></div>`+
     PAGES.map(p=>`<section><h3><span>${p.zh}</span><span>${pageCount(p.id)}/${p.items.length}</span></h3><div class="kfGrid">`+
-      p.items.map(([e,zh,en])=>`<button ${set.has(e)?`data-zh="${zh}" data-en="${en}" aria-label="${zh}"`:`disabled aria-label="未攞到"`}><span class="${set.has(e)?"kfStk":""}">${e}</span></button>`).join("")+`</div></section>`).join("");
+      p.items.map(([e,zh,en])=>`<button ${set.has(e)?`data-zh="${zh}" data-en="${en}" aria-label="${zh}"`:`disabled aria-label="未攞到"`}><span class="${set.has(e)?"kfStk":""}">${stkImg(e)}</span></button>`).join("")+`</div></section>`).join("");
   el.addEventListener("click",ev=>{
     if(ev.target.closest(".kfX")){ el.remove(); return; }
     const b=ev.target.closest("[data-zh]"); if(b){ const i=b._n=(b._n||0)+1; say(i%2?b.dataset.zh:b.dataset.en, i%2?"zh":"en"); }   // 撳一下中文，再撳英文
