@@ -57,6 +57,17 @@ const COVERS={
    await put(g,"shopgirl.webp",180,700,390); await put(g,"green.webp",665,650,290); await put(g,"cash-register.webp",835,700,240); await put(g,"milk.webp",400,570,150,{rot:-8,shadow:0}); await put(g,"bread.webp",505,570,135,{rot:8,shadow:0}); await put(g,"basket.webp",450,705,230);
    tile(g,"$5",395,345,92,"#4fb4ff","#1b63c0",-8); tile(g,"＋",492,330,70,"#ffc02e","#d07c00",3); tile(g,"$2",590,345,92,"#ff6f91","#c22f57",8); spark(g,320,440,22); spark(g,880,350,20);
    title(g,"小小超市",205,166,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#a3230f"}); vignette(g,"140,50,0"); },
+ // 寫字板嘅「火」用番遊戲字庫 words.js
+ async write(g){ if(!window.WRITE_LV) await new Promise((r,j)=>{ const e=document.createElement("script"); e.src="/games/word-wizard/words.js"; e.onload=r; e.onerror=j; document.head.append(e); });
+   sky(g,"#f1e6ff","#a98bff","#4a2fc0"); rays(g,.42); cloud(g,880,330,.8,.8); hill(g,520,24,.4,"#8fe0c0","#3fae9a"); hill(g,610,12,2.6,"#8fe05a","#38a14c"); if(BG) return;
+   const bx=400,by=268,b=400,u=b/100, R=(i,o,c)=>{ g.fillStyle=c; g.beginPath(); g.roundRect(bx-i,by-i+o,b+i*2,b+i*2,38+i); g.fill(); };
+   g.save(); g.shadowColor="rgba(30,10,90,.4)"; g.shadowBlur=26; g.shadowOffsetY=10; R(17,16,"#c27a10"); g.restore(); R(17,0,"#fff"); R(12,0,"#ffc83d"); R(0,0,"#fffdf4");
+   const st=WRITE_LV[2].words[0].s.map(s=>{ const o=[]; s.p.forEach(P=>{ for(let i=0;i<P.length-1;i++){ const a=P[i-1]||P[i],p=P[i],q=P[i+1],z=P[i+2]||q; for(let k=0;k<=150;k++){ const t=k/150,f=j=>.5*(2*p[j]+(q[j]-a[j])*t+(2*a[j]-5*p[j]+4*q[j]-z[j])*t*t+(3*p[j]-a[j]-3*q[j]+z[j])*t*t*t); o.push([f(0),f(1),p[2]+(q[2]-p[2])*(1-Math.cos(Math.PI*t))/2]); } } }); return o; });
+   const ink=(q,c,dy=0,w=0)=>{ g.fillStyle=c; g.beginPath(); q.forEach(e=>{ const r=Math.max(.05,e[2]/2+w)*u, x=bx+e[0]*u, y=by+(e[1]+dy)*u; g.moveTo(x+r,y); g.arc(x,y,r,0,7); }); g.fill(); };
+   ink(st[3],"#d5ccf5"); st.slice(0,3).forEach(q=>ink(q,"#3a239a",1.5)); st.slice(0,3).forEach(q=>{ ink(q,"#7453e6"); ink(q,"#9c82f5",-.9,-1.9); });
+   const h=st[3].slice(0,Math.floor(st[3].length*.6)), e=h[h.length-1]; ink(h,"#d9700a",1.5); ink(h,"#ff9d1f"); ink(h,"#ffc55c",-.9,-1.9); ink([[e[0],e[1],20]],"rgba(255,190,40,.45)"); ink([[e[0],e[1],14]],"#fff"); ink([[e[0],e[1],11.5]],"#22ad4e");
+   const A="../../../3d/"; await put(g,A+"of-wizard-win.webp",205,700,425); await put(g,A+"w-fire.webp",868,690,210); await put(g,A+"star.webp",850,370,110,{shadow:0,rot:10}); spark(g,385,250,24); spark(g,380,640,20); spark(g,905,470,20);
+   title(g,"寫字魔法師",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#3a1f94"}); vignette(g,"40,10,110"); },
  async k1(g){ sky(g,"#fff8e0","#ffb3c7","#ff6f91"); rays(g,.45); hill(g,600,18,.4,"#ffd0dc","#ff8fab"); await photo(g,"k1a.jpg","",290,480,250,-11); await photo(g,"k1c.jpg","",690,480,250,11); await photo(g,"k1b.jpg","日",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K1 中文字卡",190,132,{a:"#ff6d9a",b:"#f03a72",edge:"#a81546",dark:"#7a1440",arc:18}); vignette(g,"140,0,60"); },
  async k2(g){ sky(g,"#f6fff0","#9be37a","#35a85a"); rays(g,.45); hill(g,600,18,2.4,"#c6f3a4","#5cc56b"); await photo(g,"k2a.jpg","",290,480,250,-11); await photo(g,"k2c.jpg","",690,480,250,11); await photo(g,"k2b.jpg","貓",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K2 中文字卡",190,132,{a:"#5fce5a",b:"#2fa844",edge:"#176b2a",dark:"#0f4a2a",arc:18}); vignette(g,"0,70,20"); },
  async k3(g){ sky(g,"#fbf4ff","#c9a6ff","#7a4be0"); rays(g,.45); hill(g,600,18,1.2,"#e4ccff","#a77bf0"); await photo(g,"k3a.jpg","",290,480,250,-11); await photo(g,"k3c.jpg","",690,480,250,11); await photo(g,"k3b.jpg","高",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K3 中文字卡",190,132,{a:"#b07cff",b:"#7f3fe8",edge:"#4a1f9e",dark:"#2f1470",arc:18}); vignette(g,"50,0,110"); },   // k3a/b/c.jpg = flashcard-k3/img 36、18、50 正方形裁圖
@@ -68,7 +79,7 @@ const COVERS={
  // n0 a、c = 中文 K1 第 17、26 張；en0 a、c = 中文 K2 第 16、19 張
  // en1/2/3 a、c.jpg = flashcard-en-k1 pig、cat；k2 train、frog；k3 kite、panda（正方形裁圖）；b = 中間嗰張字（要有個檔，隨便一張）
 };
-(async()=>{ await Promise.all(["識字小戰士加減大冒險英文擂台守城雄火車排坐中卡日貓高山水＋超市文班大"].map(t=>document.fonts.load("900 80px 'Chiron GoRound TC'",t)).concat(document.fonts.load("800 80px 'Baloo 2'","ABCK123"),document.fonts.load("700 80px Andika","dogaplehyct")));
+(async()=>{ await Promise.all(["識字小戰士加減大冒險英文擂台守城雄火車排坐中卡日貓高山水＋超市文班大寫字魔法師"].map(t=>document.fonts.load("900 80px 'Chiron GoRound TC'",t)).concat(document.fonts.load("800 80px 'Baloo 2'","ABCK123"),document.fonts.load("700 80px Andika","dogaplehyct")));
   const ONLY=new URLSearchParams(location.search).get("only");   // covers.html?only=en1,en2 = 淨係砌呢幾個
   for(const k in COVERS){ if(ONLY&&!ONLY.split(',').includes(k)) continue; const c=canvas(W,H); await COVERS[k](c.getContext("2d")); LOGOS[k]=LOGO; c.id=k; c.style.width="390px"; document.body.appendChild(c); } document.title="done"; })().catch(e=>{document.body.append(e.stack)});
 
