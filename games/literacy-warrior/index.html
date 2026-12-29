@@ -425,7 +425,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 "use strict";
 
@@ -608,7 +608,7 @@ function renderHp(){
   const bar = $("oppHpBar");
   bar.style.width = pct + "%";
   bar.style.background = pct>50 ? "#43d36b" : pct>25 ? "#ffc93c" : "#ff5a5a";
-  $("plyHearts").textContent = "❤️".repeat(state.plyHp) + "🤍".repeat(MAX_PLAYER_HP - state.plyHp);
+  $("plyHearts").innerHTML = KidFun.hearts(state.plyHp, MAX_PLAYER_HP);
   $("plyLv").textContent = state.level + 1;
   $("oppLv").textContent = state.level + 1;
 }
@@ -893,7 +893,7 @@ async function loseBattle(){
 
 function showResult(won){
   KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":"3d/hero-retry", title:won?"識字冠軍！":"再試一次！" });
-  $("resultStars").textContent = "⭐".repeat(won ? LEVELS.length : state.level);
+  $("resultStars").innerHTML = KidFun.stars(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");
   box.innerHTML = "";

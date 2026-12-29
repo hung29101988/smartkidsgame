@@ -161,7 +161,7 @@
 
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -217,7 +217,7 @@ function girls(){ const f=KidFun.fit(); if(f===skin) return; skin=f; $("me").que
   $("me").insertAdjacentHTML("afterbegin",["idle","win"].map((p,i)=>`<img class="girl${i?"":" on"}" data-p="${p}" src="/assets/art/3d/of-${f}-${p}.webp?v=1" alt="">`).join("")); }
 function girl(p,ms){ clearTimeout(girlT); $("me").querySelectorAll(".girl").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); if(ms) girlT=setTimeout(()=>girl("idle"),ms); }
 const combo=KidFun.streak($("top"),$("trips"));
-const drawTrips=()=>{ $("trips").innerHTML=FREE.map((_,i)=>`<i class="${i<trip?"on":i===trip?"now":""}">🛍️</i>`).join(""); };
+const drawTrips=()=>{ $("trips").innerHTML=FREE.map((_,i)=>`<i class="${i<trip?"on":i===trip?"now":""}">${KidFun.pic3("w-basket")}</i>`).join(""); };
 // 一段時間冇郁 → 提示
 function nudge(f){ clearTimeout(hintT); hintT=setTimeout(()=>{ if(!busy&&!resting()&&$("gameScreen").classList.contains("show")) f(); },9000); }
 
@@ -368,7 +368,7 @@ setInterval(timeTick,1000);
 document.addEventListener("visibilitychange",()=>{ lastTick=0; if(document.visibilityState==="visible") resetIdle(); });
 resetIdle(); if(restUntil>Date.now()) enterRest();
 </script>
-<script src="room.js?v=2"></script>
+<script src="room.js?v=3"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f28d4375be774f74a246a442967a04f9"}'></script>
 </body>

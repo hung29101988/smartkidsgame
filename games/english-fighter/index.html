@@ -276,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -543,7 +543,7 @@ function showResult(won){
   KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:won?"3d/kung-win":"3d/kung-retry", title:won?"YOU WIN!":"TRY AGAIN!" });
   const scr = won ? "winScreen" : "overScreen";
   $(won?"winScore":"overScore").textContent = won ? "★ "+state.learned.size : "★ "+state.learned.size;
-  document.querySelector("#"+scr+" .endStars").textContent = won ? "⭐".repeat(state.levels.length) : "⭐".repeat(state.level);
+  document.querySelector("#"+scr+" .endStars").innerHTML = KidFun.stars(won ? state.levels.length : state.level);
   const box=$("learnedWords"); box.innerHTML="";
   if(won){ state.learned.forEach((icon,word)=>{ const c=document.createElement("div"); c.className="learnedChip"; c.innerHTML=icon+" "+word; c.addEventListener("click",()=>speakEn(word)); box.appendChild(c); }); }
   if(won){ sfx.win(); KidFun.confetti(60); }

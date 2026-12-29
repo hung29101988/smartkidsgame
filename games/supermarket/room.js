@@ -130,7 +130,7 @@ function open(){
   prompt="歡迎嚟我間房！將啲玩具同獎品擺落嚟啦"; speak(prompt);
 }
 window.Room={ open, add(ks){ ks.forEach(k=>{ if(okKey(k)&&!R.own.includes(k)){ R.own.push(k); fresh.add(k); } }); save(); } };
-$("startScreen").insertAdjacentHTML("beforeend",'<button id="roomBtn">🧸 我的房間</button>'); $("roomBtn").addEventListener("click",open);
+$("startScreen").insertAdjacentHTML("beforeend",'<button id="roomBtn">'+KidFun.pic3("w-bear")+' 我的房間</button>'); $("roomBtn").addEventListener("click",open);
 const w=document.createElement("div"), again=$("againBtn"); w.id="winBtns"; again.replaceWith(w); w.innerHTML='<button id="toRoom">🧸 擺入房間</button>'; w.prepend(again); $("toRoom").addEventListener("click",open);
 if(location.hash==="#room") open();   // 首頁「我的房間」掣
 })();

@@ -302,7 +302,7 @@
 <div id="gameScreen" class="screen">
   <div id="hud">
     <span id="lvBadge">Level 1</span>
-    <div id="wallBox"><span class="ic">🏰</span><div class="wb"><i id="wallFill"></i></div></div>
+    <div id="wallBox"><span class="ic"><img class="kfPic" src="/assets/art/3d/castle0.webp?v=2" alt=""></span><div class="wb"><i id="wallFill"></i></div></div>
     <span id="monLeft">👾 ×8</span>
   </div>
   <div id="arena">
@@ -361,7 +361,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -480,7 +480,7 @@ function renderHud(){
   const pct = Math.max(0,S.wallHp/S.wallMax*100);
   const f=$("wallFill"); f.style.width=pct+"%"; f.classList.toggle("low",pct<=35);
   const left = S.spawnQueue.length + S.mons.filter(m=>!m.dead).length;
-  $("monLeft").textContent = "👾 ×"+left;
+  $("monLeft").innerHTML = KidFun.pic3("foe-green")+" ×"+left;
 }
 
 /* ================= 單位 ================= */

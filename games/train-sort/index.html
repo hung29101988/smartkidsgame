@@ -184,7 +184,7 @@
 <div id="winScreen" class="screen">
   <div class="stitle">🎉 到達終點站！</div>
   <div class="sub" id="winSub">你排好晒所有火車！</div>
-  <button class="replay" id="replayBtn">再玩一次 🚂</button>
+  <button class="replay" id="replayBtn">再玩一次 <img class="kfPic" src="/assets/art/3d/w-steam-train.webp?v=2" alt=""></button>
 </div>
 
 <!-- 休息 -->
@@ -194,7 +194,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -388,9 +388,9 @@ function render(){
   computeCW(n);
   if(sc!==sceneNow){ sceneNow=sc; KidFun.backdrop($("gameScreen"), BACKS[sc], 58); KidFun.scene($("trainArea"), $("train"), SCENES[sc]); }
   // 每 3 站有份禮物
-  $("route").innerHTML = LEVELS.map((_,i)=> i===lvl?'<i class="here">🚂</i>' : i<lvl?'<i class="done"></i>' : (i%3===2?'<i class="gift">🎁</i>':'<i></i>')).join("");
+  $("route").innerHTML = LEVELS.map((_,i)=> i===lvl?`<i class="here">${KidFun.pic3("w-steam-train")}</i>` : i<lvl?'<i class="done"></i>' : (i%3===2?`<i class="gift">${KidFun.pic3("w-gift")}</i>`:'<i></i>')).join("");
   $("station").textContent = "第 "+(lvl+1)+" 站";
-  $("promptText").textContent = level.prompt;
+  $("promptText").textContent = level.prompt; $("prompt").classList.toggle("long", level.prompt.length>6);
   // 火車：車頭 + n 卡
   let t = `<div class="loco${KidFun.fit()==="0"?"":" fit"}">${locoHTML()}</div>`;
   for(let i=0;i<n;i++){

@@ -278,7 +278,7 @@
 <!-- 過關 -->
 <div id="winScreen" class="screen endScreen">
   <div class="endEmoji">🏆</div>
-  <div class="endStars">⭐⭐⭐</div>
+  <div class="endStars"></div>
   <div class="endScore" id="winScore">10/10</div>
   <button class="endBtn" id="againBtn">↺</button>
 </div>
@@ -297,7 +297,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261229a"></script>
+<script src="../shared/kidfun.js?v=20261229b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -406,8 +406,8 @@ KidFun.warmScenes(SCENES);
 setTimeout(()=>["pole","flag"].forEach(n=>{ new Image().src="../../assets/art/3d/prop-"+n+".webp?v=1"; }),1200);   // 3D 佈置預先載入
 
 function renderHud(){
-  $("hearts").textContent = "❤️".repeat(state.hearts) + "🤍".repeat(3-state.hearts);
-  $("progress").textContent = "🚩 " + state.idx + "/10";
+  $("hearts").innerHTML = KidFun.hearts(state.hearts, 3);
+  $("progress").innerHTML = KidFun.flagPic() + state.idx + "/10";
   $("coinN").textContent = state.coins;
 }
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
@@ -734,6 +734,7 @@ async function gameOver(){
 function showWin(){
   $("winScore").innerHTML = `🚩 10/10 ・ <i class="coinIco"></i> ${state.coins}`;
   sfx.win(); KidFun.confetti(60);
+  document.querySelector("#winScreen .endStars").innerHTML = KidFun.stars(3);
   KidFun.endSkin($("winScreen"), { img:"3d/hero-win", title:"計數冠軍！" });
   showScreen("winScreen");
 }

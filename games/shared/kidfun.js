@@ -230,6 +230,77 @@ body[data-kf=castle] .kfHero img{ height:20vmin; }
 #clearScreen{ background:url(/assets/art/back-night.webp?v=20261227b) center/cover !important; } #clearSub{ text-shadow:0 .4vmin 0 #101a4a; opacity:1; }
 #nextBtn{ font-size:0; position:relative; } #nextBtn::before{ content:""; position:absolute; left:54%; top:50%; transform:translate(-50%,-50%); border-left:5.6vmin solid #7a3b00; border-top:3.6vmin solid transparent; border-bottom:3.6vmin solid transparent; }
 @media (prefers-reduced-motion: reduce){ .kfLogo, .kfStage img{ animation:none !important; } .kfScene i, .kfOver .rays, .kfGift, .kfMap button{ animation:none !important; } .kfScene i{ transform:translateX(-50%); } }
+/* ================= UI v2：六隻遊戲同一套掣同頂欄 =================
+   --kb 圓掣大細（手機最少 44px，細路先撳得中）；--kx = 左上角兩粒掣之後嘅起點 */
+:root{ --kb:max(44px,8.5vmin); --kx:calc(var(--kb)*2 + 7vmin);
+  --i-note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 17.5V6l10-2.2v11.4' fill='none' stroke='%235238c8' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cellipse cx='6.4' cy='17.8' rx='3.5' ry='2.8' fill='%235238c8'/%3E%3Cellipse cx='16.4' cy='15.6' rx='3.5' ry='2.8' fill='%235238c8'/%3E%3C/svg%3E");
+  --i-say:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 9.3v5.4h3.6l5 4.2V5.1l-5 4.2z' fill='%236b2c00' stroke='%236b2c00' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M15.6 9a4.4 4.4 0 0 1 0 6M18.4 6.2a8.3 8.3 0 0 1 0 11.6' fill='none' stroke='%236b2c00' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --i-lock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%237d8bb8' stroke-width='2.6'/%3E%3Crect x='4.6' y='10.4' width='14.8' height='10.4' rx='3' fill='%237d8bb8'/%3E%3Ccircle cx='12' cy='15.4' r='1.8' fill='%23fff'/%3E%3C/svg%3E");
+  --i-redo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.6 14.5A7 7 0 1 1 17 7.2' fill='none' stroke='%237a3b00' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M19.8 3.2v6.6h-6.6z' fill='%237a3b00' stroke='%237a3b00' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.kfPic{ display:inline-block; width:1em; height:1em; object-fit:contain; vertical-align:-.14em; pointer-events:none; }
+.kfPic.no{ filter:brightness(0); opacity:.28; }
+#homeBtn,#kfMusic{ position:fixed !important; z-index:120; top:1.8vmin !important; width:var(--kb) !important; height:var(--kb) !important; max-width:none !important; max-height:none !important; font-size:0 !important; padding:0; }
+#homeBtn{ left:1.8vmin !important; } #kfMusic{ left:calc(var(--kb) + 3.4vmin) !important; }
+#homeBtn::before,#kfMusic::before,#speakBtn::before,#sayBtn::before,#fcSay::before{ content:""; width:66%; height:66%; background:center/contain no-repeat; pointer-events:none; }
+#homeBtn::before{ background-image:url(/assets/art/3d/prop-house.webp?v=1); width:74%; height:74%; } #kfMusic::before{ background-image:var(--i-note); }
+#speakBtn,#sayBtn,#fcSay{ display:flex !important; align-items:center; justify-content:center; font-size:0 !important; padding:0; border:.6vmin solid #fff !important; background:linear-gradient(#ffe88a,#ffb52e) !important; box-shadow:0 .7vmin 0 #c87a12 !important; }
+#speakBtn::before,#sayBtn::before,#fcSay::before{ background-image:var(--i-say); }
+#speakBtn{ width:9vmin !important; height:9vmin !important; min-width:36px; min-height:36px; } #sayBtn{ width:var(--kb) !important; height:var(--kb) !important; max-width:none !important; max-height:none !important; }
+.kfBook,#roomBtn{ height:var(--kb) !important; } .kfBook .kfPic,#roomBtn .kfPic{ font-size:1.35em; }
+.screen.kfCover > .kfBook{ top:1.8vmin; }
+
+/* 三連擊、星星、心心 */
+.kfStreak{ padding:.7vmin 1.4vmin; background:linear-gradient(#4a5ad0,#2c3694); border:.5vmin solid #fff; box-shadow:0 .6vmin 0 #1c2468; } .kfStreak b{ display:block; width:4vmin; height:4vmin; font-size:4vmin; filter:brightness(0) invert(1); opacity:.3; }
+.kfStreak b .kfPic{ display:block; } .kfStreak b.on{ filter:none; opacity:1; }
+#hearts{ font-size:5.6vmin !important; } #plyHearts{ font-size:5vmin !important; }
+#hearts,#plyHearts{ display:inline-flex; align-items:center; gap:.5vmin; letter-spacing:0 !important; }
+
+/* 關卡地圖：路軌 + 圓牌 */
+.kfMap{ position:relative; gap:2vmin; padding:1.2vmin 2.4vmin 1.8vmin; border-radius:50vmax; background:rgba(255,255,255,.62); border:.6vmin solid #fff; box-shadow:0 .8vmin 0 rgba(20,20,70,.16); }
+.kfMap::before{ content:""; position:absolute; left:8vmin; right:8vmin; top:50%; height:1.2vmin; margin-top:-.8vmin; border-radius:1vmin; background:repeating-linear-gradient(90deg,#fff 0 2vmin,rgba(120,135,190,.4) 2vmin 3.4vmin); }
+.kfMap button{ width:max(44px,11vmin); height:max(44px,11vmin); flex:none; display:flex; align-items:center; justify-content:center; font-size:max(26px,7vmin); }
+.kfMap button:disabled{ opacity:1; background:linear-gradient(#f3f6ff,#d5dcf2); border-color:#fff; box-shadow:0 .6vmin 0 rgba(60,75,140,.25); font-size:0; } .kfMap button:disabled::before{ content:""; width:52%; height:52%; background:var(--i-lock) center/contain no-repeat; }
+.kfMap button.now{ border-color:#ff9d1f; } .kfMap button em{ background:#35b34e; border:.4vmin solid #fff; box-sizing:content-box; width:max(16px,4.4vmin); height:max(16px,4.4vmin); font-size:max(12px,3vmin); line-height:max(16px,4.4vmin); right:-1.2vmin; bottom:-1.2vmin; font-style:normal; }
+
+/* 完成畫面 */
+.kfEnd .endBtn,.kfEnd #againBtn{ width:18vmin; height:18vmin; } .kfEnd #againBtn,.kfEnd .endBtn{ font-size:0 !important; display:flex; align-items:center; justify-content:center; } .kfEnd #againBtn::before,.kfEnd .endBtn::before{ content:""; width:58%; height:58%; background:var(--i-redo) center/contain no-repeat; }
+.kfEnd .replay .kfPic{ font-size:1.3em; } .kfHero span{ font-size:17vmin; margin-left:-4vmin; } .kfHero span .kfPic{ display:block; }
+
+/* 各遊戲頂欄：由兩粒掣之後開始，唔再互相遮住 */
+body[data-kf=literacy] #oppHpPanel{ left:var(--kx); top:1.8vmin; height:var(--kb); min-width:34vmin; padding:0 2vmin; } body[data-kf=literacy] #bubble{ top:46%; }
+body[data-kf=english] #hud{ padding:1.8vmin var(--kx) 0; } body[data-kf=english] #hud .portrait{ width:12vmin; height:12vmin; }
+body[data-kf=math] #hud{ padding:1.8vmin 2vmin 0 var(--kx); min-height:calc(var(--kb) + 1.8vmin); }
+body[data-kf=math] #gearRow{ background:linear-gradient(#4a5ad0,#2c3694); border:.5vmin solid #fff; border-radius:50vmax; padding:.8vmin; box-shadow:0 .7vmin 0 #1c2468; top:1.8vmin; }
+body[data-kf=math] #gearRow i:not(.got){ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.35); } body[data-kf=math] #gearRow i:not(.got) img{ filter:brightness(0) invert(1); opacity:.4; }
+body[data-kf=literacy] #gearRow i:not(.got){ background:rgba(255,255,255,.14); } body[data-kf=literacy] #gearRow i:not(.got) img{ filter:brightness(0) invert(1); opacity:.4; }
+body[data-kf=castle] #hud{ padding:1.8vmin 2vmin 1.8vmin var(--kx); min-height:calc(var(--kb) + 4.4vmin); } #wallBox .ic{ font-size:7vmin; } #wallBox .ic .kfPic{ transform:scale(1.45); }
+body[data-kf=shop] #top{ height:auto; min-height:calc(var(--kb) + 4vmin); padding-left:var(--kx); } body[data-kf=shop] #top > .kfStreak{ align-self:flex-start; margin-top:calc((var(--kb) - 6.4vmin)/2); }
+body[data-kf=shop] #trips{ height:var(--kb); background:linear-gradient(#4a5ad0,#2c3694); box-shadow:0 .7vmin 0 #1c2468; } body[data-kf=shop] #trips i:not(.on):not(.now){ filter:brightness(0) invert(1); opacity:.32; }
+body[data-kf=train] #topbar{ padding:1.8vmin 1.8vmin 0 var(--kx); } body[data-kf=train] #prompt{ min-height:var(--kb); padding-top:0; padding-bottom:0; } body[data-kf=train] #station{ min-height:calc(var(--kb)*.72); display:flex; align-items:center; }
+body[data-kf=train] #route i.here{ font-size:6vmin; } body[data-kf=train] #route i.gift{ font-size:4.4vmin; }
+#fcTop{ height:auto !important; min-height:calc(var(--kb) + 3.6vmin); padding-left:var(--kx) !important; }
+
+body[data-kf=train] #prompt{ font-size:clamp(18px,5vmin,40px); } body[data-kf=train] #station{ font-size:clamp(15px,4.4vmin,34px); }
+@media (min-aspect-ratio:1/1){ body[data-kf=english] #arena > .kfStreak{ left:auto; right:1.8vmin; top:calc((var(--kb) - 3.4vmin)/2); transform:none; z-index:31; } .screen.kfCover{ padding-top:11vmin; padding-bottom:2vmin; gap:1.6vmin !important; } .kfCover .kfLogo{ width:min(80vmin,900px); } .screen.kfCover #playBtn{ margin-bottom:4vmin; } body[data-kf=math] #hud > .kfStreak{ position:absolute; left:var(--kx); top:calc(var(--kb) + 3vmin); } body[data-kf=math] #hud > #coins{ position:absolute; left:calc(var(--kx) + 19vmin); top:calc(var(--kb) + 3vmin); } }
+@media (max-aspect-ratio:1/1){
+  body[data-kf=english] #hud{ padding:calc(var(--kb) + 4vmin) 2vmin 0; } body[data-kf=english] #arena > .kfStreak{ top:calc(var(--kb) + 16vmin); }
+  body[data-kf=math] #hud > .kfStreak{ position:absolute; right:2vmin; top:calc(var(--kb) + 4vmin); } body[data-kf=math] #gearRow{ left:2vmin; top:calc(var(--kb) + 4vmin); }
+  body[data-kf=castle] #hud{ flex-wrap:wrap; row-gap:2.6vmin; padding-left:2vmin; } body[data-kf=castle] #lvBadge{ margin-left:calc(var(--kx) - 2vmin); min-height:calc(var(--kb)*.8); display:flex; align-items:center; margin-top:calc(var(--kb)*.1); }
+  body[data-kf=castle] #monLeft{ order:1; margin-left:auto; } body[data-kf=castle] #lvBadge,body[data-kf=castle] #monLeft{ font-size:5vmin; } body[data-kf=castle] #wallBox{ order:2; flex:1 1 55%; } body[data-kf=castle] #hud > .kfStreak{ order:3; }
+  body[data-kf=train] #topbar{ flex-wrap:wrap; row-gap:2.4vmin; } body[data-kf=train] #station{ margin-left:auto; } body[data-kf=train] #prompt{ order:3; flex:1 0 100%; margin-left:calc(1.8vmin - var(--kx)); font-size:clamp(18px,5.6vmin,34px); padding-top:1.4vmin; padding-bottom:1.4vmin; justify-content:center; }
+  .kfStreak b{ width:5vmin; height:5vmin; font-size:5vmin; } #hearts{ font-size:6vmin !important; } #gameScreen #progress,#gameScreen #coins{ font-size:4.6vmin; }
+  body[data-kf=shop] #top{ gap:1vmin; } body[data-kf=shop] #trips{ padding:0 1.6vmin; gap:.6vmin; }
+  body[data-kf=literacy] #choices .choice,body[data-kf=math] #choices .choice{ font-size:min(24vmin,200px); }
+  .kfMap{ gap:1.4vmin; padding-left:1.8vmin; padding-right:1.8vmin; } .kfMap button{ width:13.4vmin; height:13.4vmin; }
+}
+@media (max-aspect-ratio:1/1){ #fcTop{ flex-wrap:wrap; row-gap:1.6vmin; } #fcTitle{ order:3; flex:1 0 100%; margin-left:calc(1.8vmin - var(--kx)); text-align:center; font-size:7vmin !important; } #fcDots{ margin-left:0 !important; } #fcTop .kfBook{ margin-left:auto; } }
+@media (min-aspect-ratio:1/1) and (max-height:480px){ .kfCover > .brandMini{ display:none; } .screen.kfCover{ padding-top:5vmin; } body[data-kf=shop] .screen.kfCover{ padding-top:7vmin; } #roomBtn{ left:var(--kx) !important; transform:none !important; } }
+body[data-kf=shop] .kfEnd #againBtn::before{ width:0; height:0; margin-left:1.6vmin; background:none; border-left:7vmin solid #7a3b00; border-top:4.6vmin solid transparent; border-bottom:4.6vmin solid transparent; }
+.kfEnd .replay{ font-size:5.4vmin !important; } #resultScreen.kfEnd #learnedWords{ max-width:min(94vw,130vmin) !important; width:auto; max-height:none; }
+@media (min-aspect-ratio:1/1){ #resultScreen.kfEnd{ gap:1.5vmin !important; } #resultScreen.kfEnd #againBtn{ width:15vmin; height:15vmin; } }
+#resultScreen.kfEnd .learnedChip{ font-size:3.6vmin; padding:.7vmin 1.7vmin; } #resultScreen.kfEnd #learnedWords{ gap:1.1vmin; }
+@media (min-aspect-ratio:1/1){ #resultScreen.kfEnd{ padding:2vmin; } #resultScreen.kfEnd #resultStars{ font-size:6vmin; } #resultScreen.kfEnd .kfHero img{ height:17vmin; } #resultScreen.kfEnd .kfHero span{ font-size:14vmin; }
+  body[data-kf=train] #prompt.long{ font-size:clamp(16px,4vmin,34px); white-space:nowrap; } body[data-kf=train] #prompt.long #route i:not(.here):not(.gift){ display:none; } body[data-kf=train] #prompt.long #route{ gap:.5vmin; } }
 `;
 document.head.appendChild(css);
 
@@ -323,9 +394,18 @@ function tickle(box){
     setTimeout(()=>{ s._tk=false; },540); });
 }
 
+/* 3D 小圖（取代 emoji，唔同機款睇落都一樣）*/
+const pic3=(n,c)=>`<img class="kfPic${c?" "+c:""}" src="/assets/art/3d/${n}.webp?v=2" alt="">`;
+const svgPic=(body,c)=>`<svg class="kfPic${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const HEART='<path d="M12 21C5 15.8 2.2 12.2 2.2 8.2 2.2 5 4.6 2.8 7.4 2.8c2 0 3.7 1 4.6 2.8.9-1.8 2.6-2.8 4.6-2.8 2.8 0 5.2 2.2 5.2 5.4 0 4-2.8 7.6-9.8 12.8z" ';
+const hearts=(n,max)=>Array.from({length:max},(_,i)=>svgPic(HEART+(i<n?'fill="#ff3f5e" stroke="#fff" stroke-width="1.8"/><path d="M6 8.6c0-1.500.9-2.600 2.200-2.700" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" opacity=".9"/>':'fill="rgba(20,20,70,.35)" stroke="#fff" stroke-width="1.8"/>'))).join("");
+const flagPic=()=>svgPic('<path d="M5 2.500v19" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/><path d="M6.200 3.400 20 7.800 6.200 13z" fill="#ff4b5c" stroke="#fff" stroke-width="1.400" stroke-linejoin="round"/>');
+const stars=n=>pic3("star").repeat(n);
+const LV_PIC={ "🌳":"prop-tree","🏖️":"prop-umbrella","🌲":"prop-pine","🌋":"prop-volcano","💎":"w-diamond","👑":"w-crown","🍎":"w-apple","🐶":"w-dog","🥕":"w-carrot","🍍":"w-pineapple","🐼":"w-panda","🐉":"w-dragon","🥛":"w-milk","🧦":"w-socks","🍰":"w-cake","🧸":"w-bear" };
+
 /* ================= 三連擊計 ================= */
 function streak(parent, before){
-  const el=document.createElement("span"); el.className="kfStreak"; el.innerHTML="<b>⚡</b><b>⚡</b><b>⚡</b>"; parent.insertBefore(el,before||null);
+  const el=document.createElement("span"); el.className="kfStreak"; el.innerHTML=`<b>${pic3("w-lightning")}</b>`.repeat(3); parent.insertBefore(el,before||null);
   let n=0; const paint=()=>el.querySelectorAll("b").forEach((b,i)=>b.classList.toggle("on",i<n));
   return { el,
     hit(){ n++; paint(); if(n<3) return false; el.classList.remove("full"); void el.offsetWidth; el.classList.add("full"); setTimeout(()=>{ if(n>=3){ n=0; paint(); } },900); jingle([523,784,1047,1568],.07,"square",.09); return true; },
@@ -341,7 +421,7 @@ function levelMap(parent, before, o){
   function draw(){
     const max=Math.min(reached(o.id),o.icons.length-1); el.innerHTML="";
     o.icons.forEach((ic,i)=>{ const b=document.createElement("button"); const open=i<=max;
-      b.disabled=!open; b.innerHTML=open?`${ic}<em>${i+1}</em>`:"🔒"; b.setAttribute("aria-label",(o.label||"第")+(i+1)); if(i===max) b.className="now";
+      b.disabled=!open; b.innerHTML=open?`${LV_PIC[ic]?pic3(LV_PIC[ic]):ic}<em>${i+1}</em>`:""; b.setAttribute("aria-label",(o.label||"第")+(i+1)); if(i===max) b.className="now";
       b.addEventListener("click",()=>o.pick(i)); el.appendChild(b); });
   }
   draw(); return { draw, current:()=>Math.min(reached(o.id),o.icons.length-1) };
@@ -375,7 +455,7 @@ function preload(names){ const go=()=>names.forEach(n=>{ new Image().src=ART+n+Q
 function endSkin(screen, o){
   screen.classList.add("kfEnd"); screen.classList.toggle("lose",!!o.lose); screen.querySelectorAll(":scope > .kfRays, :scope > .kfRibbon, :scope > .kfHero").forEach(e=>e.remove());
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
-  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":"🏆"}</span>`); t.textContent=o.title; dress(h.querySelector("img"),o.img); screen.prepend(r,t,h);
+  const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":pic3("w-trophy")}</span>`); t.textContent=o.title; dress(h.querySelector("img"),o.img); screen.prepend(r,t,h);
 }
 /* items: [名, x%, bottom%, 高vmin, 動作?]；名唔喺 PROP 又唔喺 SC_EMO 就當 emoji。全部用 3D 圖（原稿 assets/art/src/3d/words.py） */
 const SC_EMO={ "🦋":"w-butterfly", "🦀":"w-crab", "🦉":"w-owl", "🦇":"prop-bat", "🐚":"prop-shell", "🌟":"star", "🛸":"w-flying-saucer", "🦄":"w-unicorn" };
@@ -488,8 +568,8 @@ function openBook(){
 }
 function bookButton(parent){
   const b=document.createElement("button"); b.className="kfBtn kfBook"; b.setAttribute("aria-label","打開貼紙簿"); parent.appendChild(b);
-  const paint=()=>{ b.textContent="📒 "+owned().length+"/"+TOTAL; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
+  const paint=()=>{ b.innerHTML=pic3("star")+`<span>${owned().length}/${TOTAL}</span>`; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, stkSrc, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ pic3, hearts, flagPic, stars, music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, stkSrc, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
 })();
