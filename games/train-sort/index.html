@@ -222,7 +222,7 @@ const MEASURE = [
   {type:"count",  dir:"asc",  obj:"butterfly", n:4, prompt:"由少到多排！"},
   {type:"count",  dir:"desc", obj:"car",   n:5, prompt:"由多到少排！"},
 ];
-// 故事排序池（每個故事角色一致；emoji 係後備，有圖時用圖）
+// 故事排序池（圖：assets/art/src/3d/story.py，每個故事同一個人、同一個場景；emoji 係後備，有圖時用圖）
 const STORIES = [
   {type:"emoji", prompt:"由朝到晚，邊件事先做？", items:["🌅","🪥","🍳","🎒"], imgs:["m1","m2","m3","m4"], say:["起身","刷牙","食早餐","返學"]},
   {type:"emoji", prompt:"由細到大，人係點樣長大？", items:["👶","👧","👩","👵"], imgs:["g1","g2","g3","g4"], say:["嬰兒","小朋友","大人","老人家"]},
@@ -248,8 +248,8 @@ function buildPlaylist(){
 }
 let LEVELS = buildPlaylist();
 
-/* ===== MiniMax 圖預載（未有圖時 fallback 返 SVG）===== */
-const ASSET_V = "20261015";                       // 換圖後 bump 一下，令瀏覽器/CDN 快取失效
+/* ===== 圖預載（未有圖時 fallback 返 SVG）===== */
+const ASSET_V = "20261229b";                       // 換圖後 bump 一下，令瀏覽器/CDN 快取失效
 const D3="../../assets/art/3d/", V3=".webp?v=2";        // 3D 圖（Blender 原稿喺 assets/art/src/3d）
 const OBJ3={ball:"ball",star:"star",tree:"tree",apple:"w-apple",duck:"w-duck",strawberry:"w-strawberry",
   tulip:"prop-tulip",snowman:"prop-snowman"};
