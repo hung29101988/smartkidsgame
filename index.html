@@ -23,62 +23,83 @@
     background:#fff6e3;
     min-height:100vh; min-height:100dvh;
     display:flex; flex-direction:column; align-items:center;
-    padding:0 0 40px; gap:32px; overflow-x:hidden;
+    padding:0 0 40px; gap:22px; overflow-x:hidden;
   }
 
-  /* 主視覺 */
-  header { position:relative; width:100%; min-height:clamp(430px,62vh,620px); overflow:hidden; text-align:center;
-    background:#74d2ff url(assets/art/home.webp?v=20261228) center bottom/cover; display:flex; flex-direction:column; align-items:center; padding:max(26px,env(safe-area-inset-top)) 16px 84px; }
-  header::after { content:""; position:absolute; left:-4%; right:-4%; bottom:-46px; height:92px; background:#fff6e3; border-radius:50% 50% 0 0/100% 100% 0 0; z-index:3; }
-  .brandLogo { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; }
-  .brandLogo .mascot { width:clamp(96px,17vmin,150px); height:auto; margin-bottom:-10px; filter:drop-shadow(0 6px 8px rgba(10,50,110,.3)); }
-  .brandLogo .word { font-family:'Baloo 2',sans-serif; font-weight:800; line-height:.95; font-size:clamp(56px,13.5vmin,118px); letter-spacing:-.01em;
+  /* 主視覺：矮身，入嚟即刻見到遊戲 */
+  header { position:relative; width:100%; overflow:hidden; text-align:center; background:#74d2ff url(assets/art/home.webp?v=20261228) center bottom/cover;
+    display:flex; flex-direction:column; align-items:center; padding:max(14px,env(safe-area-inset-top)) 16px 46px; }
+  header::after { content:""; position:absolute; left:-4%; right:-4%; bottom:-34px; height:62px; background:#fff6e3; border-radius:50% 50% 0 0/100% 100% 0 0; z-index:3; }
+  .toParents { position:absolute; z-index:5; top:max(14px,env(safe-area-inset-top)); right:16px; min-height:44px; display:flex; align-items:center; padding:0 18px; border-radius:50vmax; background:rgba(255,255,255,.92); color:#1c4f8f; font-weight:900; font-size:16px; text-decoration:none; }
+  .brandLogo { position:relative; z-index:2; display:flex; align-items:center; gap:clamp(6px,1.4vw,16px); }
+  .brandLogo .mascot { width:clamp(62px,12vmin,112px); height:auto; filter:drop-shadow(0 5px 6px rgba(10,50,110,.3)); }
+  .brandLogo .word { font-family:'Baloo 2',sans-serif; font-weight:800; line-height:1; font-size:clamp(42px,10.5vmin,92px); letter-spacing:-.01em; white-space:nowrap;
     paint-order:stroke fill; -webkit-text-stroke:.2em #fff; filter:drop-shadow(0 .035em 0 #1c5fae) drop-shadow(0 .05em 0 #1c5fae) drop-shadow(0 .1em .1em rgba(10,40,100,.35)); }
   .brandLogo .word .s1 { color:#ff9d0a; } .brandLogo .word .s2 { color:#3fb23a; }
-  .tagline { position:relative; z-index:2; margin-top:10px; font-family:'Baloo 2',sans-serif; line-height:1.15; letter-spacing:.3em; font-size:clamp(22px,4.6vmin,38px); font-weight:800; color:#fff; background:#ef3f72; border-radius:50vmax; padding:4px 22px 4px 34px;
-    border:4px solid #fff; box-shadow:0 5px 0 #b3204c,0 10px 18px rgba(10,40,100,.25); }
-  .cast img { position:absolute; bottom:36px; width:auto; z-index:1; }
-  .cast .c1 { left:3%; height:min(42%,250px); } .cast .c2 { left:18.5%; height:min(27%,160px); bottom:52px; }
-  .cast .c3 { right:3%; height:min(42%,250px); } .cast .c4 { right:20.5%; height:min(27%,160px); bottom:52px; }
-  .bob { animation:bob 2.6s ease-in-out infinite; } .cast .c2 { animation-delay:-.8s; } .cast .c3 { animation-delay:-1.4s; } .cast .c4 { animation-delay:-2s; }
-  @keyframes bob { 50%{ transform:translateY(-10px); } }
+  .tagline { position:relative; z-index:2; margin-top:2px; font-family:'Baloo 2',sans-serif; line-height:1.15; letter-spacing:.3em; font-size:clamp(17px,3vmin,24px); font-weight:800; color:#fff; background:#ef3f72; border-radius:50vmax; padding:3px 16px 3px 24px;
+    border:3px solid #fff; box-shadow:0 4px 0 #b3204c,0 8px 14px rgba(10,40,100,.25); }
+  .cast img { position:absolute; bottom:22px; width:auto; z-index:1; }
+  .cast .c1 { left:3%; height:min(66%,200px); } .cast .c3 { right:3%; height:min(56%,170px); }
+  .bob { animation:bob 2.6s ease-in-out infinite; } .cast .c3 { animation-delay:-1.4s; }
+  @keyframes bob { 50%{ transform:translateY(-8px); } }
 
   /* 貼紙簿 */
-  .hbtns { position:relative; z-index:4; margin-top:auto; display:flex; flex-wrap:wrap; justify-content:center; gap:12px 14px; }
+  .hbtns { position:relative; z-index:4; margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   #stickerBtn,#fitBtn,#roomLink { border:4px solid #fff; border-radius:50vmax; color:#6b3503; cursor:pointer;
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%);
-    font-family:inherit; font-weight:900; font-size:clamp(19px,3.4vmin,26px); padding:10px 30px 12px; min-height:60px; box-shadow:0 6px 0 #c97400,0 12px 20px rgba(10,40,100,.3); }
+    font-family:inherit; font-weight:900; font-size:clamp(17px,2.7vmin,22px); padding:6px 18px 8px; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.2; box-shadow:0 6px 0 #c97400,0 12px 20px rgba(10,40,100,.3); }
   #fitBtn { color:#fff; background:linear-gradient(#ff9cc6 0,#ff6fa6 48%,#fb4f8f 52%,#ec3a7d 100%); box-shadow:0 6px 0 #ab1f55,0 12px 20px rgba(10,40,100,.3); text-shadow:0 2px 0 rgba(140,20,70,.45); }
   #roomLink { position:relative; text-decoration:none; color:#fff; background:linear-gradient(#9fe08a 0,#62c552 48%,#46ad3c 52%,#36952f 100%); box-shadow:0 6px 0 #22691d,0 12px 20px rgba(10,40,100,.3); text-shadow:0 2px 0 rgba(20,80,20,.45); }
   #roomNew { position:absolute; right:-8px; top:-12px; min-width:30px; height:30px; padding:0 7px; border:3px solid #fff; border-radius:50vmax; background:#ff3d5e; color:#fff; font:800 16px/24px 'Baloo 2',sans-serif; text-align:center; text-shadow:none; } #roomNew[hidden] { display:none; }
   #stickerBtn[hidden],#fitBtn[hidden] { display:none; }
-  #girl { cursor:pointer; -webkit-user-drag:none; } #girl[src*="/of-"] { width:min(27vw,270px); height:auto; left:1%; }
+  .hbtns small { font:800 15px/1.1 'Baloo 2',sans-serif; }
+  #girl { cursor:pointer; -webkit-user-drag:none; } #girl[src*="/of-"] { height:min(84%,240px); left:1%; bottom:8px; }
   #fitBtn:active { box-shadow:0 2px 0 #ab1f55 !important; }
   #stickerBtn:active,#fitBtn:active,#roomLink:active { transform:translateY(4px); box-shadow:0 2px 0 #c97400; }
 
+  main { width:100%; display:flex; flex-direction:column; align-items:center; gap:22px; }
+  /* 揀科目（黐住頂） */
+  .subj { margin:-14px 0 -6px; position:sticky; top:0; z-index:20; width:100%; display:flex; justify-content:center; gap:clamp(6px,1.6vw,16px); padding:10px 14px; background:#fff6e3; }
+  .subj button { --c:#ffb021; flex:1 1 0; max-width:200px; min-height:60px; display:flex; align-items:center; justify-content:center; gap:10px; border:3px solid var(--c); border-radius:20px; background:#fff; color:#3b2a68; font-family:inherit; font-weight:900; font-size:clamp(18px,2.9vmin,23px); line-height:1; cursor:pointer; }
+  .subj button i { font:800 .92em/1 'Baloo 2','Chiron GoRound TC',sans-serif; color:#fff; background:var(--c); border-radius:10px; padding:7px 8px 6px; }
+  .subj button[aria-pressed=true] { background:var(--c); color:#fff; box-shadow:0 5px 0 rgba(60,40,110,.22); } .subj button[aria-pressed=true] i { background:#fff; color:var(--c); }
+  .subj button[data-f=all][aria-pressed=true],.subj button[data-f=all][aria-pressed=false] i { color:#5a2c00; } .subj button[data-f=all][aria-pressed=true] i { color:#b35c00; }
+  .subj button:active { transform:translateY(3px); }
+  .c-zh { --c:#d93a4e !important; } .c-en { --c:#1f74d8 !important; } .c-math { --c:#2a8f3c !important; }
+
   /* 分類標題 */
-  .sectitle { width:100%; max-width:1080px; padding:0 20px; margin-bottom:-14px; font-weight:900; color:#3b2a68; font-size:clamp(26px,5vmin,38px); }
+  .block { width:100%; max-width:1120px; padding:0 20px; scroll-margin-top:90px; } .block[hidden] { display:none; }
+  .sectitle { margin-bottom:14px; font-weight:900; color:#3b2a68; font-size:clamp(23px,3.8vmin,32px); line-height:1.25; }
+  .sectitle small { font-size:.6em; font-weight:700; color:#6a5f80; margin-left:.5em; }
 
   /* 遊戲封面卡 */
-  .games { width:100%; max-width:1080px; padding:0 20px; display:grid; gap:24px; grid-template-columns:repeat(6,1fr); }
-  .card { --c:#2a8cec; --d:#1560b0; grid-column:span 2; display:flex; flex-direction:column; text-decoration:none; color:#fff; border-radius:30px; overflow:hidden;
-    background:var(--c); border:5px solid #fff; box-shadow:0 8px 0 var(--d),0 18px 28px rgba(60,40,110,.22); transition:transform .15s,box-shadow .15s; }
-  .card.big { grid-column:span 3; }
+  .games { display:grid; gap:22px 18px; grid-template-columns:repeat(3,1fr); }
+  .decks { display:grid; gap:20px 16px; grid-template-columns:repeat(4,1fr); grid-template-rows:auto auto; grid-auto-flow:column; } .decks.one { grid-template-rows:auto; }
+  .card[hidden] { display:none; }
+  .card { --c:#2a8cec; --d:#1560b0; min-width:0; display:flex; flex-direction:column; text-decoration:none; color:#fff; border-radius:24px; overflow:hidden;
+    background:var(--c); border:4px solid #fff; box-shadow:0 8px 0 var(--d),0 18px 28px rgba(60,40,110,.22); transition:transform .15s,box-shadow .15s; }
   @media(hover:hover){ .card:hover { transform:translateY(-6px); box-shadow:0 14px 0 var(--d),0 28px 36px rgba(60,40,110,.26); } .card:hover .cover { transform:scale(1.04); } }
   .card:active { transform:translateY(5px); box-shadow:0 3px 0 var(--d); }
   .thumb { position:relative; display:block; aspect-ratio:4/3; overflow:hidden; }
   .cover { display:block; width:100%; height:100%; object-fit:cover; transition:transform .3s; }
   .tag { position:absolute; bottom:12px; right:12px; background:#ef3f72; color:#fff; font-weight:900; font-size:14px; padding:4px 12px 5px; border-radius:50vmax; border:3px solid #fff; }
-  .info { display:flex; align-items:center; gap:12px; padding:14px 16px 18px; flex:1; }
+  .info { display:flex; align-items:center; gap:10px; padding:10px 12px 12px; flex:1; }
   .info > div { flex:1; min-width:0; }
-  .name { font-size:clamp(20px,3vmin,25px); font-weight:900; line-height:1.2; }
-  .meta { font-size:15px; font-weight:700; margin-top:3px; }
-  .stkCount { display:inline-block; margin-top:7px; font-size:14px; font-weight:900; color:#6b3503; background:#ffe27a; border-radius:50vmax; padding:2px 12px 3px; }
-  .playPill { flex:none; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:4px solid #fff;
+  .name { font-size:clamp(18px,2.7vmin,22px); font-weight:900; line-height:1.2; }
+  .info { position:relative; } .meta { font-size:clamp(15px,2.2vmin,18px); font-weight:900; line-height:1.3; }
+  .card .name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }   /* 封面已經有名；留返畀讀屏 */
+  .badge { position:absolute; left:10px; bottom:10px; background:var(--c); color:#fff; font-weight:900; font-size:15px; line-height:1; padding:6px 12px 7px; border-radius:50vmax; border:3px solid #fff; }
+  .decks .info { padding:8px 10px 10px; justify-content:center; text-align:center; } .decks .info > div { flex:none; } .decks .meta { font-size:17px; }
+  .stkCount { display:inline-block; margin-top:6px; font-size:14px; font-weight:900; color:#6b3503; background:#ffe27a; border-radius:50vmax; padding:2px 12px 3px; }
+  .playPill { flex:none; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:4px solid #fff;
     background:linear-gradient(#ffe98a 0,#ffcf3d 48%,#ffb81f 52%,#ffa50f 100%); box-shadow:0 5px 0 rgba(0,0,0,.25); }
-  .playPill::before { content:""; border-left:21px solid #7a3b00; border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:6px; }
-  @media(max-width:900px){ header { padding-bottom:215px; min-height:0; } .hbtns { margin-top:16px; } .cast .c1,.cast .c3 { height:165px; } .cast .c2,.cast .c4 { height:115px; } .cast .c2 { left:25%; } .cast .c4 { right:25%; } }
-  @media(max-width:620px){ .games { gap:20px; } .card,.card.big { grid-column:1/-1; } header { padding-bottom:195px; } .cast .c2,.cast .c4 { display:none; } .cast .c1,.cast .c3 { height:145px; } .cast .c1 { left:5%; } .cast .c3 { right:5%; } #stickerBtn,#fitBtn,#roomLink { padding:10px 18px 12px; } #girl[src*="/of-"] { width:42vw; left:2%; } }
+  .playPill::before { content:""; border-left:17px solid #7a3b00; border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:5px; }
+  @media(max-width:900px){ .cast .c1 { height:120px; } .cast .c3 { height:110px; } #girl[src*="/of-"] { height:140px; } .playPill { display:none; } }
+  @media(max-width:620px){ body { gap:24px; } header { padding-bottom:128px; } .toParents { position:static; order:9; margin-top:12px; } .cast .c1 { left:12%; } .cast .c3 { right:12%; height:96px; } #girl[src*="/of-"] { height:120px; left:12%; }
+    .hbtns { gap:8px; width:100%; } #stickerBtn,#fitBtn,#roomLink { padding:6px 4px 8px; font-size:17px; } .block { padding:0 14px; }
+    .subj { gap:6px; padding:8px 10px; } .subj button { flex-direction:column; gap:5px; border-radius:16px; min-height:64px; font-size:17px; } .subj button i { font-size:14px; padding:5px 7px 4px; }
+    .games { grid-template-columns:repeat(2,1fr); gap:16px 12px; } .decks,.decks.one { grid-template-columns:repeat(2,1fr); grid-template-rows:none; grid-auto-flow:row; gap:16px 12px; }
+    .card { border-radius:20px; } .games .info { padding:8px 10px 10px; } .badge,.tag { font-size:13px; padding:4px 9px 5px; left:6px; bottom:6px; border-width:2px; } .tag { left:auto; right:6px; } }
   @media(prefers-reduced-motion:reduce){ .bob { animation:none; } .card,.cover { transition:none; } }
 
   /* 廣告位 */
@@ -102,6 +123,14 @@
   .panel li { font-size:clamp(14px,3.7vmin,18px); margin:.8vmin 0; }
   .panel .lead { font-weight:900; color:#1c6fc4; }
 
+  /* 家長區：另一隻底色，同小朋友嗰邊分開 */
+  .parents { width:100%; background:#e9f3ff; padding:34px 20px 30px; display:flex; flex-direction:column; align-items:center; gap:18px; scroll-margin-top:0; margin-top:8px; }
+  .parents > h2 { width:100%; max-width:960px; color:#1c4f8f; font-weight:900; font-size:clamp(24px,3.8vmin,32px); }
+  .parents .panel { width:100%; max-width:960px; border-radius:24px; padding:clamp(18px,3vmin,30px); box-shadow:none; }
+  .parents details { width:100%; max-width:960px; background:#fff; border-radius:20px; color:#453a5c; line-height:1.75; }
+  .parents summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; min-height:60px; padding:10px 24px; font-weight:900; font-size:19px; color:#1c4f8f; } .parents summary::-webkit-details-marker { display:none; }
+  .parents summary::after { content:"＋"; font-size:26px; line-height:1; } .parents details[open] summary::after { content:"－"; }
+  .parents details .panel { padding-top:0; }
   /* 文章列表 */
   .arts { display:grid; grid-template-columns:1fr; gap:2.4vmin; margin-top:2vmin; }
   @media(min-width:560px){ .arts { grid-template-columns:1fr 1fr; } }
@@ -123,111 +152,94 @@
 <body>
 
   <header>
-    <div class="cast" aria-hidden="true"><img class="c1 bob" id="girl" src="assets/art/3d/hero.webp?v=1" alt=""><img class="c2 bob" src="assets/art/3d/w-apple.webp?v=2" alt=""><img class="c4 bob" src="assets/art/3d/foe-green.webp?v=1" alt=""><img class="c3 bob" src="assets/art/3d/foe.webp?v=1" alt=""></div>
+    <div class="cast" aria-hidden="true"><img class="c1 bob" id="girl" src="assets/art/3d/hero.webp?v=1" alt=""><img class="c3 bob" src="assets/art/3d/foe.webp?v=1" alt=""></div>
     <div class="brandLogo">
       <img class="mascot" src="assets/mascot.png?v=20260921" alt="Smart Kids Game 吉祥物" width="150" height="136">
       <div class="word"><span class="s1">Smart</span> <span class="s2">Kids</span></div>
     </div>
     <div class="tagline">GAME</div>
-    <div class="hbtns"><button id="fitBtn" hidden>👗 換衫</button><a id="roomLink" href="games/supermarket/#room">🧸 我的房間<b id="roomNew" hidden></b></a><button id="stickerBtn" hidden>📒 我的貼紙簿</button></div>
+    <div class="hbtns"><button id="fitBtn" hidden><span>👗 換衫</span></button><a id="roomLink" href="games/supermarket/#room"><span>🧸 房間</span><b id="roomNew" hidden></b></a><button id="stickerBtn" hidden></button></div>
+    <a class="toParents" href="#parents">家長專區</a>
   </header>
 
-  <h2 class="sectitle">揀個遊戲，一齊玩住學！</h2>
-  <section class="games" aria-label="遊戲">
-    <a class="card big" style="--c:#1f86ea;--d:#1258a6" href="games/literacy-warrior/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-literacy.webp?v=20261228b" alt="" width="960" height="720"></span>
+  <main>   <!-- 科目列只會喺呢個範圍黐頂，去到家長專區就唔再遮住 -->
+  <nav class="subj" id="subj" aria-label="揀科目">
+    <button data-f="all" aria-pressed="true"><i>★</i>全部</button>
+    <button data-f="zh" class="c-zh" aria-pressed="false"><i>字</i>中文</button>
+    <button data-f="en" class="c-en" aria-pressed="false"><i>ABC</i>英文</button>
+    <button data-f="math" class="c-math" aria-pressed="false"><i>123</i>數學</button>
+  </nav>
+
+  <section class="block" id="games" aria-labelledby="hGames">
+    <h2 class="sectitle" id="hGames">🎮 遊戲</h2>
+    <div class="games">
+    <a class="card" data-s="zh" style="--c:#1f86ea;--d:#1258a6" href="games/literacy-warrior/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-literacy.webp?v=20261228b" alt="" loading="lazy" width="960" height="720"><span class="badge c-zh">中文</span></span>
       <span class="info"><div><div class="name">識字小戰士</div><div class="meta">中文認字 · 6 個關卡</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card big" style="--c:#f0621c;--d:#ab3c08" href="games/math-adventure/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-math.webp?v=20261228b" alt="" width="960" height="720"></span>
-      <span class="info"><div><div class="name">加減大冒險</div><div class="meta">幼兒加減 · 跳起執金幣</div></div><span class="playPill" aria-hidden="true"></span></span>
-    </a>
-    <a class="card big" style="--c:#e8452f;--d:#a3230f" href="games/supermarket/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-shop.webp?v=20261228" alt="" width="960" height="720"><span class="tag">新遊戲</span></span>
-      <span class="info"><div><div class="name">小小超市</div><div class="meta">加數 · 用港幣買嘢</div></div><span class="playPill" aria-hidden="true"></span></span>
-    </a>
-    <a class="card big" style="--c:#c02a72;--d:#7d1248" href="games/english-fighter/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-english.webp?v=20261228c" alt="" width="960" height="720"></span>
+    <a class="card" data-s="en" style="--c:#c02a72;--d:#7d1248" href="games/english-fighter/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-english.webp?v=20261228c" alt="" loading="lazy" width="960" height="720"><span class="badge c-en">英文</span></span>
       <span class="info"><div><div class="name">英文大擂台</div><div class="meta">英文單字 · 4 個回合</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card big" style="--c:#6a4be0;--d:#4229a3" href="games/castle-defense/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-castle.webp?v=20261228c" alt="" width="960" height="720"></span>
+    <a class="card" data-s="math" style="--c:#f0621c;--d:#ab3c08" href="games/math-adventure/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-math.webp?v=20261228b" alt="" loading="lazy" width="960" height="720"><span class="badge c-math">數學</span></span>
+      <span class="info"><div><div class="name">加減大冒險</div><div class="meta">幼兒加減 · 跳起執金幣</div></div><span class="playPill" aria-hidden="true"></span></span>
+    </a>
+    <a class="card" data-s="en" style="--c:#6a4be0;--d:#4229a3" href="games/castle-defense/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-castle.webp?v=20261228c" alt="" loading="lazy" width="960" height="720"><span class="badge c-en">英文</span></span>
       <span class="info"><div><div class="name">守城小英雄</div><div class="meta">英文單字 · 6 座城堡</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
-    <a class="card big" style="--c:#0f8f93;--d:#08656a" href="games/train-sort/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-train.webp?v=20261228c" alt="" width="960" height="720"></span>
+    <a class="card" data-s="math" style="--c:#e8452f;--d:#a3230f" href="games/supermarket/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-shop.webp?v=20261228" alt="" loading="lazy" width="960" height="720"><span class="badge c-math">數學</span><span class="tag">新遊戲</span></span>
+      <span class="info"><div><div class="name">小小超市</div><div class="meta">加數 · 用港幣買嘢</div></div><span class="playPill" aria-hidden="true"></span></span>
+    </a>
+    <a class="card" data-s="math" style="--c:#0f8f93;--d:#08656a" href="games/train-sort/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-train.webp?v=20261228c" alt="" loading="lazy" width="960" height="720"><span class="badge c-math">數學</span></span>
       <span class="info"><div><div class="name">小火車排排坐</div><div class="meta">排序邏輯 · 9 個車站</div></div><span class="playPill" aria-hidden="true"></span></span>
     </a>
+    </div>
   </section>
 
-  <h2 class="sectitle">翻翻字卡</h2>
-  <section class="games" aria-label="字卡">
-    <a class="card big" style="--c:#e2583a;--d:#97301a" href="games/flashcard-n/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-n0.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">N班 中文字卡</div><div class="meta">20 張卡 · 最簡單嘅字</div></div><span class="playPill" aria-hidden="true"></span></span>
+  <section class="block" id="cards" aria-labelledby="hCards">
+    <h2 class="sectitle" id="hCards">📖 字卡<small>由淺到深：N班 → K3</small></h2>
+    <!-- 次序：每級中文、英文一對；平板直排成一行中文、一行英文 -->
+    <div class="decks">
+    <a class="card" data-s="zh" style="--c:#e2583a;--d:#97301a" href="games/flashcard-n/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-n0.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">N班 中文字卡</div><div class="meta">20 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#7446dc;--d:#43239a" href="games/flashcard-en-n/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-en0.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">N班 英文字卡</div><div class="meta">20 張卡 · 打招呼、顏色、動物</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="en" style="--c:#7446dc;--d:#43239a" href="games/flashcard-en-n/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-en0.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">N班 英文字卡</div><div class="meta">20 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#e23f74;--d:#a01e4c" href="games/flashcard-k1/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-k1.webp?v=3d" alt="" width="960" height="720"></span>
-      <span class="info"><div><div class="name">K1 中文字卡</div><div class="meta">37 張卡 · 翻一翻，聽讀音</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="zh" style="--c:#e23f74;--d:#a01e4c" href="games/flashcard-k1/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-k1.webp?v=3d" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K1 中文字卡</div><div class="meta">37 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#ef7a1a;--d:#a34a00" href="games/flashcard-en-k1/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-en1.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">K1 英文字卡</div><div class="meta">40 張卡 · 數字、顏色、動物</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="en" style="--c:#ef7a1a;--d:#a34a00" href="games/flashcard-en-k1/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-en1.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K1 英文字卡</div><div class="meta">40 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#2c9a49;--d:#176a2e" href="games/flashcard-k2/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-k2.webp?v=3d" alt="" width="960" height="720"></span>
-      <span class="info"><div><div class="name">K2 中文字卡</div><div class="meta">34 張卡 · 翻一翻，聽讀音</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="zh" style="--c:#2c9a49;--d:#176a2e" href="games/flashcard-k2/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-k2.webp?v=3d" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K2 中文字卡</div><div class="meta">34 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#2477e0;--d:#104a9c" href="games/flashcard-en-k2/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-en2.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">K2 英文字卡</div><div class="meta">45 張卡 · 食物、衣服、形狀</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="en" style="--c:#2477e0;--d:#104a9c" href="games/flashcard-en-k2/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-en2.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K2 英文字卡</div><div class="meta">45 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#7a4be0;--d:#4a2796" href="games/flashcard-k3/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-k3.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">K3 中文字卡</div><div class="meta">50 張卡 · 翻一翻，聽讀音</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="zh" style="--c:#7a4be0;--d:#4a2796" href="games/flashcard-k3/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-k3.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K3 中文字卡</div><div class="meta">50 張卡</div></div></span>
     </a>
-    <a class="card big" style="--c:#0f9a87;--d:#065f53" href="games/flashcard-en-k3/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-en3.webp?v=1" alt="" width="960" height="720"><span class="tag">新字卡</span></span>
-      <span class="info"><div><div class="name">K3 英文字卡</div><div class="meta">50 張卡 · 英文字配短句</div></div><span class="playPill" aria-hidden="true"></span></span>
+    <a class="card" data-s="en" style="--c:#0f9a87;--d:#065f53" href="games/flashcard-en-k3/">
+      <span class="thumb"><img class="cover" src="assets/art/cover-en3.webp?v=1" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="info"><div><div class="name">K3 英文字卡</div><div class="meta">50 張卡</div></div></span>
     </a>
+    </div>
   </section>
 
-  <!-- 網站簡介 -->
-  <section class="panel" aria-label="網站簡介">
-    <h2>免費兒童學習遊戲，專為 3 至 6 歲小朋友而設</h2>
-    <p class="lead">smartkidsgame（小朋友遊戲樂園）係一個完全免費、唔使下載、唔使登記嘅兒童教育網站。</p>
-    <p>我哋相信小朋友喺「玩」之中學得最開心、記得最牢。所以我哋親自設計咗一系列原創嘅學習小遊戲，將認字、計數、學英文呢啲基礎能力，包裝成一場又一場有趣嘅小冒險。每個遊戲都用<strong>廣東話語音</strong>陪小朋友一齊玩，就算未識字嘅幼兒，都可以靠聽同睇圖去學習。</p>
-    <p>所有遊戲都係專為<strong>平板電腦（iPad）同觸控屏幕</strong>而設計，畫面大、按鈕大、文字少，小手指都按得到。家長可以放心俾小朋友自己探索，亦都鼓勵你哋一齊陪玩，效果會更好。</p>
-    <h3>每個遊戲學咩？</h3>
-    <ul>
-      <li><strong>識字小戰士</strong>：用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</li>
-      <li><strong>加減大冒險</strong>：孖寶兄弟式嘅橫向闖關遊戲，一邊跳跳跳一邊做個位數加減。答案唔會係負數，啱晒幼稚園小朋友初學計數。</li>
-      <li><strong>小小超市</strong>：扮去超市買嘢學加數！跟購物清單揀貨，嘟一嘟睇價錢，計出一共幾多蚊，再用港幣硬幣同紙幣畀錢。由 5 以內加到 20，仲有整十數加法。</li>
-      <li><strong>英文大擂台</strong>：格鬥遊戲風格嘅英文學習，功夫造型小女孩對戰怪獸。字庫涵蓋顏色、動物、數字、食物等 16 個主題共 78 個英文單字，每盤隨機出 4 關，二揀一答啱就出招。</li>
-      <li><strong>守城小英雄</strong>：怪獸嚟攻城喇！睇英文字揀啱圖案，生果動物士兵就會出閘迎擊。60 個英文單字，6 關城堡逐關升級，全英文語音。</li>
-      <li><strong>小火車排排坐</strong>：升小一面試常見嘅排序題！將圖卡由細到大、由少到多、由矮到高咁排上車，排啱火車就開去下一站。訓練觀察、比較同邏輯思維。</li>
-      <li><strong>N班 中文字卡</strong>：俾啱啱開始認字嘅小朋友：20 個筆畫少嘅字，例如一、大、口、日。小測驗係二揀一，特別簡單。</li>
-      <li><strong>N班 英文字卡</strong>：20 個最常聽到嘅英文字：hello、bye-bye、thank you、顏色、動物、one two three、mummy、daddy。小測驗都係二揀一。</li>
-      <li><strong>K1 中文字卡</strong>：簡單好玩嘅翻翻卡：見到圖，撳一撳或者撥一撥就反轉見到個字，仲有廣東話讀音。用 K1 中文字庫，37 張卡邊撳邊認字。</li>
-      <li><strong>K2 中文字卡</strong>：K2 程度嘅翻翻卡：動作、動物、食物、物件共 34 個常用字。見圖聽廣東話讀音，撥／撳反轉睇字，邊玩邊認。</li>
-      <li><strong>K3 中文字卡</strong>：K3（高班）程度嘅翻翻卡：顏色、左右前後、多少高矮等相反詞、天氣、地方、食物、動物，共 50 張。單字會配埋一個詞，例如「左 → 左邊」，開始學識用字砌詞。</li>
-      <li><strong>K1 英文字卡</strong>：40 張英文翻翻卡：數字 one 至 ten、顏色、身體、家人、動物。見圖聽英文讀音，反轉睇英文字。</li>
-      <li><strong>K2 英文字卡</strong>：45 張：食物、衣服、屋企物件、交通、大自然、形狀、動物同動作。</li>
-      <li><strong>K3 英文字卡</strong>：50 張，每個字配一句短句，例如「big → The dog is big.」，開始學讀簡單句子。包括相反詞、天氣、動作、地方、動物同食物。</li>
-    </ul>
-    <h3>我哋嘅特色</h3>
-    <ul>
-      <li><strong>原創角色同畫面</strong>：所有怪獸、小主角、場景都係我哋自己設計繪畫，畫風可愛唔嚇人。</li>
-      <li><strong>廣東話語音教學</strong>：每個字、每條題目都有真人感覺嘅粵語讀音，學發音同認字一齊嚟。</li>
-      <li><strong>內置護眼提醒</strong>：連續玩 10 分鐘就會提你抖一抖，幫小朋友養成良好用眼習慣。</li>
-      <li><strong>循序漸進</strong>：由淺入深，由簡單嘅字詞到加減運算，配合小朋友嘅成長。</li>
-      <li><strong>完全免費、無內購</strong>：唔會喺遊戲入面引導小朋友課金。</li>
-    </ul>
-  </section>
+  </main>
 
   <!-- ====== 廣告位 ====== -->
   <!--
@@ -238,9 +250,10 @@
   -->
   <!-- 有真廣告先放返：<section class="ad-zone"><div class="ad-label">廣告</div><div class="ad-slot"></div></section> -->
 
-  <!-- 家長專區 -->
-  <section class="panel" aria-label="家長專區">
-    <h2>家長專區 — 幼兒學習文章</h2>
+  <!-- 家長專區：文章行先，其他撳開先見 -->
+  <section class="parents" id="parents" aria-labelledby="hParents">
+    <h2 id="hParents">家長專區</h2>
+    <div class="panel">
     <p>除咗遊戲，我哋亦同家長分享一啲關於幼兒學習嘅心得同貼士。以下文章全部由我哋原創撰寫，希望幫到你陪小朋友成長。</p>
     <div class="arts">
       <a class="art" href="guides/hk-preschool/" style="grid-column:1/-1; background:#fff1cc;">
@@ -268,6 +281,44 @@
         <div class="s">用眼時間、距離、光線同休息，家長要留意嘅幾件事。</div>
       </a>
     </div>
+    </div>
+    <div class="panel">
+    <h2>免費兒童學習遊戲，專為 3 至 6 歲小朋友而設</h2>
+    <p class="lead">smartkidsgame（小朋友遊戲樂園）係一個完全免費、唔使下載、唔使登記嘅兒童教育網站。</p>
+    <p>我哋相信小朋友喺「玩」之中學得最開心、記得最牢。所以我哋親自設計咗一系列原創嘅學習小遊戲，將認字、計數、學英文呢啲基礎能力，包裝成一場又一場有趣嘅小冒險。每個遊戲都用<strong>廣東話語音</strong>陪小朋友一齊玩，就算未識字嘅幼兒，都可以靠聽同睇圖去學習。</p>
+    <p>所有遊戲都係專為<strong>平板電腦（iPad）同觸控屏幕</strong>而設計，畫面大、按鈕大、文字少，小手指都按得到。家長可以放心俾小朋友自己探索，亦都鼓勵你哋一齊陪玩，效果會更好。</p>
+    </div>
+    <details><summary>每個遊戲學咩？</summary><div class="panel">
+    <ul>
+      <li><strong>識字小戰士</strong>：用對戰冒險嘅方式認中文字。怪獸出題，揀啱個字就出招打敗佢，揀錯仲會有語音解釋個字點解，邊玩邊識字。</li>
+      <li><strong>加減大冒險</strong>：孖寶兄弟式嘅橫向闖關遊戲，一邊跳跳跳一邊做個位數加減。答案唔會係負數，啱晒幼稚園小朋友初學計數。</li>
+      <li><strong>小小超市</strong>：扮去超市買嘢學加數！跟購物清單揀貨，嘟一嘟睇價錢，計出一共幾多蚊，再用港幣硬幣同紙幣畀錢。由 5 以內加到 20，仲有整十數加法。</li>
+      <li><strong>英文大擂台</strong>：格鬥遊戲風格嘅英文學習，功夫造型小女孩對戰怪獸。字庫涵蓋顏色、動物、數字、食物等 16 個主題共 78 個英文單字，每盤隨機出 4 關，二揀一答啱就出招。</li>
+      <li><strong>守城小英雄</strong>：怪獸嚟攻城喇！睇英文字揀啱圖案，生果動物士兵就會出閘迎擊。60 個英文單字，6 關城堡逐關升級，全英文語音。</li>
+      <li><strong>小火車排排坐</strong>：升小一面試常見嘅排序題！將圖卡由細到大、由少到多、由矮到高咁排上車，排啱火車就開去下一站。訓練觀察、比較同邏輯思維。</li>
+    </ul>
+    </div></details>
+    <details><summary>每套字卡有咩？</summary><div class="panel">
+    <ul>
+      <li><strong>N班 中文字卡</strong>：俾啱啱開始認字嘅小朋友：20 個筆畫少嘅字，例如一、大、口、日。小測驗係二揀一，特別簡單。</li>
+      <li><strong>N班 英文字卡</strong>：20 個最常聽到嘅英文字：hello、bye-bye、thank you、顏色、動物、one two three、mummy、daddy。小測驗都係二揀一。</li>
+      <li><strong>K1 中文字卡</strong>：簡單好玩嘅翻翻卡：見到圖，撳一撳或者撥一撥就反轉見到個字，仲有廣東話讀音。用 K1 中文字庫，37 張卡邊撳邊認字。</li>
+      <li><strong>K2 中文字卡</strong>：K2 程度嘅翻翻卡：動作、動物、食物、物件共 34 個常用字。見圖聽廣東話讀音，撥／撳反轉睇字，邊玩邊認。</li>
+      <li><strong>K3 中文字卡</strong>：K3（高班）程度嘅翻翻卡：顏色、左右前後、多少高矮等相反詞、天氣、地方、食物、動物，共 50 張。單字會配埋一個詞，例如「左 → 左邊」，開始學識用字砌詞。</li>
+      <li><strong>K1 英文字卡</strong>：40 張英文翻翻卡：數字 one 至 ten、顏色、身體、家人、動物。見圖聽英文讀音，反轉睇英文字。</li>
+      <li><strong>K2 英文字卡</strong>：45 張：食物、衣服、屋企物件、交通、大自然、形狀、動物同動作。</li>
+      <li><strong>K3 英文字卡</strong>：50 張，每個字配一句短句，例如「big → The dog is big.」，開始學讀簡單句子。包括相反詞、天氣、動作、地方、動物同食物。</li>
+    </ul>
+    </div></details>
+    <details><summary>我哋嘅特色</summary><div class="panel">
+    <ul>
+      <li><strong>原創角色同畫面</strong>：所有怪獸、小主角、場景都係我哋自己設計繪畫，畫風可愛唔嚇人。</li>
+      <li><strong>廣東話語音教學</strong>：每個字、每條題目都有真人感覺嘅粵語讀音，學發音同認字一齊嚟。</li>
+      <li><strong>內置護眼提醒</strong>：連續玩 10 分鐘就會提你抖一抖，幫小朋友養成良好用眼習慣。</li>
+      <li><strong>循序漸進</strong>：由淺入深，由簡單嘅字詞到加減運算，配合小朋友嘅成長。</li>
+      <li><strong>完全免費、無內購</strong>：唔會喺遊戲入面引導小朋友課金。</li>
+    </ul>
+    </div></details>
   </section>
 
   <!-- 導覽 -->
@@ -284,6 +335,22 @@
   </footer>
 
 
+  <!-- 揀科目：淨係顯示嗰科嘅遊戲同字卡 -->
+  <script>
+  (function(){
+    var bar=document.getElementById('subj'), cards=[].slice.call(document.querySelectorAll('.card[data-s]')), blocks=['games','cards'].map(function(i){ return document.getElementById(i); });
+    bar.addEventListener('click', function(e){
+      var b=e.target.closest('button'); if(!b) return; var f=b.dataset.f;
+      [].forEach.call(bar.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      cards.forEach(function(c){ c.hidden = f!=='all' && c.dataset.s!==f; });
+      blocks.forEach(function(s){ s.hidden = !s.querySelector('.card:not([hidden])'); });
+      document.querySelector('.decks').classList.toggle('one', f!=='all');
+      if(window.KidFun) KidFun.say({all:'全部遊戲',zh:'中文',en:'英文',math:'數學'}[f],'zh');   // 未識字都知自己揀咗咩
+      if(bar.getBoundingClientRect().top<=1) blocks[0].scrollIntoView();                          // 已經捲咗落去就返到開頭
+    });
+  })();
+  </script>
+
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
   <script src="games/shared/kidfun.js?v=20261229a"></script>
   <script>
@@ -294,11 +361,11 @@
     var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/hero');
     var link={literacy:'literacy-warrior',math:'math-adventure',english:'english-fighter',castle:'castle-defense',train:'train-sort',shop:'supermarket'};
     function paint(){
-      b.textContent='📒 我的貼紙簿 '+K.owned().length+'/'+K.TOTAL;
+      b.innerHTML='<span>📒 貼紙簿</span><small>'+K.owned().length+'/'+K.TOTAL+'</small>';
       K.PAGES.forEach(function(p){
         var name=document.querySelector('.card[href="games/'+link[p.id]+'/"] .name'); if(!name) return;
         var s=name.parentNode.querySelector('.stkCount');
-        if(!s){ s=document.createElement('div'); s.className='stkCount'; name.insertAdjacentElement('afterend', s); }
+        if(!s){ s=document.createElement('div'); s.className='stkCount'; name.parentNode.appendChild(s); }
         s.textContent='貼紙 '+K.pageCount(p.id)+'/'+p.items.length;
       });
     }
