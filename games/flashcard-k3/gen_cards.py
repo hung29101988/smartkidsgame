@@ -1,54 +1,8 @@
 # K3 中文字卡 50 張圖：用網站自己嘅 3D 圖砌（唔使 MiniMax、唔使錢）。
 # 用法：python3 gen_cards.py [大圖資料夾]   → img/01.jpg … 50.jpg（768×1024，同字卡一樣 3:4，唔會被切）
 # 大圖資料夾 = words.py 出嘅高清 PNG（冇就用 assets/art/3d 嘅 webp）。次序要同 index.html 嘅 deck 一樣。
-import os, sys, math, random
-from PIL import Image, ImageDraw, ImageFilter, ImageChops
-HERE = os.path.dirname(os.path.abspath(__file__)); ART = os.path.join(HERE, "../../assets/art"); BIG = sys.argv[1] if len(sys.argv) > 1 else ""
-W, H = 768, 1024; OUT = os.path.join(HERE, "img"); os.makedirs(OUT, exist_ok=True)
-hexc = lambda h: tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
-
-def art(n):
-    for p in (os.path.join(BIG, n + ".png"), os.path.join(ART, "3d", n + ".webp"), os.path.join(ART, n + ".webp")):
-        if os.path.exists(p) and (BIG or not p.endswith(".png")):
-            a = Image.open(p).convert("RGBA"); return a.crop(a.split()[3].point(lambda v: 255 if v > 12 else 0).getbbox())
-    raise SystemExit("冇呢幅圖：" + n)
-
-class Card:
-    def __init__(s, c1="#ffffff", c2="#cfe8ff", ground=None):      # 中間光、四邊深；ground = 地面顏色
-        g = Image.radial_gradient("L").resize((W * 2, H * 2)).crop((W // 2, H // 2 - 60, W // 2 + W, H // 2 - 60 + H))
-        s.im = Image.composite(Image.new("RGB", (W, H), hexc(c2)), Image.new("RGB", (W, H), hexc(c1)), g.point(lambda v: min(255, int(v * 1.7)))).convert("RGBA")
-        if ground:
-            l = s.layer(); ImageDraw.Draw(l).ellipse((-260, 770, W + 260, 1500), fill=hexc(ground) + (255,)); s.im.alpha_composite(l)
-    layer = lambda s: Image.new("RGBA", (W, H))
-    def scene(s, back, floor=None, y=700, x=.5):                    # 網站遊戲場景：遠景＋地面
-        b = Image.open(f"{ART}/back-{back}.webp").convert("RGBA"); k = y / b.height; b = b.resize((int(b.width * k), y)); o = int((b.width - W) * x); s.im.paste(b.crop((o, 0, o + W, y)), (0, 0))
-        f = Image.open(f"{ART}/floor-{floor or back}.webp").convert("RGBA").resize((2000, H - y)); s.im.paste(f.crop((600, 0, 600 + W, H - y)), (0, y)); return s
-    def put(s, n, x, y, h=0, w=0, flip=0, rot=0, dim=0, shadow=1, a=None):   # x 中心、y 腳底
-        a = a or art(n); k = h / a.height if h else w / a.width; a = a.resize((max(1, int(a.width * k)), max(1, int(a.height * k))), Image.LANCZOS)
-        if flip: a = a.transpose(Image.FLIP_LEFT_RIGHT)
-        if rot: a = a.rotate(rot, Image.BICUBIC, expand=True)
-        if dim:                                                    # 唔係主角：變灰變淡
-            al = a.split()[3].point(lambda v: int(v * .42)); g = a.convert("L"); a = Image.merge("RGBA", (g, g, g, al))
-        if shadow:
-            l = s.layer(); r = a.width * .40; ImageDraw.Draw(l).ellipse((x - r, y - r * .13 - 4, x + r, y + r * .13 + 4), fill=(40, 30, 60, 40 if dim else 95)); s.im.alpha_composite(l.filter(ImageFilter.GaussianBlur(9)))
-        l = s.layer(); l.paste(a, (int(x - a.width / 2), int(y - a.height)), a); s.im.alpha_composite(l); return s
-    def shape(s, fn, blur=0):                                       # 4 倍大畫完再縮細 = 邊位順滑
-        l = Image.new("RGBA", (W * 3, H * 3)); fn(ImageDraw.Draw(l)); l = l.resize((W, H), Image.LANCZOS); s.im.alpha_composite(l.filter(ImageFilter.GaussianBlur(blur)) if blur else l); return s
-    def arrow(s, x, y, ang, L=230, col="#ff3d5e"):                  # 立體箭嘴；ang 0=右 90=下 180=左
-        def pts(k, dy=0):
-            t = L * .30; P = [(-L/2, -t*.42), (L*.12, -t*.42), (L*.12, -t), (L/2, 0), (L*.12, t), (L*.12, t*.42), (-L/2, t*.42)]; r = math.radians(ang)
-            return [((x + (px*math.cos(r) - py*math.sin(r)) * k) * 3, (y + dy + (px*math.sin(r) + py*math.cos(r)) * k) * 3) for px, py in P]
-        def rnd(d, p, c, w): d.polygon(p, fill=c); d.line(p + p[:2], fill=c, width=w * 3, joint="curve")
-        dk = tuple(int(v * .62) for v in hexc(col))
-        s.shape(lambda d: rnd(d, pts(1, 16), (30, 20, 60, 90), 40), 7)
-        return s.shape(lambda d: (rnd(d, pts(1, 9), dk + (255,), 38), rnd(d, pts(1), (255, 255, 255, 255), 38), rnd(d, pts(1), hexc(col) + (255,), 18)))
-    def glow(s, x, y, r, c=(255, 255, 255), a=200):
-        m = Image.new("L", (W, H)); ImageDraw.Draw(m).ellipse((x-r, y-r, x+r, y+r), fill=a); l = Image.new("RGBA", (W, H), c); l.putalpha(m.filter(ImageFilter.GaussianBlur(r * .28))); s.im.alpha_composite(l); return s
-    def lines(s, L, w=12, c=(255, 255, 255, 220)):                  # 圓頭線
-        def f(d):
-            for p in L:
-                q = [(a * 3, b * 3) for a, b in p]; d.line(q, fill=c, width=w * 3, joint="curve"); [d.ellipse((a - w*1.5, b - w*1.5, a + w*1.5, b + w*1.5), fill=c) for a, b in (q[0], q[-1])]
-        return s.shape(f)
+import os, sys, math, random; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/art/src")); sys.dont_write_bytecode = True
+from cardkit import *
 
 def color(ball, c1, c2, things):                                    # 顏色卡：大波＋兩樣同色嘅嘢
     k = Card(c1, c2); k.glow(384, 380, 300, a=170); k.put(ball, 384, 640, w=520)
@@ -63,9 +17,6 @@ def pencil(k, x, y, L, on=1):                                       # 橫放嘅�
         if on: R(x + 74, y, b, y + h * .28, c("#ffe06a")); R(x + 74, y + h * .74, b, y + h, c("#ee9a0a")); R(x + 50, y, x + 57, y + h, c("#93a2ba"))
         d.polygon([(b * 3, y * 3), ((x + L) * 3, (y + h / 2) * 3), (b * 3, (y + h) * 3)], fill=c("#ffe0b0")); d.polygon([((x + L - 28) * 3, (y + h / 2 - 19) * 3), ((x + L) * 3, (y + h / 2) * 3), ((x + L - 28) * 3, (y + h / 2 + 19) * 3)], fill=c("#ff3d5e"))
     return k.shape(f)
-def rain_dots(k, n, c, r, y1=H, seed=3):
-    random.seed(seed); P = [(random.uniform(20, W-20), random.uniform(20, y1), random.uniform(r*.6, r)) for _ in range(n)]
-    return k.shape(lambda d: [d.ellipse([v * 3 for v in (x-q, y-q, x+q, y+q)], fill=c) for x, y, q in P])
 
 def pencils(on):                                            # 長／短：兩枝都見到，主角先有顏色
     k = Card("#ffffff", "#b9e6ff"); pencil(k, 54, 280, 660, on == "long"); pencil(k, 54, 600, 300, on == "short"); return k
@@ -125,7 +76,4 @@ def make():
     for n, c, h in (("w-apple", "#ffc2bd", 640), ("w-banana", "#fff09a", 720), ("w-watermelon", "#bdf0b4", 500), ("w-milk", "#b5dcff", 700), ("w-cake", "#ffcfe4", 640)): k = Card("#ffffff", c); k.glow(384, 520, 310, a=170); yield k.put(n, 384, 860 if h > 550 else 780, h=h)
     for n, s, x in (("w-tiger", "forest", .3), ("w-lion", "desert", .2), ("w-elephant", "meadow", .6), ("w-monkey", "bamboo", .1), ("w-panda", "bamboo", .8)): yield Card().scene(s, floor="desert" if s == "desert" else "meadow", y=690, x=x).put(n, 384, 940, h=700 if n != "w-elephant" else 560)
 
-if __name__ == "__main__":
-    n = 0
-    for n, k in enumerate(make(), 1): k.im.convert("RGB").save(f"{OUT}/{n:02d}.jpg", quality=86, optimize=True, progressive=True)
-    print(n, "張")
+if __name__ == "__main__": save(make(), __file__)

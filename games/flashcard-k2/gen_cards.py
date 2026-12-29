@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ⚠️ 舊版（2026-12-28 起改用 gen_cards_3d.py 嘅 3D 圖）；行呢個會蓋咗新圖
 """
 K2 中文字卡 — MiniMax 批量生圖
 - API key 由本機檔案 .minimax_key 讀取（或環境變數 MINIMAX_API_KEY），唔會 print 出嚟。

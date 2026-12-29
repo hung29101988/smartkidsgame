@@ -1,5 +1,5 @@
 # 熊仔耳連帽外套女仔（3D）。用法：Blender -b -P girl.py -- 姿勢 裝備0-5 輸出.png 闊度 samples threads [icon]
-# 姿勢：idle atk hurt win jump cry sleep；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
+# 姿勢：idle atk hurt win jump cry sleep walk0-7 sit eat drink look listen sing have can hug（字卡用）；run0-7 = 跑步 8 格；back0-3 = 背面行路 4 格
 # 裝備 6 = 擂台裝（拳套、頭帶、腰帶），姿勢加 fidle fpunch fkick forb
 # 換裝衣櫃：裝備位寫 chef fire princess doctor pirate space hero wizard（姿勢 idle win）
 # 衣櫃名後面加 +（例如 chef+）= 著住嗰套衫打擂台：戴拳套、唔攞嘢（姿勢 fidle fpunch fkick forb hurt win）
@@ -21,9 +21,20 @@ P={ "idle":dict(yaw=24,lean=0,roll=3,L=(-.78,-.52,.92),R=(1.02,-.35,1.02) if g e
     "run": dict(yaw=60,lean=9,roll=0,mouth="smile",eye="dot",sd=(.25,-1.0,.85)),
     "cry": dict(yaw=10,lean=0,roll=-5,L=(-.50,-.92,1.46),R=(.80,-.50,.90),lf=(.04,0),rf=(-.04,0),mouth="ouch",eye="shut",z=0,sd=(.28,-.12,1)),
     "sleep":dict(yaw=0,lean=0,roll=6,L=(-.72,-.50,.90),R=(.72,-.50,.90),lf=(.03,0),rf=(-.03,0),mouth="smile",eye="shut",z=0,sd=(.28,-.12,1)),
+    # K2 字卡姿勢（手有嘢攞，見 PROP）
+    "walk": dict(yaw=58,lean=2,roll=0,mouth="smile",eye="dot",sd=(.25,-1.0,.85)),
+    "sit":  dict(yaw=22,lean=0,roll=2,L=(-.52,-.66,.86),R=(.52,-.66,.86),lf=(.62,-.12),rf=(.56,-.12),mouth="smile",eye="dot",z=.42),
+    "eat":  dict(yaw=14,lean=0,roll=2,L=(-.50,-.95,1.10),R=(.56,-1.12,1.46),lf=(.04,0),rf=(-.04,0),mouth="open",eye="dot",z=0),
+    "drink":dict(yaw=14,lean=0,roll=0,L=(-.32,-1.04,1.32),R=(.32,-1.04,1.32),lf=(.04,0),rf=(-.04,0),mouth="ouch",eye="happy",z=0),
+    "look": dict(yaw=10,lean=0,roll=0,L=(-.66,-1.22,1.98),R=(.66,-1.22,1.98),lf=(.04,0),rf=(-.04,0),mouth="smile",eye="dot",z=0),
+    "listen":dict(yaw=6,lean=0,roll=-7,L=(-.80,-.40,.92),R=(1.12,-.62,1.98),lf=(.04,0),rf=(-.04,0),mouth="smile",eye="happy",z=0),
+    "sing": dict(yaw=12,lean=0,roll=5,L=(-1.08,-.50,1.52),R=(.34,-1.16,1.40),lf=(.05,.05),rf=(-.04,0),mouth="open",eye="happy",z=.03),
+    "have": dict(yaw=12,lean=0,roll=2,L=(-.60,-.92,1.02),R=(.60,-.92,1.02),lf=(.04,0),rf=(-.04,0),mouth="open",eye="happy",z=0),
+    "can":  dict(yaw=8,lean=0,roll=3,L=(-.80,-.95,1.34),R=(.80,-.95,1.34),lf=(.05,0),rf=(-.04,0),mouth="open",eye="happy",z=0),
+    "hug":  dict(yaw=10,lean=0,roll=5,L=(-.42,-1.00,1.10),R=(.42,-1.00,1.10),lf=(.04,0),rf=(-.04,0),mouth="smile",eye="happy",z=0),
     "back":dict(yaw=180,lean=0,roll=0,mouth="smile",eye="dot",sd=(.3,-.1,1)) }[base]
-if base in("run","back"):   # 腳：着地向後掃，離地向前提；手腳相反
-    n_=8 if base=="run" else 4; ph=math.tau*FR_/n_; k=1 if base=="run" else .55
+if base in("run","back","walk"):   # 腳：着地向後掃，離地向前提；手腳相反
+    n_=4 if base=="back" else 8; ph=math.tau*FR_/n_; k=1 if base=="run" else .55
     def leg(t): c,s_=math.cos(t),math.sin(t); return (.56*k*c,.04+(.40*k*max(0,-s_))+.10*k*max(0,-c))
     def hand(t,sx,held): c=math.cos(t); a_=.35 if held else 1; return (sx*(.80 if not held else .84),(-.12 if held else -.08)-.55*k*c*a_,1.02+.16*k*abs(c)*a_)
     P.update(lf=leg(ph),rf=leg(ph+math.pi),L=hand(ph+math.pi,-1,GEAR>1),R=hand(ph,1,GEAR>0),z=.03+.09*k*abs(math.sin(ph)))
@@ -156,6 +167,29 @@ if KF:   # 頭帶、腰帶
     BR=Vector((hood.x*1.012,hood.y*1.02,hood.z*1.012)); pt=lambda i:Vector((math.sin(math.tau*i/32)*BR.x*.80,-math.cos(math.tau*i/32)*BR.y*.80+.05,BR.z*.62-math.cos(math.tau*i/32)*.02))
     v=[pt(i)*q+Vector((0,0,dz)) for q,dz in ((1.0,-.10),(1.045,-.09),(1.0,.10),(.93,.115)) for i in range(32)]; tohead(mesh("hb",v,[(j*32+i,j*32+(i+1)%32,(j+1)*32+(i+1)%32,(j+1)*32+i) for j in range(3) for i in range(32)],RED,1)); tohead(ball(pt(0)*1.04,(.10,.03,.10),SOLE)); tohead(ball(pt(0)*1.055,(.055,.03,.055),GOLD))
     [tohead(tube([pt(16)*1.03,pt(16)+Vector((a_,.25,-.12)),pt(16)+Vector((a_*2,.55,-.05+b_))],.055,RED,rads=[.8,1.1,.7])) for a_,b_ in ((-.1,-.3),(-.22,.05))]
+# 字卡道具
+if base=="sit": W_=mat("wd","#e8913a",rough=.4); tube([(0,.16,-.42),(0,.16,.26)],.56,W_,rads=[1.1,1]); ball((0,.12,.34),(.74,.66,.14),RED); tube([(math.cos(i/24*math.tau)*.60,.16+math.sin(i/24*math.tau)*.60,-.08) for i in range(24)],.05,GOLD,True)
+if base=="eat":
+    tube([(.62,-1.20,1.44),(.36,-1.22,1.62),(.16,-1.16,1.74)],.035,STEEL); ball((.10,-1.14,1.77),(.13,.09,.07),STEEL); ball((.10,-1.15,1.81),(.10,.07,.06),SOLE)
+    n,k=48,10; v=[(math.cos(i/n*math.tau)*r_-.10,math.sin(i/n*math.tau)*r_*.9-1.10,z_) for r_,z_ in [(.24+.26*math.sin(j/k*math.pi/2),.72+.40*j/k) for j in range(k+1)] for i in range(n)]
+    mesh("bowl",v,[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(k) for i in range(n)],RED).modifiers.new("t","SOLIDIFY").thickness=.04
+    import random; random.seed(2); ball((-.10,-1.10,1.10),(.45,.40,.16),SOLE); [ball((-.10+math.cos(a_)*q_*.42,-1.10+math.sin(a_)*q_*.36,1.16+.10*(1-q_*q_)),(.055,.05,.04),SOLE,seg=12) for a_,q_ in [(random.uniform(0,6.28),random.uniform(0,1)**.5) for _ in range(90)]]
+if base=="drink": CP=mat("cp","#35b8dc",rough=.25,coat=.6); tube([(0,-1.20,1.02),(0,-1.17,1.50)],.215,CP,rads=[.85,1.1]); tube([(0,-1.18,1.40),(.0,-1.12,1.62),(0,-1.04,1.76)],.032,RED); ball((0,-1.17,1.51),(.225,.215,.03),SOLE)
+if base=="look":
+    BK=mat("bk","#2c3350",rough=.3,coat=.5); LN=mat("ln","#7fd0ff",rough=.05,coat=1,emit=.15)
+    for sx in (-1,1): tube([(sx*.34,-.92,2.04),(sx*.34,-1.42,2.04)],.23,BK,rads=[.8,1.1]); tube([(sx*.34,-1.40,2.04),(sx*.34,-1.46,2.04)],.262,GOLD); ball((sx*.34,-1.46,2.04),(.215,.05,.215),LN); ball((sx*.34-.07,-1.52,2.12),(.05,.015,.04),SHINE,seg=16)
+    tube([(-.2,-1.12,2.06),(.2,-1.12,2.06)],.09,BK)
+if base=="sing": tube([(.36,-1.22,1.20),(.26,-1.20,1.60)],.062,mat("bk","#2c3350",rough=.3)); ball((.23,-1.20,1.70),(.14,.14,.15),STEEL); tube([(.34,-1.21,1.59),(.18,-1.19,1.61)],.05,GOLD)
+if base=="have":
+    x0,z0,q_=0,1.02,.42; v=[(a*q_,-1.02+b*.36,z0+c*.38) for c in(-1,1) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]; o=mesh("gift",v,[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],PINK)
+    [setattr(p,"use_smooth",False) for p in o.data.polygons]; b=o.modifiers.new("b","BEVEL"); b.width=.05; b.segments=4
+    tube([(0,-1.39,.62),(0,-1.40,1.41),(0,-1.0,1.42)],.055,GOLD); [tube([(0,-1.10,1.42),(s_*.24,-1.12,1.64),(s_*.36,-1.12,1.50),(0,-1.10,1.42)],.05,GOLD) for s_ in(-1,1)]; ball((0,-1.12,1.44),(.09,.08,.08),GOLD)
+if base=="can":
+    for k in "LR": h=Vector(P[k]); tube([h+Vector((0,-.04,.05)),h+Vector((0,-.06,.33))],.075,SKIN); ball(h+Vector((0,-.06,.33)),(.078,)*3,SKIN,seg=24); [tube([h+Vector((-.09,-.13,z_)),h+Vector((.09,-.13,z_))],.045,SKIN) for z_ in (.05,-.02,-.09)]
+if base=="hug":
+    HM=mat("hm","#ff3f62",rough=.2,coat=.8); n=64; g_=lambda t:(16*math.sin(t)**3/17,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/17); v=[(0,-1.34,1.12),(0,-.86,1.12)]
+    for r_,y_ in ((.45,-1.31),(.8,-1.22),(1,-1.08),(.8,-.92)): v+=[(g_(i/n*math.tau)[0]*.52*r_,y_,1.12+g_(i/n*math.tau)[1]*.52*r_) for i in range(n)]
+    mesh("hrt",v,[(0,2+(i+1)%n,2+i) for i in range(n)]+[(2+j*n+i,2+j*n+(i+1)%n,2+(j+1)*n+(i+1)%n,2+(j+1)*n+i) for j in range(3) for i in range(n)]+[(1,2+3*n+i,2+3*n+(i+1)%n) for i in range(n)],HM,1)
 NEW={}; mark=lambda: set(bpy.data.objects)
 m0=mark()
 if GEAR>=1:

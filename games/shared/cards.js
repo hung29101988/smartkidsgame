@@ -1,8 +1,8 @@
-/* 中文字卡（K1–K3 共用）。頁面先寫 window.CARDS={title, tall（圖係 3:4 直度就寫 1）, deck:[{c:"字",e:"emoji",w:"詞"}…]}（w 可以唔寫；有就喺字下面寫埋個詞，讀「左，左邊嘅左」），圖喺嗰頁嘅 img/01.jpg…
+/* 中文字卡（K1–K3 共用）。頁面先寫 window.CARDS={title, tall（圖係 3:4 直度就寫 1）, v（換咗圖就加 1，唔會見到舊圖）, deck:[{c:"字",e:"emoji",w:"詞"}…]}（w 可以唔寫；有就喺字下面寫埋個詞，讀「左，左邊嘅左」），圖喺嗰頁嘅 img/01.jpg…
    睇圖 → 揭字 → 下一張；每 5 張有個小測驗（聽音、認字、揀圖），做完兩個測驗有一張貼紙。玩 10 分鐘抖 10 分鐘，同其他遊戲共用計時。要先載入 kidfun.js */
 (()=>{
 "use strict";
-const { title, tall, deck:DECK } = window.CARDS, SET=5, $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const { title, tall, v=1, deck:DECK } = window.CARDS, SET=5, $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const css=document.createElement("style"); css.textContent=`
 *{ margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 html,body{ height:100%; overflow:hidden; } body{ font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#aee7ff; }
@@ -65,7 +65,7 @@ let land=-1; KidFun.preload(LAND.flatMap(l=>["back-"+l[0],"floor-"+l[0]])); KidF
 function scenery(){ const n=Math.floor(idx/10)%LAND.length; if(n===land) return; land=n; KidFun.backdrop($("fc"),LAND[n][0],62); KidFun.scene($("fc"),$("fcTop"),LAND[n][1]); }
 
 const nameOf=d=>d.w?`${d.c}，${d.w}嘅${d.c}`:d.c;   // 單字容易聽錯（長、開…），讀埋個詞就清楚
-const src=i=>"img/"+String(i+1).padStart(2,"0")+".jpg", done=new Set(), card=$("fcCard");
+const src=i=>"img/"+String(i+1).padStart(2,"0")+".jpg?v="+v, done=new Set(), card=$("fcCard");
 let idx=0, tok=0, busy=false;
 DECK.forEach((_,i)=>{ new Image().src=src(i); });
 const flipped=()=>card.classList.contains("flip"), setOf=i=>Math.floor(i/SET);
