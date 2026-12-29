@@ -1,5 +1,5 @@
-# 英文字卡 K1–K3 嘅新圖（其餘借用中文字卡嘅圖，見各頁 deck 嘅 p）。用法：python3 gen_cards_en.py [大圖資料夾]
-# 出去 games/flashcard-en-k1|k2|k3/img/<名>.jpg（768×1024）；大圖 = words.py 出嘅高清 PNG
+# 英文字卡 N班、K1–K3 嘅新圖（其餘借用中文字卡嘅圖，見各頁 deck 嘅 p）。用法：python3 gen_cards_en.py [大圖資料夾]
+# 出去 games/flashcard-en-n|k1|k2|k3/img/<名>.jpg（768×1024）；大圖 = words.py 出嘅高清 PNG
 import os, sys, math, random; sys.dont_write_bytecode = True
 from cardkit import *
 
@@ -18,6 +18,13 @@ def shape(P, c, bg, fy, rad=34):                                   # 形狀：�
 snow = lambda k, n=70: rain_dots(k, n, (255, 255, 255, 235), 9)
 
 def make():
+    # ---- N班（0）；rabbit 同 K1 一樣 ----
+    def hearts(k, P): g = lambda t: (16 * math.sin(t) ** 3 / 17, -(13 * math.cos(t) - 5 * math.cos(2*t) - 2 * math.cos(3*t) - math.cos(4*t)) / 17); return k.shape(lambda d: [d.polygon([((x + g(i / 60 * math.tau)[0] * s) * 3, (y + g(i / 60 * math.tau)[1] * s) * 3) for i in range(60)], fill=(255, 63, 98, 255)) for x, y, s in P])
+    k = Card().scene("meadow", y=660, x=.3); k.put("w-sister", 222, 920, h=470, flip=1); yield 0, "hello", k.put("w-brother", 552, 920, h=470)
+    k = Card().scene("meadow", y=560, x=.6); k.shape(lambda d: (d.rectangle([0, 600 * 3, W * 3, 740 * 3], fill=(92, 98, 118, 255)), [d.rectangle([v * 3 for v in (x, 706, x + 70, 717)], fill=(255, 255, 255, 255)) for x in range(-20, 800, 140)])); k.put("w-bus", 560, 685, w=370); k.lines([[(250, 520), (340, 520)], [(220, 580), (330, 580)], [(260, 640), (340, 640)]], 14); yield 0, "bye", k.put("w-mother", 235, 1000, h=520)
+    k = Card("#ffffff", "#ffd3e2", "#ffb3cc"); hearts(k, ((384, 120, 74), (240, 190, 38), (530, 190, 38))); k.put("w-mother", 205, 880, h=560); yield 0, "thanks", k.put("of-0-have", 566, 960, h=480)
+    k = Card("#ffffff", "#ffc9c4", "#ffaaa2"); k.put("of-0-hurt", 384, 960, h=690); yield 0, "no", k.lines([[(320, 60), (448, 188)], [(448, 60), (320, 188)]], 40, (232, 50, 60, 255))
+    yield 0, "rabbit", animal("w-rabbit", "meadow", .45, 760)
     # ---- K1 ----
     yield 1, "nose", plain("w-nose", "#ffd9b0", h=640, y=830)
     k = Card().scene("meadow", y=640, x=.2); k.put("w-father", 235, 800, h=470); k.put("w-mother", 535, 800, h=460); k.put("w-brother", 150, 985, h=340); k.put("w-sister", 620, 985, h=340); yield 1, "family", k.put("of-0-win", 384, 995, h=350)
@@ -54,5 +61,5 @@ def make():
 
 if __name__ == "__main__":
     n = 0
-    for lv, name, k in make(): n += 1; k.im.convert("RGB").save(os.path.join(ART, f"../../games/flashcard-en-k{lv}/img/{name}.jpg"), quality=86, optimize=True, progressive=True)
+    for lv, name, k in make(): n += 1; k.im.convert("RGB").save(os.path.join(ART, f"../../games/flashcard-en-{"k%d" % lv if lv else "n"}/img/{name}.jpg"), quality=86, optimize=True, progressive=True)
     print(n, "張")
