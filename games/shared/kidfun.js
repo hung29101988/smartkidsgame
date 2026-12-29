@@ -476,6 +476,7 @@ function scene(box, before, items, o){
 /* ================= 貼紙簿 ================= */
 const PAGES = [
   { id:"literacy", zh:"識字小戰士", items:[["🦊","狐狸","fox"],["🐼","熊貓","panda"],["🐨","樹熊","koala"],["🦁","獅子","lion"],["🦒","長頸鹿","giraffe"],["🦓","斑馬","zebra"],["🐘","大笨象","elephant"],["🦄","獨角獸","unicorn"]] },
+  { id:"write", zh:"寫字魔法師", items:[["🪄","魔法棒","magic wand"],["🖍️","蠟筆","crayon"],["📖","魔法書","spell book"],["🖌️","毛筆","brush"],["📏","間尺","ruler"],["🧽","擦膠","eraser"],["🖋️","墨水","ink"],["🎒","書包","school bag"]] },
   { id:"math", zh:"加減大冒險", items:[["👑","皇冠","crown"],["💎","鑽石","diamond"],["🏅","獎牌","medal"],["🔮","水晶球","crystal ball"],["🎈","氣球","balloon"],["🌟","星星","star"],["🏰","城堡","castle"],["🐲","小龍","dragon"]] },
   { id:"english", zh:"英文大擂台", items:[["🥊","拳套","boxing glove"],["⚽","足球","football"],["🏀","籃球","basketball"],["🎸","結他","guitar"],["🥁","鼓","drum"],["🎺","喇叭","trumpet"],["🎨","顏料","paint"],["🏆","獎盃","trophy"]] },
   { id:"castle", zh:"守城小英雄", items:[["🐙","八爪魚","octopus"],["🐳","鯨魚","whale"],["🐬","海豚","dolphin"],["🦀","螃蟹","crab"],["🐠","熱帶魚","fish"],["🐢","海龜","turtle"],["🦕","長頸龍","dinosaur"],["🦖","暴龍","T rex"]] },

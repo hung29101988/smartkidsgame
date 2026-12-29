@@ -75,7 +75,7 @@
 <div id="winScreen" class="screen"><div id="learned"></div><button class="endBtn" id="againBtn" aria-label="返去揀關">↺</button></div>
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20261229b"></script>
+<script src="../shared/kidfun.js?v=20261229c"></script>
 <script src="words.js?v=1"></script>
 <script>
 "use strict";
@@ -169,7 +169,7 @@ function burst(b){ const c=$("board").getBoundingClientRect(), x=c.left+c.width/
   e.animate([{transform:"translate(-50%,-50%) scale(.2)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.1) rotate(${Math.random()*200-100}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) scale(.8)`,opacity:0}],{duration:1500+Math.random()*700,easing:"ease-out"}).onfinish=()=>e.remove(); } }
 async function finish(r){
   if(lv<LEVELS.length-1) KidFun.reach("write",lv+1); map.draw();
-  await KidFun.award("literacy"); while(resting()) await wait(400); if(r!==run) return;
+  await KidFun.award("write"); while(resting()) await wait(400); if(r!==run) return;
   $("learned").innerHTML=WORDS.map((w,i)=>`<button data-i="${i}"><img src="${w.img}" alt="">${w.c}</button>`).join("");
   KidFun.endSkin($("winScreen"),{ img:"3d/of-wizard-win", title:lv<LEVELS.length-1?"寫得好靚！":"寫字魔法師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！你識寫五個字喇！");
 }

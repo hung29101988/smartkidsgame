@@ -65,7 +65,7 @@ function drawTray(){
 }
 const boxOf=k=>box.querySelector(`[data-k="${k}"]`);
 const P=a=>new Set(a.split(" ").map(x=>"p-"+x)), BIG=P("castle ferris-wheel elephant giraffe whale dinosaur t-rex dragon rocket"),
-  FLY=P("rocket helicopter flying-saucer balloon dragon"), DRIVE=new Set([...P("fire-engine police-car tractor sailing-boat"),"car"]), SPIN=new Set([...P("ferris-wheel basketball football star medal crystal-ball diamond"),"football"]), TUNE={"p-guitar":[330,392,494,659],"p-drum":[110,110,165,110],"p-trumpet":[523,659,784,1047]};
+  FLY=P("rocket helicopter flying-saucer balloon dragon"), DRIVE=new Set([...P("fire-engine police-car tractor sailing-boat"),"car"]), SPIN=new Set([...P("ferris-wheel basketball football star medal crystal-ball diamond magic-wand"),"football"]), TUNE={"p-guitar":[330,392,494,659],"p-drum":[110,110,165,110],"p-trumpet":[523,659,784,1047]};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function hopItem(k,tap){   // 擺低 = 彈一彈；撳 = 每樣有自己嘅把戲（飛、開車、轉、奏樂）
   const b=boxOf(k); if(!b) return; const i=b.firstElementChild; i.getAnimations().forEach(a=>a.cancel());
