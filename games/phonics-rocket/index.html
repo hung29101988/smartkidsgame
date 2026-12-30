@@ -36,6 +36,9 @@
   #ans button.no { animation:shake .4s; opacity:.45; } @keyframes shake { 25%{ transform:translateX(-1.4vmin); } 75%{ transform:translateX(1.4vmin); } } #ans button.yes { animation:yes .7s ease-in-out; border-color:#ffe14a; } @keyframes yes { 40%{ transform:scale(1.22); } } #ans button.used { visibility:hidden; } #ans button.glow { animation:glow .6s ease-in-out infinite alternate; } @keyframes glow { to{ box-shadow:0 0 0 1.4vmin rgba(255,225,74,.85),0 1.2vmin 0 rgba(10,10,50,.45); } }
   #track { position:relative; justify-self:center; width:min(15vmin,11vw); height:100%; } #track::before { content:""; position:absolute; left:50%; top:9vmin; bottom:5vmin; width:1.4vmin; margin-left:-.7vmin; border-radius:1vmin; background:repeating-linear-gradient(rgba(255,255,255,.75) 0 2vmin,transparent 2vmin 4vmin); }
   #moon { position:absolute; top:-3vmin; left:50%; width:17vmin; margin-left:-8.5vmin; } #ship { position:absolute; left:50%; width:15vmin; margin-left:-7.5vmin; bottom:0; transition:bottom .9s cubic-bezier(.45,0,.3,1.2); } #ship img { width:100%; display:block; transform:rotate(-6deg); } #ship.go img { animation:wob .3s linear 3; } @keyframes wob { 50%{ transform:rotate(4deg) scale(1.08,1.12); } }
+  #ans button.two { font-size:min(13.6vh,8.4vw); } #ans.four button.two { font-size:min(11.6vh,6.8vw); } #slots i.two { font-size:min(10.6vh,8.1vw); }
+  @media (max-aspect-ratio:1/1) { #ans button.two { font-size:min(12vw,9.2vh); } #ans.four button.two { font-size:min(14vw,7vh); } #slots i.two { font-size:10.5vw; } #startScreen .kfMap { flex-wrap:wrap; width:min(76vw,64vmin); min-width:236px; border-radius:7vmin; row-gap:2.4vmin; } #startScreen .kfMap::before { display:none; } }
+  @media (min-aspect-ratio:5/8) and (max-aspect-ratio:1/1), (max-aspect-ratio:1/1) and (max-height:600px) { #mid #ans.four { max-width:none; flex-wrap:nowrap; } #mid #ans.four button { flex:none; width:14.4vw; height:14.4vw; font-size:10vw; } #mid #ans.four button.two { font-size:7.5vw; } }   /* iPad 直向：四粒一行，唔好撞到女仔 */
   .puff { position:fixed; z-index:20; border-radius:50%; background:#fff; pointer-events:none; }
   @media (max-aspect-ratio:1/1) {
     #game { grid-template-columns:minmax(0,1fr) 19vw; grid-template-rows:minmax(0,1fr) auto; } #mid { grid-area:1/1; } #track { grid-area:1/2/3/3; width:16vw; } #me { grid-area:2/1; width:min(40vw,21vh); }
@@ -77,7 +80,9 @@ const mix=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rand(i+1); [a
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= 字母、例字、關卡 ================= */
-const EX={ s:"sun",a:"ant",t:"tiger",p:"pig",i:"ink",n:"nose",m:"moon",d:"dog",g:"gift",o:"octopus",c:"cat",k:"kite",e:"egg",u:"umbrella",r:"rabbit",h:"hat",b:"ball",f:"fish",l:"lion",j:"juice",v:"volcano",w:"water",x:"fox",y:"yellow",z:"zebra" };
+const EX={ s:"sun",a:"ant",t:"tiger",p:"pig",i:"ink",n:"nose",m:"moon",d:"dog",g:"gift",o:"octopus",c:"cat",k:"kite",e:"egg",u:"umbrella",r:"rabbit",h:"hat",b:"ball",f:"fish",l:"lion",j:"juice",v:"volcano",w:"water",x:"fox",y:"yellow",z:"zebra",sh:"ship",ch:"chick",th:"thumb",qu:"queen" };
+const EX2={ sh:"sheep",ch:"chair",th:"thunder" };   // 「開頭係咩聲」用第二個字
+const PAIR=["sh","ch","th","qu"], seg=w=>w.match(/sh|ch|th|qu|./g);   // 兩個字母一個聲，當一粒掣
 const PIC={ umbrella:"w-rain-umbrella",ball:"w-football",volcano:"prop-volcano",bat:"prop-bat" };
 const src=w=>{ const n=PIC[w]||"w-"+w; return `/assets/art/3d/${n}.webp?v=${n[0]==="p"?1:2}`; };
 // find = 聽聲搵字母；first = 睇圖搵開頭個聲；blend = 三個聲拼埋，揀圖；spell = 自己砌個字
@@ -88,9 +93,11 @@ const LEVELS=[
   { icon:"w-zebra",  find:"kjvwyzx" },
   { icon:"w-cat",    blend:["cat","pig","sun","bed","fox","bus"] },
   { icon:"w-cup",    spell:["hat","dog","cup","red","bat","pig"] },
+  { icon:"w-chick",  find:"shchthqu" },
+  { icon:"w-ship",   mix:["ship","shop","fish","chip","bath","moth","quiz"] },   // 頭 3 題拼、之後 4 題砌
 ];
 // 聲音太似，唔好一齊做選擇
-const NEAR=["ck","kx","cx","ei","ae","ou","au","ao","mn","fv","gj","sz","sx","xz","td","bp","iy","uw"], near=(a,b)=>NEAR.includes(a+b)||NEAR.includes(b+a);
+const NEAR=["ck","kx","cx","ei","ae","ou","au","ao","mn","fv","gj","sz","sx","xz","td","bp","iy","uw","shch","ths","thf","thv","shs","chj","cht","chc","quw","quk","quc"], near=(a,b)=>NEAR.includes(a+b)||NEAR.includes(b+a);
 
 /* ================= 錄音 =================
    a/ph-字母 = 字母嘅聲（唔係字母名）、a/w-字、a/q-說話。全部用自己嘅 Qwen3-TTS 錄，ph 由真字剪出嚟 */
@@ -105,33 +112,37 @@ async function one(n,my){
 async function play(...a){ hush(); const my=token; if(resting()) return false; $("card").classList.add("say"); let ok=true; for(const x of a){ if(typeof x==="number"){ await wait(x); ok=my===token; } else ok=await one(x,my); if(!ok) return false; } $("card").classList.remove("say"); return true; }
 
 /* ================= 狀態 ================= */
-let run=0, lv=0, qs=[], qi=0, busy=true, miss=0, got="", hintT=0;
+let run=0, lv=0, qs=[], qi=0, busy=true, miss=0, got=0, hintT=0;
 const Q=()=>qs[qi], showScreen=id=>{ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); };
 const girl=p=>document.querySelectorAll("#me img").forEach(i=>i.classList.toggle("on",i.dataset.p===p));
 const EAR='<span class="ear"><svg viewBox="0 0 48 48"><path d="M6 18v12h8l12 10V8L14 18z" fill="#fff"/><path d="M32 16q6 8 0 16M37 10q11 14 0 28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>';
-const mark=(w,l)=>{ const i=w.indexOf(l); return w.slice(0,i)+"<b>"+l+"</b>"+w.slice(i+1); };
+const mark=(w,l)=>{ const i=w.indexOf(l); return w.slice(0,i)+"<b>"+l+"</b>"+w.slice(i+l.length); };
 function build(){
   const L=LEVELS[lv]; if(L.blend) return mix(L.blend).map(w=>({t:"blend",w})); if(L.spell) return mix(L.spell).map(w=>({t:"spell",w}));
-  const f=mix([...L.find]); return [...f.map(l=>({t:"find",l,w:EX[l]})),...mix(f.filter(l=>l!=="x")).slice(0,2).map(l=>({t:"first",l,w:EX[l]}))];
+  if(L.mix) return mix(L.mix).map((w,i)=>({t:i<3?"blend":"spell",w}));
+  const f=mix(seg(L.find)); if(lv===6) return [...f.map(l=>({t:"find",l,w:EX[l]})),...mix(f).map(l=>({t:"first",l,w:EX2[l]||EX[l]}))];
+  return [...f.map(l=>({t:"find",l,w:EX[l]})),...mix(f.filter(l=>l!=="x")).slice(0,2).map(l=>({t:"first",l,w:EX[l]}))];
 }
 function letters(l,n,skip){   // 揀 n 個唔似嘅字母陪跑，優先用今關同之前學過嘅
-  const known=[...new Set(LEVELS.slice(0,lv+1).map(x=>x.find||"").join(""))], out=[]; for(const x of mix(known)) if(out.length<n&&x!==l&&!(skip||"").includes(x)&&!near(x,l)&&!out.some(o=>near(o,x))) out.push(x); return out; }
+  const known=lv>5?PAIR:[...new Set(LEVELS.slice(0,lv+1).map(x=>x.find||"").join(""))], out=[]; for(const x of mix(known)) if(out.length<n&&x!==l&&!(skip||"").includes(x)&&!near(x,l)&&!out.some(o=>near(o,x))) out.push(x); return out; }
+function others(w){   // 拼聲嘅另外兩幅圖：開頭個聲要唔同，亦唔好太似
+  const a=seg(w)[0], out=[]; for(const x of mix(LEVELS[lv].mix||LEVELS[4].blend.concat("hat","dog","cup"))){ const b=seg(x)[0]; if(out.length<2&&x!==w&&b!==a&&!near(a,b)&&!out.some(o=>seg(o)[0]===b)) out.push(x); } return out; }
 function fly(){ const t=$("track").clientHeight, s=$("ship"), top=t-s.offsetHeight*1.15-s.offsetWidth*.55; s.style.bottom=Math.max(0,top*qi/qs.length)+"px"; }
 function puffs(){ if(calm) return; const b=$("ship").getBoundingClientRect(); for(let i=0;i<9;i++){ const e=document.createElement("div"), z=8+rand(16); e.className="puff"; e.style.cssText=`width:${z}px;height:${z}px;left:${b.left+b.width/2-z/2}px;top:${b.bottom-z}px;background:${["#fff","#ffe07a","#ffb04a"][i%3]}`; document.body.append(e); e.animate([{transform:"none",opacity:.95},{transform:`translate(${(Math.random()-.5)*90}px,${40+rand(70)}px) scale(1.8)`,opacity:0}],{duration:700+rand(500),easing:"ease-out"}).onfinish=()=>e.remove(); } }
 
 /* ================= 出題 ================= */
 function show(){
-  const q=Q(); busy=true; miss=0; got=""; girl("idle"); $("card").classList.remove("pop"); $("ans").className=""; $("slots").innerHTML=""; $("ans").innerHTML="";
-  const tile=l=>`<button data-v="${l}" aria-label="${l}">${l}</button>`, pic=w=>`<button data-v="${w}" aria-label="picture"><img src="${src(w)}" alt="" draggable="false"></button>`;
+  const q=Q(); busy=true; miss=0; got=0; girl("idle"); $("card").classList.remove("pop"); $("ans").className=""; $("slots").innerHTML=""; $("ans").innerHTML="";
+  const tile=l=>`<button data-v="${l}" aria-label="${l}"${l[1]?` class="two"`:""}>${l}</button>`, pic=w=>`<button data-v="${w}" aria-label="picture"><img src="${src(w)}" alt="" draggable="false"></button>`;
   if(q.t==="find"){ $("card").innerHTML=EAR; $("ans").innerHTML=mix([q.l,...letters(q.l,2)]).map(tile).join(""); }
   else if(q.t==="first"){ $("card").innerHTML=`<img class="pic" src="${src(q.w)}" alt="">`; $("ans").innerHTML=mix([q.l,...letters(q.l,2)]).map(tile).join(""); }
-  else if(q.t==="blend"){ $("card").innerHTML=EAR; $("slots").innerHTML=[...q.w].map(l=>`<i>${l}</i>`).join(""); $("ans").className="pics"; $("ans").innerHTML=mix([q.w,...mix(LEVELS[4].blend.concat("hat","dog","cup").filter(w=>w!==q.w&&w[0]!==q.w[0])).slice(0,2)]).map(pic).join(""); }
-  else { $("card").innerHTML=`<img class="pic" src="${src(q.w)}" alt="">`; $("slots").innerHTML=[...q.w].map(()=>"<i></i>").join(""); $("ans").className="four"; $("ans").innerHTML=mix([...q.w,...letters(q.w[0],1,q.w)]).map(tile).join(""); }
+  else if(q.t==="blend"){ $("card").innerHTML=EAR; $("slots").innerHTML=seg(q.w).map(l=>`<i${l[1]?` class="two"`:""}>${l}</i>`).join(""); $("ans").className="pics"; $("ans").innerHTML=mix([q.w,...others(q.w)]).map(pic).join(""); }
+  else { $("card").innerHTML=`<img class="pic" src="${src(q.w)}" alt="">`; $("slots").innerHTML=seg(q.w).map(()=>"<i></i>").join(""); $("ans").className="four"; $("ans").innerHTML=mix([...seg(q.w),...letters(seg(q.w).find(l=>l[1])||q.w[0],1,q.w)]).map(tile).join(""); }
   busy=false; ask(true);
 }
 async function sounds(w,gap){   // 逐個聲讀，讀到邊個就亮邊個
-  hush(); const my=token, s=[...$("slots").children]; $("card").classList.add("say");
-  for(let i=0;i<w.length;i++){ s.forEach((e,j)=>e.classList.toggle("lit",i===j)); if(!await one("ph-"+w[i],my)){ s.forEach(e=>e.classList.remove("lit")); return false; } await wait(gap); if(my!==token){ s.forEach(e=>e.classList.remove("lit")); return false; } }
+  hush(); const my=token, s=[...$("slots").children], p=seg(w); $("card").classList.add("say");
+  for(let i=0;i<p.length;i++){ s.forEach((e,j)=>e.classList.toggle("lit",i===j)); if(!await one("ph-"+p[i],my)){ s.forEach(e=>e.classList.remove("lit")); return false; } await wait(gap); if(my!==token){ s.forEach(e=>e.classList.remove("lit")); return false; } }
   s.forEach(e=>e.classList.remove("lit")); $("card").classList.remove("say"); return true;
 }
 async function ask(first){
@@ -142,7 +153,7 @@ async function ask(first){
   if(first&&qi<2){ if(!await play("w-"+q.w,250,"q-spell",250)) return; } return play("w-"+q.w,300,"w-"+q.w);
 }
 function nudge(){ clearTimeout(hintT); hintT=setTimeout(()=>{ if(!busy&&!resting()&&$("gameScreen").classList.contains("show")){ miss++; if(miss>1) glow(); ask(); } },12000); }
-const want=()=>Q().t==="blend"?Q().w:Q().t==="spell"?Q().w[got.length]:Q().l;
+const want=()=>Q().t==="blend"?Q().w:Q().t==="spell"?seg(Q().w)[got]:Q().l;
 function glow(){ const b=[...$("ans").children].find(b=>b.dataset.v===want()&&!b.classList.contains("used")); if(b){ b.classList.remove("no"); b.classList.add("glow"); } }
 
 /* ================= 答題 ================= */
@@ -150,7 +161,7 @@ async function pick(b){
   if(busy||resting()||b.classList.contains("used")) return; const q=Q(), v=b.dataset.v; nudge();
   if(v!==want()){ miss++; KidFun.jingle([330,262],.12,"sine",.12); b.classList.remove("glow","no"); void b.offsetWidth; b.classList.add("no"); if(miss>1) glow();
     const r=run, n=qi; if(await play((q.t==="blend"?"w-":"ph-")+v,500)&&r===run&&n===qi&&!busy){ if(q.t!=="spell") b.classList.add("no"); else b.classList.remove("no"); ask(); } return; }   // 讀返佢揀咗嗰個係咩聲
-  if(q.t==="spell"){ $("slots").children[got.length].textContent=v; $("slots").children[got.length].classList.add("on"); got+=v; b.classList.remove("glow","no"); b.classList.add("used"); miss=0; if(got.length<q.w.length){ play("ph-"+v); return; } }
+  if(q.t==="spell"){ const c=$("slots").children[got++]; c.textContent=v; c.classList.add("on"); c.classList.toggle("two",v.length>1); b.classList.remove("glow","no"); b.classList.add("used"); miss=0; if(got<seg(q.w).length){ play("ph-"+v); return; } }
   right(b);
 }
 async function right(b){
@@ -164,10 +175,10 @@ async function right(b){
 async function finish(r){
   hush(); KidFun.confetti(50); play("q-off"); if(!calm) $("ship").animate([{transform:"none"},{transform:"translateY(3vmin)",offset:.2},{transform:"translateY(-130vh)"}],{duration:1500,easing:"ease-in"}); puffs(); await wait(1400); if(r!==run) return;
   if(lv<LEVELS.length-1) KidFun.reach("phonics",lv+1); map.draw(); await KidFun.award("phonics",{lang:"en"}); while(resting()) await wait(400); if(r!==run) return;
-  const L=LEVELS[lv]; $("learned").innerHTML=(L.find?[...L.find].map(l=>[l,EX[l]]):(L.blend||L.spell).map(w=>["",w])).map(([l,w])=>`<button data-l="${l}" data-w="${w}"><img src="${src(w)}" alt="">${l||w}</button>`).join("");
+  const L=LEVELS[lv]; $("learned").innerHTML=(L.find?seg(L.find).map(l=>[l,EX[l]]):(L.blend||L.spell||L.mix).map(w=>["",w])).map(([l,w])=>`<button data-l="${l}" data-w="${w}"><img src="${src(w)}" alt="">${l||w}</button>`).join("");
   KidFun.endSkin($("winScreen"),{ img:"3d/of-space-win", title:"You did it!" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); play("q-win");
 }
-function newGame(i){ if(resting()) return; run++; hush(); lv=i; qs=build(); qi=0; engaged=true; lastTick=Date.now(); showScreen("gameScreen"); $("ship").style.bottom="0"; qs.forEach(q=>{ new Image().src=src(q.w); load("w-"+q.w); [...(q.l||q.w)].forEach(l=>load("ph-"+l)); }); show(); }
+function newGame(i){ if(resting()) return; run++; hush(); lv=i; qs=build(); qi=0; engaged=true; lastTick=Date.now(); showScreen("gameScreen"); $("ship").style.bottom="0"; qs.forEach(q=>{ new Image().src=src(q.w); load("w-"+q.w); seg(q.l||q.w).forEach(l=>load("ph-"+l)); }); show(); }
 
 /* ================= 事件 ================= */
 $("ans").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) pick(b); }); $("card").addEventListener("click",()=>{ if(!busy) ask(); });

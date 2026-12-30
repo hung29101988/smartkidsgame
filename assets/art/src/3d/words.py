@@ -334,18 +334,22 @@ def build(name):
             for s in (-1,1):
                 cx=s*.72; ball((cx,0,.88),(.43,.19,.46),SK); [tube([(cx+s*x,0,1.12),(cx+s*x*1.35,-.02,1.12+l)],.115,SK,rads=[1.05,.95]) for x,l in ((-.31,.62),(-.10,.78),(.12,.74),(.32,.54))]
                 [ball((cx+s*x*1.35,-.02,1.12+l),(.112,)*3,SK,seg=24) for x,l in ((-.31,.62),(-.10,.78),(.12,.74),(.32,.54))]; tube([(cx-s*.26,-.02,.76),(cx-s*.60,-.06,1.12)],.13,SK); ball((cx-s*.60,-.06,1.12),(.128,)*3,SK,seg=24); cyl((cx,0,.36),.32,.30,BL if s<0 else G("#ff7a2e"),w=.08); ball((cx,-.17,.86),(.20,.05,.20),BLU,seg=24)
-        elif n in ("mother","father","brother","sister"):
-            H={"mother":"#5a2f1c","father":"#2a1a14","brother":"#2f1d15","sister":"#4a2818"}[n]; HR=mat("hr",H,rough=.35,coat=.4); T={"mother":G("#8f4fd6","#b985f0"),"father":G("#2a5fb0","#4f8fe0"),"brother":G("#2f9a3e","#66cc52"),"sister":G("#ff6fa3","#ffa3c6")}[n]; k=1 if n in("mother","father") else .86; Z=1.62*k if k<1 else 1.62; q=k
+        elif n in ("mother","father","brother","sister","queen"):
+            H={"queen":"#6b3218","mother":"#5a2f1c","father":"#2a1a14","brother":"#2f1d15","sister":"#4a2818"}[n]; HR=mat("hr",H,rough=.35,coat=.4); T={"queen":G("#d81f4a","#ff5f86"),"mother":G("#8f4fd6","#b985f0"),"father":G("#2a5fb0","#4f8fe0"),"brother":G("#2f9a3e","#66cc52"),"sister":G("#ff6fa3","#ffa3c6")}[n]; k=1 if n in("mother","father","queen") else .86; Z=1.62*k if k<1 else 1.62; q=k
             Z=1.52*q; lathe([(0,.02),(.50*q,.02),(.56*q,.12*q),(.50*q,.50*q),(.40*q,.80*q),(.18*q,.98*q),(0,1.0*q)],T,yk=.75)
             for s in (-1,1): hp=Vector((s*.86*q,-.26*q,(1.02 if s>0 else .30)*q)); a0=Vector((s*.36*q,-.02,.74*q)); tube([a0,(a0+hp)/2+Vector((s*.08,0,-.06)),hp],.13*q,T,rads=[1.1,1,.9]); ball(hp,(.135*q,)*3,SK,seg=24)
             ball((0,0,Z),(.70*q,.64*q,.68*q),SK,seg=64); [ball((s*.70*q,.02,Z-.05),(.12*q,.09*q,.15*q),SK,seg=24) for s in (-1,1)]
             bpy.context.view_layer.update(); face(Z-.03,.24*q,.09*q,k=.9*q)
-            if n=="mother": ball((0,.20,Z+.10),(.84,.62,.80),HR); [ball((s*.62,.12,Z-.55),(.27,.30,.62),HR) for s in (-1,1)]
+            if n in("mother","queen"): ball((0,.20,Z+.10),(.84,.62,.80),HR); [ball((s*.62,.12,Z-.55),(.27,.30,.62),HR) for s in (-1,1)]
             else: ball((0,.17,Z+.12*q),(.76*q,.60*q,.70*q),HR)
-            if n in("mother","sister"): [ball((s*.34*q,-.36*q,Z+.47*q),(.42*q,.26*q,.19*q),HR,(0,s*.55,0)) for s in (-1,1)]
+            if n in("mother","sister","queen"): [ball((s*.34*q,-.36*q,Z+.47*q),(.42*q,.26*q,.19*q),HR,(0,s*.55,0)) for s in (-1,1)]
             elif n=="father": [ball((x*q,-.34*q,Z+.52*q),(.20*q,.24*q,.16*q),HR,(0,x,0)) for x in (-.45,-.18,.12,.42)]
             if n=="father": tube([(-.22,-.62,Z-.17),(-.10,-.67,Z-.13),(0,-.68,Z-.16),(.10,-.67,Z-.13),(.22,-.62,Z-.17)],.05,HR,rads=[.3,1.1,.8,1.1,.3]); [tube([(s*.24+math.cos(i/14*math.tau)*.19,-.70,Z-.02+math.sin(i/14*math.tau)*.18) for i in range(14)],.022,DK,True) for s in (-1,1)]; tube([(-.05,-.71,Z),(.05,-.71,Z)],.02,DK); slab([(-.09,.80),(0,.28),(.09,.80)],-.50,-.40,RED,.02)
-            if n=="mother": [ball((s*.72,-.12,Z-.26),(.06,)*3,YE,seg=16) for s in (-1,1)]
+            if n in("mother","queen"): [ball((s*.72,-.12,Z-.26),(.06,)*3,YE,seg=16) for s in (-1,1)]
+            if n=="queen":
+                go=mat("go","#ffb71c",rough=.16,coat=1,col2="#ffe25a",z0=2.2,z1=2.9); c0=Z+.74; tube([(math.cos(t)*.46,math.sin(t)*.42,c0) for t in [i/40*math.tau for i in range(40)]],.12,go,True)
+                for i in range(7): t=-math.pi/2+i/7*math.tau; x,y=math.cos(t),math.sin(t); tube([(x*.45,y*.41,c0),(x*.50,y*.45,c0+.40)],.13,go,rads=[1.15,.25]); ball((x*.50,y*.45,c0+.44),(.075,)*3,RED if i%2==0 else WH,seg=20)
+                ball((0,-.54,c0),(.10,.05,.10),mat("ru","#2f7be8",rough=.08,coat=1),seg=24); [ball((x,-.40+abs(x)*.35,Z-.66-(.10-abs(x)*.25)),(.055,)*3,WH,seg=16) for x in (-.27,-.14,0,.14,.27)]
             if n=="sister": [ball((s*.80*q,.06,Z+.30*q),(.27*q,.25*q,.33*q),HR) for s in (-1,1)]; [ball((s*.64*q,-.06,Z+.40*q),(.09*q,)*3,RED,seg=20) for s in (-1,1)]
             if n=="brother": lathe([(.74*q,Z+.26*q),(.72*q,Z+.52*q),(.45*q,Z+.80*q),(0,Z+.86*q)],BL); ball((0,-.66*q,Z+.36*q),(.52*q,.40*q,.07*q),G('#1450b8','#2f74e0')); ball((0,0,Z+.87*q),(.08*q,)*3,YE,seg=16)
         elif n=="egg": lathe([(0,.36),(.45,.42),(.74,.85),(.68,1.3),(.42,1.78),(.18,1.98),(0,2.02)],G("#f2d3ac","#fff3df")); face(1.10); limbs(1.0,.72,.4)
@@ -655,6 +659,45 @@ def build(name):
                 box((0,0,.92),(2.30,.86,.62),G("#ff7a1c","#ffc13a",.6,1.3),.20); box((-.28,.10,1.42),(.66,.62,.14),BL,.05); box((-.58,.10,1.74),(.16,.62,.66),BL,.06); tube([(.30,0,1.18),(.48,0,1.56)],.05,SV); hoop((.48,0,1.58),.17,.04,W_)
                 tube([(.92,.10,1.18),(.92,.10,1.98)],.05,SV); o=ball((.92,.0,2.16),(.42,.14,.42),WH,(0,0,0),48); ball((.92,-.10,2.16),(.32,.09,.32),mat("ds","#9fd4ff",rough=.3,coat=.6),seg=48); tube([(.92,-.1,2.16),(.92,-.34,2.16)],.03,SV); ball((.92,-.36,2.16),(.08,)*3,RED,seg=24)
                 tube([(-1.02,.10,1.15),(-1.02,.10,2.42)],.035,SV); slab([(-1.0,2.40),(-.36,2.30),(-1.0,1.98)],.07,.13,RED,.01); ball((-1.02,.10,2.45),(.07,)*3,YE,seg=20); upd(); face(1.02,.24,.12,k=.95); [ball((1.12,s*.26,.98),(.09,.12,.12),YE,seg=24) for s in (-1,1)]
+        elif n in("chick","thumb","bath","moth","chip","quiz"):   # 拼音小火箭 sh ch th qu
+            upd=bpy.context.view_layer.update
+            if n=="chick":
+                m=G("#ffc21f","#ffe96a",.3,2.0); o_=mat("or","#ff8a1f",rough=.35,coat=.5); ball((0,0,.86),(.66,.60,.60),m,seg=64); ball((0,-.06,1.52),(.62,.56,.56),m,seg=64); [tube([(x*.3,-.05,2.02),(x,-.05,2.30)],.06,m,rads=[1,.35]) for x in (-.16,.02,.18)]
+                [ball((s*.66,-.02,.94),(.16,.30,.30),m,(0,s*.5,0),32) for s in (-1,1)]; upd(); eyes(1.60,.24,.115); p=hit(0,1.42)[0]; ball(p+Vector((0,-.07,.02)),(.13,.17,.075),o_,seg=32); ball(p+Vector((0,-.05,-.06)),(.10,.12,.05),mat("o2","#e86f0c",rough=.35),seg=32); [dome(s*.40,1.42,.09,.055,BLU,.02) for s in (-1,1)]
+                [(tube([(s*.22,-.04,.36),(s*.22,-.06,.10)],.045,o_),[tube([(s*.22,-.06,.08),(s*.22+q*.13,-.28,.05)],.045,o_) for q in (-1,0,1)]) for s in (-1,1)]
+            elif n=="thumb":
+                m=mat("sk","#ffb98c",rough=.45,sss=.08,col2="#ffd9b8",z0=.7,z1=2.3); box((0,.02,.40),(1.20,.86,.76),G("#2458d8","#5c9cff",0,.9),.20); box((0,.02,.82),(1.34,.98,.20),WH,.09); ball((-.02,.06,1.34),(.78,.52,.58),m,seg=64)
+                [tube([(-.30,-.30,1.05+i*.20),(.18,-.52,1.05+i*.20),(.56,-.38,1.05+i*.20),(.66,-.06,1.05+i*.20)],.145,m) for i in range(4)]; tube([(-.42,-.10,1.36),(-.62,-.12,1.76),(-.62,-.12,2.06)],.27,m,rads=[1.15,1.08,1.0]); ball((-.62,-.12,2.10),(.285,.27,.27),m,seg=48); upd(); dome(-.60,2.16,.15,.17,mat("nl","#ffe9e4",rough=.12,coat=1),.035)
+                face(.52,.24,.10,k=.8); [slab([(x+math.sin(-i*math.pi/5)*(r_ if i%2==0 else r_*.45),z+math.cos(i*math.pi/5)*(r_ if i%2==0 else r_*.45)) for i in range(10)],-.1,0,YE,.02) for x,z,r_ in ((.02,2.42,.20),(-1.14,2.30,.16),(.46,2.16,.13))]
+            elif n=="bath":
+                w_=mat("tb","#e6eef8",rough=.12,coat=1,col2="#ffffff",z0=.2,z1=1.2); v=[];f=[];N=64; pr=[(.0,.22),(.62,.24),(.84,.42),(.95,.80),(1.0,1.16),(1.07,1.20),(1.05,1.27),(.95,1.24),(.90,1.10),(.86,1.02),(0,1.02)]
+                for r_,z in pr:
+                    for i in range(N): t=i/N*math.tau; v.append((math.copysign(abs(math.cos(t))**.8,math.cos(t))*r_*1.45,math.copysign(abs(math.sin(t))**.8,math.sin(t))*r_*.80,z))
+                for j in range(len(pr)-1):
+                    for i in range(N): f.append((j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i))
+                mesh("tub",v,f,w_,1); [ball((x,y,.14),(.14,.14,.16),YE,seg=24) for x in (-.9,.9) for y in (-.42,.42)]
+                bb=mat("bb","#ffffff",rough=.12,coat=1,col2="#d6f0ff",z0=1,z1=2); [ball((random.uniform(-1.12,1.12),random.uniform(-.42,.45),1.16+random.uniform(0,.16)),(q,)*3,bb,seg=24) for q in [random.uniform(.14,.27) for _ in range(34)]]
+                [ball((x,-.1,z),(r_,)*3,mat("b2","#8fd4ff",rough=.05,coat=1,col2="#e8f8ff",z0=1.6,z1=2.4),seg=24) for x,z,r_ in ((-.72,1.86,.13),(-.36,2.14,.09),(-1.02,2.10,.07),(.12,1.90,.08))]
+                tube([(1.30,.0,1.20),(1.30,0,1.78),(1.12,0,1.92),(.94,0,1.84),(.92,0,1.70)],.075,mat("tp","#ffb71c",rough=.16,coat=1)); D=mat("dy","#ffd21f",rough=.3,coat=.6); ball((.30,-.18,1.50),(.26,.22,.18),D,seg=32); ball((.20,-.24,1.76),(.17,)*3,D,seg=32); ball((.10,-.42,1.74),(.08,.09,.04),mat("bk","#ff8a1f",rough=.3),seg=20); upd(); eyes(1.80,.07,.032,.17)
+                face(.80,.25,.12)
+            elif n=="moth":
+                w1=G("#b98a5a","#f0d6a8",.6,2.4,.6,.1); w2=G("#9a6c44","#d8b07c",.4,1.6,.6,.1); bd=G("#e8cfa6","#fff3da",.5,2.2,.7,0); dk=mat("d_","#7a4a2a",rough=.6)
+                for s_ in (-1,1):
+                    P=[(.10,1.55),(.55,2.22),(1.25,2.42),(1.55,2.15),(1.42,1.62),(.95,1.22),(.15,1.10)]; slab([(s_*x,z) for x,z in (P[::-1] if s_>0 else P)],.02,.10,w1,.10); P=[(.12,1.25),(.95,1.28),(1.18,.90),(.92,.46),(.50,.42),(.12,.80)]; slab([(s_*x,z) for x,z in (P[::-1] if s_>0 else P)],.10,.18,w2,.09)
+                    upd(); [(ball((s_*x,.0,z),(r_,.05,r_),dk,seg=32),ball((s_*x,-.04,z),(r_*.6,.04,r_*.6),YE,seg=32)) for x,z,r_ in ((1.05,1.92,.21),(.74,.86,.15))]; tube([(s_*.14,-.12,2.02),(s_*.24,-.14,2.36),(s_*.50,-.14,2.58)],.035,dk); [tube([(s_*(.20+t*.26),-.14,2.26+t*.27),(s_*(.36+t*.26),-.14,2.20+t*.27)],.022,dk) for t in (0,.33,.66,1)]
+                lathe([(0,.42),(.17,.52),(.27,.85),(.30,1.20),(0,1.40)],bd); [tube([(math.cos(t)*r_,math.sin(t)*r_-.0,z) for t in [i/24*math.tau for i in range(24)]],.03,dk,True) for r_,z in ((.24,.76),(.285,.98))]; [ball((math.cos(t)*.26,-.05+math.sin(t)*.2,1.36),(.15,.15,.13),WH,seg=20) for t in [i/8*math.tau for i in range(8)]]; ball((0,-.08,1.74),(.42,.38,.38),bd,seg=64); upd(); face(1.78,.17,.09,k=.75)
+            elif n=="chip":
+                m=G("#ffd45a","#fff0a8",.6,2.1,.5,.15); v=[];f=[];N=22; ed=mat("ed","#e59a2c",rough=.5)
+                P_=lambda r_,t:(math.cos(t)*r_*1.28,.42*(math.cos(t)*r_*1.28)**2-.50*(math.sin(t)*r_*.84)**2+.035*math.sin(math.cos(t)*r_*1.28*17),1.40+math.sin(t)*r_*.84+.10*math.cos(t)*r_)
+                for j in range(N+1):
+                    for i in range(96): v.append(P_(j/N,i/96*math.tau))
+                for j in range(N):
+                    for i in range(96): f.append((j*96+i,j*96+(i+1)%96,(j+1)*96+(i+1)%96,(j+1)*96+i)[::-1])
+                o=mesh("chip",v,f,m,1); q=o.modifiers.new("t","SOLIDIFY"); q.thickness=.06; tube([P_(1.0,i/96*math.tau) for i in range(96)],.042,ed,True); upd(); face(1.48,.26,.12); limbs(1.10,1.04,.52,.24)
+            else:
+                box((0,0,1.36),(1.74,.26,1.90),G("#6a3fe0","#a583ff",.4,2.3),.20); box((0,-.12,1.36),(1.50,.08,1.66),mat("pp","#fffaf0",rough=.6),.10); Q_=mat("qm","#ff5f3a",rough=.25,coat=.8,col2="#ff9a4a",z0=.9,z1=2.1)
+                tube([(-.30,-.24,1.74),(-.24,-.24,1.96),(0,-.24,2.06),(.25,-.24,1.96),(.29,-.24,1.72),(.14,-.24,1.54),(.01,-.24,1.42),(0,-.24,1.26)],.105,Q_); ball((0,-.24,1.03),(.125,)*3,Q_,seg=32)
+                [ball((s*.52,-.18,.78),(.19,.08,.19),c_,seg=40) for s,c_ in ((-1,mat("gy","#35b34e",rough=.3,coat=.6)),(1,mat("rx","#e8343f",rough=.3,coat=.6)))]; tube([(-.61,-.28,.78),(-.55,-.28,.70),(-.42,-.28,.87)],.032,WH); [tube([(.52-.08,-.28,.78-q*.08),(.52+.08,-.28,.78+q*.08)],.032,WH) for q in (-1,1)]; limbs(1.10,.88,.44,.3)
         elif n in("octopus","whale","dolphin","crab","dinosaur"):
             if n=="octopus":
                 m=G("#e0457f","#ff8fb8"); ball((0,0,1.45),(.80,.72,.78),m,seg=64); [(tube([(math.cos(t)*.35,math.sin(t)*.30,.95),(math.cos(t)*.62,math.sin(t)*.52,.45),(math.cos(t)*.95,math.sin(t)*.80,.16),(math.cos(t)*1.20,math.sin(t)*1.0,.30),(math.cos(t)*1.16,math.sin(t)*.96,.50)],.20,m,rads=[1.3,1.1,.85,.6,.35])) for t in [i/8*math.tau+.2 for i in range(8)]]; [dome(x,z,.10,.08,G("#ffc0d6"),.02) for x,z in ((-.35,1.98),(-.10,2.10),(.30,2.02))]; face(1.42,.28,.12)
