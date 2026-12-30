@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>餵餵小怪獸 ・ smartkidsgame</title>
+<meta name="description" content="免費幼兒數數遊戲：聽小怪獸想食咩、要幾多，拖食物入佢個口。學數數、食物同顏色，廣東話語音，適合 3 至 6 歲。">
+<link rel="canonical" href="https://smartkidsgame.com/games/feed-monster/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Chiron+GoRound+TC:wght@900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  html,body { height:100%; overflow:hidden; }
+  body { font-family:"PingFang HK","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif; background:#7cc4ee; color:#2b2f6b; }
+  button { font-family:inherit; cursor:pointer; }
+  .screen { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; overflow:hidden; }
+  .screen.show { display:flex; }
+  #homeBtn { display:flex; align-items:center; justify-content:center; border-radius:50%; text-decoration:none; }
+  #playBtn { border:none; border-radius:50%; cursor:pointer; }
+  .title { font-family:'Chiron GoRound TC',"PingFang HK",sans-serif; font-weight:900; font-size:min(17vmin,150px); line-height:1.2; letter-spacing:.02em; color:#ffd84a; -webkit-text-stroke:2.6vmin #2c7a2f; paint-order:stroke fill; text-shadow:0 1.2vmin 0 #174d1c; }
+
+  /* 上面 = 星星；中間 = 女仔、小怪獸、對話框；下面 = 枱面食物 */
+  #top { flex:none; width:100%; min-height:calc(var(--kb) + 3.6vmin); padding:1.8vmin 1.8vmin 0 var(--kx); display:flex; align-items:center; justify-content:flex-end; gap:1.6vmin; position:relative; z-index:5; }
+  #stars { height:var(--kb); display:flex; align-items:center; gap:1vmin; padding:0 2.2vmin; font-size:max(22px,5.4vmin); border:.5vmin solid #fff; border-radius:50vmax; background:linear-gradient(#4a5ad0,#2c3694); box-shadow:0 .7vmin 0 #1c2468; }
+  #stars i:not(.on) { filter:brightness(0) invert(1); opacity:.28; } #stars i { line-height:1; }
+  #sayBtn { flex:none; border-radius:50%; }
+  #play { flex:1; min-height:0; width:100%; position:relative; z-index:3; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; align-items:end; row-gap:2vmin; padding-bottom:env(safe-area-inset-bottom); }
+  #me { justify-self:center; width:min(44vmin,22vw); aspect-ratio:1; position:relative; } #me img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:50% 100%; visibility:hidden; } #me img.on { visibility:visible; }
+  #mon { --m:min(57vh,40vw); position:relative; width:var(--m); height:var(--m); align-self:end; justify-self:center; margin-bottom:-1vmin; cursor:pointer; } #mon img { position:absolute; inset:0; width:100%; height:100%; visibility:hidden; pointer-events:none; transform-origin:50% 100%; } #mon img.on { visibility:visible; animation:breathe 2.6s ease-in-out infinite; } @keyframes breathe { 50%{ transform:scale(1.02,.975); } }
+  #mon::before { content:""; position:absolute; left:16%; right:16%; bottom:-1%; height:9%; border-radius:50%; background:rgba(20,40,20,.25); }
+  #mon.chew img.on { animation:chew .24s ease-in-out infinite; } @keyframes chew { 50%{ transform:scale(1.05,.94); } } #mon.no img.on { animation:no .5s; } @keyframes no { 20%,60%{ transform:rotate(-5deg); } 40%,80%{ transform:rotate(5deg); } } #mon.joy img.on { animation:joy .55s ease-in-out infinite; } @keyframes joy { 50%{ transform:translateY(-9%) scale(.97,1.04); } } #mon.come { animation:come .7s cubic-bezier(.2,.8,.3,1.2); } @keyframes come { from{ transform:translateX(70vw); } }
+  /* 對話框：想食咩、已經食咗幾多 */
+  #ask { justify-self:center; align-self:center; position:relative; display:flex; flex-direction:column; align-items:center; gap:3vmin; z-index:4; }
+  #hint { position:relative; width:min(46vmin,27vw); min-height:min(30vmin,18vw); border:.8vmin solid #fff; border-radius:6vmin; background:#fff; box-shadow:0 1.1vmin 0 #9ab98a,0 2vmin 3vmin rgba(20,50,20,.25); padding:2vmin; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.2vmin; color:#2b2f6b; } #hint::before { content:""; position:absolute; left:-4.4vmin; top:52%; border:2.6vmin solid transparent; border-right-color:#fff; border-left:0; border-right-width:4.6vmin; } #hint:active { transform:translateY(.6vmin); }
+  .row { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:1vmin; max-width:100%; } .row img { display:block; width:min(12vmin,7vw); height:min(12vmin,7vw); object-fit:contain; } .row.one img { width:min(25vmin,15vw); height:min(25vmin,15vw); } .row.lot img { width:min(10.5vmin,6.2vw); height:min(10.5vmin,6.2vw); } .row i { position:relative; font-style:normal; } .row i.on img { opacity:.3; } .row i.on::after { content:""; position:absolute; right:-.6vmin; bottom:-.4vmin; width:4vmin; height:4vmin; border-radius:50%; border:.5vmin solid #fff; background:#35b34e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 13l5 5 9-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80%; }
+  .row b { font:800 min(17vmin,10vw)/1 'Baloo 2',sans-serif; color:#e0487f; } .row.num img { width:min(16vmin,9.5vw); height:min(16vmin,9.5vw); } .two .row.num b { font-size:min(13vmin,7.6vw); } .two .row.num img { width:min(12.5vmin,7.4vw); height:min(12.5vmin,7.4vw); }
+  .blob { width:min(22vmin,13vw); height:min(20vmin,12vw); border-radius:46% 54% 52% 48%/56% 48% 52% 44%; border:.8vmin solid rgba(0,0,0,.12); } .row.dots i { width:4.4vmin; height:4.4vmin; border-radius:50%; background:#c9cfe0; } .row.dots i.on { background:#35b34e; } .row.dots i.on::after { display:none; }
+  #okBtn { min-height:max(52px,12vmin); padding:0 3.6vmin; border:.8vmin solid #fff; border-radius:50vmax; background:#2f9e46; box-shadow:0 1.1vmin 0 #17662a; color:#fff; font:900 max(22px,5.6vmin)/1 'Chiron GoRound TC',"PingFang HK",sans-serif; white-space:nowrap; } #okBtn[hidden] { display:none; } #okBtn:active { transform:translateY(.8vmin); } #okBtn.glow { animation:okg .5s ease-in-out infinite alternate; } @keyframes okg { to{ transform:scale(1.08); } }
+  #belt { grid-column:1/-1; width:100%; height:min(27vh,21vw); position:relative; display:flex; justify-content:center; align-items:center; gap:min(4vmin,2.6vw); padding-bottom:2vmin; background:linear-gradient(transparent 30%,#fff 30%,#fff 33%,transparent 33%),repeating-linear-gradient(90deg,rgba(226,60,80,.55) 0 5vmin,transparent 5vmin 10vmin) 0 100%/100% 70% no-repeat,repeating-linear-gradient(rgba(226,60,80,.55) 0 5vmin,transparent 5vmin 10vmin) 0 100%/100% 70% no-repeat,linear-gradient(transparent 30%,#fff5ee 30%); }
+  .food { position:relative; z-index:2; flex:none; width:min(22vh,16vw); height:min(22vh,16vw); border:none; background:none; padding:0 0 1.6vmin; touch-action:none; animation:slide .5s cubic-bezier(.2,.8,.3,1.1) backwards; } @keyframes slide { from{ transform:translateY(60%); opacity:0; } } .food::before { content:""; position:absolute; left:-3%; right:-3%; bottom:0; height:34%; border-radius:50%; background:radial-gradient(#fff 0 52%,#dfe7f5 54% 62%,#fff 64%); box-shadow:0 .9vmin 0 #b9c4da,0 1.8vmin 1.6vmin rgba(60,20,20,.3); }
+  .food img { position:relative; width:100%; height:100%; object-fit:contain; object-position:50% 100%; display:block; pointer-events:none; } .food:nth-child(2) { animation-delay:.06s; } .food:nth-child(3) { animation-delay:.12s; } .food:nth-child(4) { animation-delay:.18s; } .food:nth-child(5) { animation-delay:.24s; }
+  .food.used { visibility:hidden; } .food.bad { animation:shake .4s; } @keyframes shake { 25%{ transform:translateX(-1.4vmin); } 75%{ transform:translateX(1.4vmin); } } .food.glow img { animation:glow .5s ease-in-out infinite alternate; } @keyframes glow { to{ transform:translateY(-9%) scale(1.06); filter:drop-shadow(0 0 1.6vmin #ffe14a) drop-shadow(0 0 .8vmin #ffb400); } }
+  .fly { position:fixed; z-index:90; pointer-events:none; object-fit:contain; } .bit { position:fixed; z-index:61; pointer-events:none; line-height:1; border-radius:50%; } .cnt { position:fixed; z-index:92; pointer-events:none; font:800 17vmin/1 'Baloo 2',sans-serif; color:#ffe14a; -webkit-text-stroke:2vmin #d94a1e; paint-order:stroke fill; }
+  @media (max-aspect-ratio:1/1) {
+    #play { grid-template-columns:.8fr 1.2fr; grid-template-rows:minmax(0,1fr) auto auto; row-gap:2.4vmin; } #mon { --m:min(78vw,calc(100vh - 53vw - max(20vh,37vmin))); grid-area:1/1/2/3; align-self:end; } #me { grid-area:2/1; width:min(36vw,20vh); align-self:end; } #ask { grid-area:2/2; justify-self:stretch; margin-right:4vw; gap:2vmin; } #hint { width:100%; min-height:22vmin; flex-direction:row; flex-wrap:wrap; padding:1.4vmin; } #okBtn { min-height:max(48px,11vmin); } #hint::before { left:44%; top:-4.2vmin; border:2.6vmin solid transparent; border-bottom-color:#fff; border-top:0; border-bottom-width:4.4vmin; }
+    .row.one img { width:20vmin; height:20vmin; } .row img { width:11vmin; height:11vmin; } .row.lot img { width:9.5vmin; height:9.5vmin; } .two .row { flex-wrap:nowrap; } .two .row.num { margin:0 1.2vmin; } .two .row.num b { font-size:13vmin; } .two .row.num img { width:14vmin; height:14vmin; }
+    #belt { grid-area:3/1/4/3; height:32vw; gap:2.4vw; padding-bottom:3vmin; } .food { width:22vw; height:22vw; } #belt.five .food { width:17.4vw; height:17.4vw; } #belt.five { gap:1.6vw; }
+  }
+
+  /* 完成、休息 */
+  #winScreen { justify-content:center; } #learned { display:flex; flex-wrap:wrap; justify-content:center; gap:1.6vmin; max-width:94vw; }
+  #learned button { border:.6vmin solid #fff; border-radius:3.4vmin; background:linear-gradient(#fff,#eef5ff); box-shadow:0 .9vmin 0 rgba(120,50,0,.28); padding:1vmin 2vmin; display:flex; align-items:center; gap:1vmin; font-size:7vmin; font-weight:900; color:#2b2f6b; } #learned img { width:9vmin; height:9vmin; object-fit:contain; }
+  #againBtn { border-radius:50%; border:none; }
+  #restScreen { z-index:200; justify-content:center; gap:3vmin; color:#fff; text-align:center; background:radial-gradient(circle at 50% 32%,#41527f 0%,#28305a 52%,#161a35 100%); }
+  #restScreen span { font-size:22vmin; line-height:1; } #restScreen h2 { font-size:8vmin; letter-spacing:1.5vmin; } #restScreen p { font-size:4.2vmin; opacity:.85; }
+  #restTimer { font-size:15vmin; font-weight:900; font-variant-numeric:tabular-nums; background:rgba(255,255,255,.12); border:.5vmin solid rgba(255,255,255,.25); border-radius:5vmin; padding:.5vmin 6vmin; }
+  @media (prefers-reduced-motion:reduce) { #mon,#mon img,.food,.food img,#okBtn { animation:none !important; } }
+</style>
+</head>
+<body>
+<a id="homeBtn" href="../../" aria-label="返回主頁">🏠</a>
+
+<div id="startScreen" class="screen show kfCover">
+  <h1 class="title">餵餵小怪獸</h1>
+  <div class="kfStage"><img id="coverGirl" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/mon-0-open.webp?v=1" alt=""></div>
+</div>
+
+<div id="gameScreen" class="screen">
+  <div id="top"><div id="stars" aria-hidden="true"></div><button id="sayBtn" aria-label="讀多次">🔊</button></div>
+  <div id="play">
+    <div id="me"><img class="on" data-p="idle" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><img data-p="win" src="/assets/art/3d/of-0-win.webp?v=1" alt=""></div>
+    <div id="mon"></div>
+    <div id="ask"><button id="hint" aria-label="讀多次"></button><button id="okBtn" hidden>夠喇！</button></div>
+    <div id="belt"></div>
+  </div>
+</div>
+
+<div id="winScreen" class="screen"><div id="learned"></div><button class="endBtn" id="againBtn" aria-label="返去揀關">↺</button></div>
+<div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
+
+<script src="../shared/kidfun.js?v=20261230b"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=n=>Math.floor(Math.random()*n);
+const mix=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= 食物：[名, 量詞, 顏色] ================= */
+const FOOD={ apple:["蘋果","個","red"], strawberry:["士多啤梨","粒","red"], tomato:["番茄","個","red"], banana:["香蕉","隻","yellow"], lemon:["檸檬","個","yellow"], corn:["粟米","條","yellow"], pear:["梨","個","green"], broccoli:["西蘭花","個","green"], cucumber:["青瓜","條","green"],
+  grape:["提子","串","purple"], eggplant:["矮瓜","個","purple"], plum:["布冧","個","purple"], orange:["橙","個","orange"], carrot:["紅蘿蔔","條","orange"], pumpkin:["南瓜","個","orange"],
+  watermelon:["西瓜","塊"], egg:["雞蛋","隻"], bread:["麵包","塊"], cake:["蛋糕","個"], "ice-cream":["雪糕","個"], milk:["牛奶","盒"], juice:["果汁","盒"], rice:["飯","碗"], noodles:["麵","碗"] };
+const COLOR={ red:["紅色","#ef3b46"], yellow:["黃色","#ffd21f"], green:["綠色","#46b83c"], purple:["紫色","#8a4bd6"], orange:["橙色","#ff9326"] };
+const EASY="apple banana orange egg bread milk strawberry watermelon cake".split(" "), ALL=Object.keys(FOOD);
+/* ================= 六關，每關五個要求 =================
+   n = 每次要幾多（兩個數 = 兩款食物）；tray = 枱面幾多款；ok = 要自己撳「夠喇」；color = 淨係講顏色 */
+const LEVELS=[
+  { bg:"meadow", icon:"w-apple",      tray:3, pool:EASY, n:[[1],[1],[1],[1],[1]] },
+  { bg:"candy",  icon:"w-cake",       tray:3, pool:EASY, n:[[2],[1],[3],[2],[3]] },
+  { bg:"beach",  icon:"w-watermelon", tray:3, pool:ALL,  n:[[3],[4],[2],[5],[4]], ok:1 },
+  { bg:"forest", icon:"w-carrot",     tray:5, color:1,   n:[[2],[2],[2],[3],[3]] },
+  { bg:"snow",   icon:"w-ice-cream",  tray:4, pool:ALL,  n:[[1,1],[2,1],[1,2],[2,2],[3,1]] },
+  { bg:"space",  icon:"w-rocket",     tray:4, pool:ALL,  n:[[2,1],[1,3],[2,2],[3,2],[4,1]], ok:1 },
+];
+const src=k=>`/assets/art/3d/w-${k}.webp?v=2`, mon=(i,p)=>`/assets/art/3d/mon-${i}-${p}.webp?v=1`, pic=k=>`<img src="${src(k)}" alt="" draggable="false">`;
+const D=["","一","兩","三","四","五","六"], qty=(n,k)=>D[n]+FOOD[k][1];
+
+/* ================= 聲 ================= */
+let voice=null; const findVoice=()=>{ const v=speechSynthesis.getVoices(); voice=v.find(x=>/zh[-_]HK|yue/i.test(x.lang))||v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null; };
+if("speechSynthesis" in window){ findVoice(); speechSynthesis.onvoiceschanged=findVoice; }
+function speak(t,force){ if(!("speechSynthesis" in window)||(resting()&&!force)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="zh-HK"; u.rate=.85; u.pitch=1.1; if(voice) u.voice=voice; speechSynthesis.speak(u); }catch(e){} }
+
+/* ================= 狀態 =================
+   Q = { want:[{k|c, n, got}] }；k = 食物、c = 顏色 */
+let run=0, lv=0, wi=0, Q=null, busy=true, miss=0, hintT=0, foods=[], eaten=[], flying=0, faceT=0;
+const L=()=>LEVELS[lv], left=()=>Q.want.reduce((s,w)=>s+Math.max(0,w.n-w.got),0);
+const showScreen=id=>{ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); };
+const girl=p=>document.querySelectorAll("#me img").forEach(i=>i.classList.toggle("on",i.dataset.p===p));
+function face(p,cls,ms){ clearTimeout(faceT); const m=$("mon"); m.querySelectorAll("img").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); m.classList.remove("chew","no","joy","come"); if(cls){ void m.offsetWidth; m.classList.add(cls); } if(ms) faceT=setTimeout(()=>face(drag?"open":"idle"),ms); }
+const ask=()=>Q.want[0].c?`我想食，${D[Q.want[0].n]}樣，${COLOR[Q.want[0].c][0]}嘅嘢！`:"我想食，"+Q.want.map(w=>qty(w.n,w.k)+FOOD[w.k][0]).join("，同")+"！";
+function hud(){ $("stars").innerHTML=L().n.map((_,i)=>`<i class="${i<wi?"on":""}">${KidFun.pic3("star")}</i>`).join(""); }
+function drawAsk(){
+  const w0=Q.want[0], h=$("hint"); h.className=Q.want.length>1?"two":"";
+  h.innerHTML=w0.c?`<div class="blob" style="background:${COLOR[w0.c][1]}"></div><div class="row dots">${Array.from({length:w0.n},(_,i)=>`<i class="${i<w0.got?"on":""}"></i>`).join("")}</div>`
+    :Q.want.map(w=>L().ok?`<div class="row num"><b>${w.n}</b>${pic(w.k)}</div>`:`<div class="row${Q.want.length>1?"":w.n===1?" one":w.n>3?" lot":""}">${Array.from({length:w.n},(_,i)=>`<i class="${i<w.got?"on":""}">${pic(w.k)}</i>`).join("")}</div>`).join("");
+}
+function nudge(ms){ clearTimeout(hintT); hintT=setTimeout(()=>{ if(!busy&&!drag&&!resting()&&$("gameScreen").classList.contains("show")){ miss++; help(); speak(ask()); nudge(); } },ms||9000); }
+const wantOf=k=>Q.want.find(w=>w.k===k||(w.c&&w.c===FOOD[k][2]));
+function help(){ if(miss<2) return; if(L().ok&&!left()){ $("okBtn").classList.add("glow"); return; } const f=foods.find(f=>{ const w=wantOf(f.k); return w&&w.got<w.n&&!f.el.classList.contains("used"); }); if(f){ f.el.classList.remove("bad"); f.el.classList.add("glow"); } }
+const unglow=()=>document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));
+
+/* ================= 一個要求 ================= */
+let bag=[];   // 每關嘅食物唔重複，用晒先再洗過
+const draw1=(skip)=>{ for(let g=0;g<60;g++){ if(!bag.length) bag=mix(L().color?Object.keys(COLOR):L().pool); const k=bag.pop(); if(!skip.includes(k)) return k; } return L().pool[0]; };
+async function startAsk(){
+  const r=run, l=L(), n=l.n[wi]; busy=true; miss=0; flying=0; girl("idle"); hud(); unglow();
+  let tray; if(l.color){ const c=draw1([]), same=mix(ALL.filter(k=>FOOD[k][2]===c)).slice(0,n[0]); Q={ want:[{ c, n:n[0], got:0 }] }; tray=[...same,...mix(ALL.filter(k=>FOOD[k][2]&&FOOD[k][2]!==c)).slice(0,l.tray-n[0])]; }
+  else { const ks=[]; n.forEach(()=>ks.push(draw1(ks))); Q={ want:ks.map((k,i)=>({ k, n:n[i], got:0 })) }; tray=[...ks,...mix(l.pool.filter(k=>!ks.includes(k))).slice(0,l.tray-ks.length)]; }
+  drawAsk(); $("okBtn").hidden=!l.ok; $("belt").className=tray.length>4?"five":"";
+  foods=mix(tray).map(k=>{ const el=document.createElement("button"); el.className="food"; el.setAttribute("aria-label",FOOD[k][0]); el.innerHTML=pic(k); return { k, el }; }); $("belt").replaceChildren(...foods.map(f=>f.el));
+  face("idle",wi?"":"come"); speak((wi?"":"肚餓喇！")+ask()); await wait(650); if(r!==run) return; busy=false; nudge();
+}
+function no(f,t){ miss++; unglow(); f.el.classList.remove("bad"); void f.el.offsetWidth; f.el.classList.add("bad"); face("idle","no",700); KidFun.jingle([330,262],.12,"sine",.12); speak(t); help(); }
+function choose(f,from){
+  if(busy||resting()||f.el.classList.contains("used")) return; nudge(); const w=wantOf(f.k), nm=FOOD[f.k][0];
+  if(!w){ no(f,Q.want[0].c?`${nm}係${COLOR[FOOD[f.k][2]][0]}。我想食${COLOR[Q.want[0].c][0]}嘅嘢`:`呢個係${nm}。${ask()}`); return; }
+  if(w.got>=w.n){ no(f,`夠喇夠喇！我要${qty(w.n,f.k)}${nm}咋`); if(L().ok&&!left()) $("okBtn").classList.add("glow"); return; }
+  const r=run, b=from||f.el.firstElementChild.getBoundingClientRect(), M=$("mon").getBoundingClientRect(), n=++w.got; miss=0; unglow(); flying++; if(L().color) f.el.classList.add("used");
+  const end=!left()&&!L().ok; if(end){ busy=true; clearTimeout(hintT); }
+  face("open"); const e=new Image(); e.src=src(f.k); e.className="fly"; e.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`; document.body.append(e);
+  const x=M.left+M.width*.5-b.left-b.width/2, y=M.top+M.height*.66-b.top-b.height/2; let once=false;
+  const land=()=>{ if(once) return; once=true; e.remove(); if(r!==run) return; flying--; drawAsk(); face("chew","chew",end?0:800); KidFun.jingle([196,147,196,147],.07,"square",.07); crumbs(f.k); count(n); speak(w.c?nm:qty(n,f.k)); if(end) yum(r); };
+  e.animate([{transform:"none"},{transform:`translate(${x*.6}px,${y*.6-innerHeight*.08}px) scale(.85)`,offset:.6},{transform:`translate(${x}px,${y}px) scale(.3)`}],{duration:calm?1:430,easing:"ease-in",fill:"forwards"}).onfinish=land; setTimeout(land,800);
+}
+function count(n){ const M=$("mon").getBoundingClientRect(), e=document.createElement("div"); e.className="cnt"; e.textContent=n; e.style.cssText=`left:${M.left+M.width*.86}px;top:${M.top+M.height*.12}px`; document.body.append(e); e.animate([{transform:"translate(-50%,0) scale(.3)",opacity:0},{transform:"translate(-50%,-10%) scale(1.15)",opacity:1,offset:.25},{transform:"translate(-50%,-14%) scale(1)",opacity:1,offset:.75},{transform:"translate(-50%,-50%) scale(.9)",opacity:0}],{duration:1000}).onfinish=()=>e.remove(); setTimeout(()=>e.remove(),1300); }
+function crumbs(k){ if(calm) return; const M=$("mon").getBoundingClientRect(), c=(COLOR[FOOD[k][2]]||["","#f2c078"])[1]; for(let i=0;i<9;i++){ const e=document.createElement("div"), z=6+rand(9); e.className="bit"; e.style.cssText=`left:${M.left+M.width*(.42+Math.random()*.16)}px;top:${M.top+M.height*.62}px;width:${z}px;height:${z}px;background:${c}`; document.body.append(e); const d=(Math.random()-.5)*M.width*.7; e.animate([{transform:"none",opacity:1},{transform:`translate(${d*.7}px,${-20-rand(40)}px)`,offset:.4},{transform:`translate(${d}px,${M.height*.3}px)`,opacity:0}],{duration:700+rand(300)}).onfinish=()=>e.remove(); setTimeout(()=>e.remove(),1300); } }
+$("okBtn").addEventListener("click",()=>{ if(busy||resting()||flying) return; nudge(); if(left()){ miss++; face("idle","no",700); KidFun.jingle([330,262],.12,"sine",.12); const w=Q.want.find(w=>w.got<w.n); speak(`仲未夠呀！我要${qty(w.n,w.k)}${FOOD[w.k][0]}，${w.got?"食咗"+qty(w.got,w.k):"一"+FOOD[w.k][1]+"都未食"}`); help(); return; }
+  busy=true; clearTimeout(hintT); unglow(); yum(run,1); });
+async function yum(r,now){
+  Q.want.forEach(w=>eaten.push(w.k||foods.find(f=>FOOD[f.k][2]===w.c).k)); if(!now) await wait(1000); if(r!==run) return;
+  $("okBtn").hidden=true; face("win","joy"); girl("win"); KidFun.jingle([523,659,784,1047,1319],.08); hearts(); wi++; hud(); speak(["好好食呀！多謝你！","嘩，好味呀！","食得好開心呀！","多謝晒！真係好食！","飽喇！多謝你呀！"][(wi-1)%5]);
+  await wait(2300); while(resting()) await wait(400); if(r!==run) return;
+  if(wi<L().n.length) startAsk(); else finish(r);
+}
+function hearts(){ const M=$("mon").getBoundingClientRect(); for(let i=0;i<(calm?2:8);i++){ const e=document.createElement("div"); e.className="bit"; e.textContent=["💖","⭐","💛"][i%3]; e.style.cssText=`left:${M.left+M.width*(.2+Math.random()*.6)}px;top:${M.top+M.height*.3}px;font-size:${5+Math.random()*4}vmin`; document.body.append(e); e.animate([{transform:"scale(.3)",opacity:1},{transform:`translate(${(Math.random()-.5)*90}px,${-M.height*.35}px) scale(1.1)`,opacity:0}],{duration:1200+i*110,easing:"ease-out"}).onfinish=()=>e.remove(); } }
+async function finish(r){
+  if(lv<LEVELS.length-1) KidFun.reach("feed",lv+1); map.draw();
+  await KidFun.award("shop"); while(resting()) await wait(400); if(r!==run) return;
+  $("learned").innerHTML=[...new Set(eaten)].slice(0,5).map(k=>`<button data-k="${k}"><img src="${src(k)}" alt="">${FOOD[k][0]}</button>`).join("");
+  KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:lv<LEVELS.length-1?"小怪獸飽喇！":"餵食大師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！小怪獸食得好飽喇！");
+}
+function newGame(i){ if(resting()) return; run++; drop(); wi=0; lv=i; eaten=[]; bag=[]; $("mon").innerHTML=["idle","open","chew","win"].map(p=>`<img data-p="${p}" src="${mon(i,p)}" alt="">`).join(""); KidFun.backdrop($("gameScreen"),L().bg,66); engaged=true; lastTick=Date.now(); showScreen("gameScreen"); startAsk(); }
+
+/* ================= 撳或者拖 ================= */
+let drag=null;
+function drop(){ if(drag){ if(drag.g) drag.g.remove(); drag.f.el.style.opacity=""; drag=null; } }
+const overM=(x,y)=>{ const r=$("mon").getBoundingClientRect(); return x>r.left&&x<r.right&&y>r.top&&y<r.bottom; };
+$("belt").addEventListener("pointerdown",e=>{ const el=e.target.closest(".food"), f=foods.find(f=>f.el===el); if(!f||busy||drag||resting()||el.classList.contains("used")) return; e.preventDefault(); drag={ f, id:e.pointerId, x:e.clientX, y:e.clientY, g:null }; });
+addEventListener("pointermove",e=>{ if(!drag||e.pointerId!==drag.id) return; const d=drag; if(!d.g){ if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<9) return; const b=d.f.el.firstElementChild.getBoundingClientRect(); d.g=new Image(); d.g.src=src(d.f.k); d.g.className="fly"; d.g.style.width=b.width+"px"; d.g.style.height=b.height+"px"; d.w=b.width; d.h=b.height; document.body.append(d.g); d.f.el.style.opacity=L().color?".25":""; face("open"); }
+  d.g.style.left=e.clientX-d.w/2+"px"; d.g.style.top=e.clientY-d.h*.6+"px"; });
+addEventListener("pointerup",e=>{ if(!drag||e.pointerId!==drag.id) return; const d=drag, b=d.g&&d.g.getBoundingClientRect(); drop(); if(!d.g||overM(e.clientX,e.clientY)) choose(d.f,b); else face("idle"); });
+addEventListener("pointercancel",e=>{ if(drag&&e.pointerId===drag.id){ drop(); face("idle"); } });
+$("belt").addEventListener("keydown",e=>{ const f=foods.find(f=>f.el===e.target); if(f&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); choose(f); } });
+
+const map=KidFun.levelMap($("startScreen"),null,{ id:"feed", icons:LEVELS.map(l=>`<img class="kfPic" src="/assets/art/3d/${l.icon}.webp?v=2" alt="" draggable="false">`), label:"第", pick:newGame });
+$("playBtn").addEventListener("click",()=>newGame(map.current()));
+$("againBtn").addEventListener("click",()=>{ if(!resting()){ run++; showScreen("startScreen"); } });
+["sayBtn","hint","mon"].forEach(i=>$(i).addEventListener("click",()=>{ if(!busy) speak(ask()); }));
+$("learned").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) speak(FOOD[b.dataset.k][0]); });
+["gesturestart","contextmenu","dragstart"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+
+document.body.dataset.kf="feed"; $("startScreen").style.backgroundImage=KidFun.art("bg-literacy"); KidFun.music("shop"); KidFun.bookButton($("startScreen"));
+KidFun.dress($("coverGirl"),"3d/of-0-idle"); $("me").querySelectorAll("img").forEach(i=>KidFun.dress(i,"3d/of-0-"+i.dataset.p));
+
+/* ===== 護眼時間限制（全平台共用）：玩 10 分鐘抖 10 分鐘 ===== */
+const LIMIT=10*60*1000, get=k=>{ try{ return Number(localStorage.getItem(k))||0; }catch(e){ return 0; } }, put=(k,v)=>{ try{ localStorage.setItem(k,String(v)); }catch(e){} };
+let playMs=get("wg_playMs"), restUntil=get("wg_restUntil"), lastTick=0, engaged=false;
+function resting(){ return $("restScreen").classList.contains("show"); }
+const fmtTime=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+function resetIdle(){ const a=get("wg_lastActive"); if(restUntil<=Date.now()&&playMs>0&&a&&Date.now()-a>=LIMIT){ playMs=0; put("wg_playMs",0); } }
+function enterRest(){ drop(); $("restScreen").classList.add("show"); $("restTimer").textContent=fmtTime(restUntil-Date.now()); speak("玩咗好耐喇，抖一抖，合埋眼休息吓，等陣再玩啦",true); }
+function endRest(){ $("restScreen").classList.remove("show"); playMs=0; restUntil=0; lastTick=0; engaged=$("gameScreen").classList.contains("show"); put("wg_playMs",0); try{ localStorage.removeItem("wg_restUntil"); }catch(e){} if(engaged&&!busy) nudge(1000); }
+function timeTick(){ const now=Date.now();
+  if(restUntil>now){ if(!resting()) enterRest(); $("restTimer").textContent=fmtTime(restUntil-now); return; }
+  if(resting()){ endRest(); return; }
+  if(engaged&&document.visibilityState==="visible"){ if(lastTick) playMs+=now-lastTick; lastTick=now; put("wg_playMs",playMs); put("wg_lastActive",now); if(playMs>=LIMIT){ restUntil=now+LIMIT; put("wg_restUntil",restUntil); enterRest(); } }
+  else lastTick=now; }
+setInterval(timeTick,1000);
+document.addEventListener("visibilitychange",()=>{ lastTick=0; if(document.visibilityState==="visible") resetIdle(); });
+resetIdle(); if(restUntil>Date.now()) enterRest();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f28d4375be774f74a246a442967a04f9"}'></script>
+</body>
+</html>
