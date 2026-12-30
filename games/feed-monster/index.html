@@ -63,7 +63,7 @@
 
 <div id="startScreen" class="screen show kfCover">
   <h1 class="title">餵餵小怪獸</h1>
-  <div class="kfStage"><img id="coverGirl" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/mon-0-open.webp?v=1" alt=""></div>
+  <div class="kfStage"><img id="coverGirl" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/mon-0-open.webp?v=2" alt=""></div>
 </div>
 
 <div id="gameScreen" class="screen">
@@ -102,7 +102,7 @@ const LEVELS=[
   { bg:"snow",   icon:"w-ice-cream",  tray:4, pool:ALL,  n:[[1,1],[2,1],[1,2],[2,2],[3,1]] },
   { bg:"space",  icon:"w-rocket",     tray:4, pool:ALL,  n:[[2,1],[1,3],[2,2],[3,2],[4,1]], ok:1 },
 ];
-const src=k=>`/assets/art/3d/w-${k}.webp?v=2`, mon=(i,p)=>`/assets/art/3d/mon-${i}-${p}.webp?v=1`, pic=k=>`<img src="${src(k)}" alt="" draggable="false">`;
+const src=k=>`/assets/art/3d/w-${k}.webp?v=2`, mon=(i,p)=>`/assets/art/3d/mon-${i}-${p}.webp?v=2`, pic=k=>`<img src="${src(k)}" alt="" draggable="false">`;
 const D=["","一","兩","三","四","五","六"], qty=(n,k)=>D[n]+FOOD[k][1];
 
 /* ================= 聲 ================= */
@@ -117,6 +117,8 @@ const L=()=>LEVELS[lv], left=()=>Q.want.reduce((s,w)=>s+Math.max(0,w.n-w.got),0)
 const showScreen=id=>{ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); };
 const girl=p=>document.querySelectorAll("#me img").forEach(i=>i.classList.toggle("on",i.dataset.p===p));
 function face(p,cls,ms){ clearTimeout(faceT); const m=$("mon"); m.querySelectorAll("img").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); m.classList.remove("chew","no","joy","come"); if(cls){ void m.offsetWidth; m.classList.add(cls); } if(ms) faceT=setTimeout(()=>face(drag?"open":"idle"),ms); }
+/* 眨眼：疊喺 idle 上面 0.14 秒 */
+(function blink(){ setTimeout(blink,2200+rand(2600)); const a=$("mon").querySelector('img[data-p="idle"].on'), b=a&&$("mon").querySelector('img[data-p="blink"]'); if(!b||calm||!b.naturalWidth) return; b.classList.add("on"); try{ b.getAnimations()[0].currentTime=a.getAnimations()[0].currentTime; }catch(e){} setTimeout(()=>b.classList.remove("on"),140); })();
 const ask=()=>Q.want[0].c?`我想食，${D[Q.want[0].n]}樣，${COLOR[Q.want[0].c][0]}嘅嘢！`:"我想食，"+Q.want.map(w=>qty(w.n,w.k)+FOOD[w.k][0]).join("，同")+"！";
 function hud(){ $("stars").innerHTML=L().n.map((_,i)=>`<i class="${i<wi?"on":""}">${KidFun.pic3("star")}</i>`).join(""); }
 function drawAsk(){
@@ -140,7 +142,7 @@ async function startAsk(){
   foods=mix(tray).map(k=>{ const el=document.createElement("button"); el.className="food"; el.setAttribute("aria-label",FOOD[k][0]); el.innerHTML=pic(k); return { k, el }; }); $("belt").replaceChildren(...foods.map(f=>f.el));
   face("idle",wi?"":"come"); speak((wi?"":"肚餓喇！")+ask()); await wait(650); if(r!==run) return; busy=false; nudge();
 }
-function no(f,t){ miss++; unglow(); f.el.classList.remove("bad"); void f.el.offsetWidth; f.el.classList.add("bad"); face("idle","no",700); KidFun.jingle([330,262],.12,"sine",.12); speak(t); help(); }
+function no(f,t){ miss++; unglow(); f.el.classList.remove("bad"); void f.el.offsetWidth; f.el.classList.add("bad"); face("no","no",1000); KidFun.jingle([330,262],.12,"sine",.12); speak(t); help(); }
 function choose(f,from){
   if(busy||resting()||f.el.classList.contains("used")) return; nudge(); const w=wantOf(f.k), nm=FOOD[f.k][0];
   if(!w){ no(f,Q.want[0].c?`${nm}係${COLOR[FOOD[f.k][2]][0]}。我想食${COLOR[Q.want[0].c][0]}嘅嘢`:`呢個係${nm}。${ask()}`); return; }
@@ -154,7 +156,7 @@ function choose(f,from){
 }
 function count(n){ const M=$("mon").getBoundingClientRect(), e=document.createElement("div"); e.className="cnt"; e.textContent=n; e.style.cssText=`left:${M.left+M.width*.86}px;top:${M.top+M.height*.12}px`; document.body.append(e); e.animate([{transform:"translate(-50%,0) scale(.3)",opacity:0},{transform:"translate(-50%,-10%) scale(1.15)",opacity:1,offset:.25},{transform:"translate(-50%,-14%) scale(1)",opacity:1,offset:.75},{transform:"translate(-50%,-50%) scale(.9)",opacity:0}],{duration:1000}).onfinish=()=>e.remove(); setTimeout(()=>e.remove(),1300); }
 function crumbs(k){ if(calm) return; const M=$("mon").getBoundingClientRect(), c=(COLOR[FOOD[k][2]]||["","#f2c078"])[1]; for(let i=0;i<9;i++){ const e=document.createElement("div"), z=6+rand(9); e.className="bit"; e.style.cssText=`left:${M.left+M.width*(.42+Math.random()*.16)}px;top:${M.top+M.height*.62}px;width:${z}px;height:${z}px;background:${c}`; document.body.append(e); const d=(Math.random()-.5)*M.width*.7; e.animate([{transform:"none",opacity:1},{transform:`translate(${d*.7}px,${-20-rand(40)}px)`,offset:.4},{transform:`translate(${d}px,${M.height*.3}px)`,opacity:0}],{duration:700+rand(300)}).onfinish=()=>e.remove(); setTimeout(()=>e.remove(),1300); } }
-$("okBtn").addEventListener("click",()=>{ if(busy||resting()||flying) return; nudge(); if(left()){ miss++; face("idle","no",700); KidFun.jingle([330,262],.12,"sine",.12); const w=Q.want.find(w=>w.got<w.n); speak(`仲未夠呀！我要${qty(w.n,w.k)}${FOOD[w.k][0]}，${w.got?"食咗"+qty(w.got,w.k):"一"+FOOD[w.k][1]+"都未食"}`); help(); return; }
+$("okBtn").addEventListener("click",()=>{ if(busy||resting()||flying) return; nudge(); if(left()){ miss++; face("no","no",1000); KidFun.jingle([330,262],.12,"sine",.12); const w=Q.want.find(w=>w.got<w.n); speak(`仲未夠呀！我要${qty(w.n,w.k)}${FOOD[w.k][0]}，${w.got?"食咗"+qty(w.got,w.k):"一"+FOOD[w.k][1]+"都未食"}`); help(); return; }
   busy=true; clearTimeout(hintT); unglow(); yum(run,1); });
 async function yum(r,now){
   Q.want.forEach(w=>eaten.push(w.k||foods.find(f=>FOOD[f.k][2]===w.c).k)); if(!now) await wait(1000); if(r!==run) return;
@@ -169,7 +171,7 @@ async function finish(r){
   $("learned").innerHTML=[...new Set(eaten)].slice(0,5).map(k=>`<button data-k="${k}"><img src="${src(k)}" alt="">${FOOD[k][0]}</button>`).join("");
   KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:lv<LEVELS.length-1?"小怪獸飽喇！":"餵食大師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！小怪獸食得好飽喇！");
 }
-function newGame(i){ if(resting()) return; run++; drop(); wi=0; lv=i; eaten=[]; bag=[]; $("mon").innerHTML=["idle","open","chew","win"].map(p=>`<img data-p="${p}" src="${mon(i,p)}" alt="">`).join(""); KidFun.backdrop($("gameScreen"),L().bg,66); engaged=true; lastTick=Date.now(); showScreen("gameScreen"); startAsk(); }
+function newGame(i){ if(resting()) return; run++; drop(); wi=0; lv=i; eaten=[]; bag=[]; $("mon").innerHTML=["idle","open","chew","win","no","blink"].map(p=>`<img data-p="${p}" src="${mon(i,p)}" alt="">`).join(""); KidFun.backdrop($("gameScreen"),L().bg,66); engaged=true; lastTick=Date.now(); showScreen("gameScreen"); startAsk(); }
 
 /* ================= 撳或者拖 ================= */
 let drag=null;
