@@ -479,6 +479,7 @@ const PAGES = [
   { id:"write", zh:"寫字魔法師", items:[["🪄","魔法棒","magic wand"],["🖍️","蠟筆","crayon"],["📖","魔法書","spell book"],["🖌️","毛筆","brush"],["📏","間尺","ruler"],["🧽","擦膠","eraser"],["🖋️","墨水","ink"],["🎒","書包","school bag"]] },
   { id:"math", zh:"加減大冒險", items:[["👑","皇冠","crown"],["💎","鑽石","diamond"],["🏅","獎牌","medal"],["🔮","水晶球","crystal ball"],["🎈","氣球","balloon"],["🌟","星星","star"],["🏰","城堡","castle"],["🐲","小龍","dragon"]] },
   { id:"english", zh:"英文大擂台", items:[["🥊","拳套","boxing glove"],["⚽","足球","football"],["🏀","籃球","basketball"],["🎸","結他","guitar"],["🥁","鼓","drum"],["🎺","喇叭","trumpet"],["🎨","顏料","paint"],["🏆","獎盃","trophy"]] },
+  { id:"phonics", zh:"拼音小火箭", items:[["🪐","行星","planet"],["👽","外星人","alien"],["🛰️","人造衛星","satellite"],["🔭","望遠鏡","telescope"],["☄️","彗星","comet"],["🌍","地球","earth"],["🧑‍🚀","太空頭盔","space helmet"],["🚙","月球車","moon car"]] },
   { id:"castle", zh:"守城小英雄", items:[["🐙","八爪魚","octopus"],["🐳","鯨魚","whale"],["🐬","海豚","dolphin"],["🦀","螃蟹","crab"],["🐠","熱帶魚","fish"],["🐢","海龜","turtle"],["🦕","長頸龍","dinosaur"],["🦖","暴龍","T rex"]] },
   { id:"train", zh:"小火車排排坐", items:[["🚀","火箭","rocket"],["🚁","直升機","helicopter"],["🚒","消防車","fire engine"],["🚓","警車","police car"],["🚜","拖拉機","tractor"],["⛵","帆船","sailing boat"],["🎡","摩天輪","ferris wheel"],["🛸","飛碟","flying saucer"]] },
   { id:"shop", zh:"小小超市", items:[["🍦","雪糕","ice cream"],["🍰","蛋糕","cake"],["🥛","牛奶","milk"],["🍞","麵包","bread"],["🍓","士多啤梨","strawberry"],["🍍","菠蘿","pineapple"],["🍉","西瓜","watermelon"],["🤖","機械人","robot"]] },
