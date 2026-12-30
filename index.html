@@ -72,6 +72,17 @@
   .subj .toParents { flex:none; min-height:60px; display:flex; align-items:center; padding:0 16px; border-left:3px solid #eadcbd; margin-left:4px; }
   .c-zh { --c:#d93a4e !important; --d:#9f1f31 !important; } .c-en { --c:#1f74d8 !important; --d:#114d96 !important; } .c-math { --c:#2a8f3c !important; --d:#176325 !important; }
 
+  /* 今日任務：三格遊戲 + 禮物盒 */
+  .mission { position:relative; z-index:21; width:calc(100% - 40px); max-width:1080px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:22px; padding:12px 20px 14px 24px; border-radius:30px; background:#5b3fb8; box-shadow:0 7px 0 #3b2585; margin-bottom:6px; } .mission[hidden] { display:none; }
+  .mission button { font-family:inherit; border:0; padding:0; background:none; cursor:pointer; }
+  #mSay { color:#fff; text-align:left; font-weight:900; font-size:29px; line-height:1.15; } #mSay small { display:block; margin-top:6px; font-size:18px; font-weight:900; color:#ffe27a; }
+  #mSlots { display:flex; justify-content:center; gap:16px; }
+  #mSlots a { position:relative; flex:0 1 142px; min-width:0; aspect-ratio:4/3; border-radius:20px; background:#fff; padding:5px; box-shadow:0 5px 0 #3b2585; } #mSlots a:active { transform:translateY(3px); box-shadow:0 2px 0 #3b2585; }
+  #mSlots img { display:block; width:100%; height:100%; object-fit:cover; border-radius:15px; } #mSlots a.ok { background:#ffd84a; }
+  #mSlots .tk { position:absolute; right:-9px; bottom:-9px; width:46px; height:46px; object-fit:contain; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+  #mGift { width:112px; height:112px; border-radius:50% !important; background:#7a5fd6 !important; display:flex; align-items:center; justify-content:center; } #mGift img { width:80px; height:80px; object-fit:contain; }
+  #mGift.ready { background:#ffd84a !important; box-shadow:0 0 0 7px rgba(255,216,74,.4); } #mGift.ready img { animation:gift .8s ease-in-out infinite; } #mGift.got { background:#fff !important; } @keyframes gift { 0%,100% { transform:rotate(-8deg); } 50% { transform:rotate(8deg) scale(1.12); } }
+
   /* 分類標題 */
   .block { width:100%; max-width:1120px; padding:0 20px; scroll-margin-top:92px; } .block[hidden] { display:none; }
   .sectitle { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-weight:900; color:#3b2a68; font-size:29px; line-height:1.2; }
@@ -112,18 +123,19 @@
   .lv .l { font-family:'Baloo 2','Chiron GoRound TC',sans-serif; font-weight:800; font-size:27px; line-height:1; margin-top:7px; }
   .decks.one .lv { gap:16px; } .decks.one .lv .pp,.decks.one .lv .pp img { height:130px; }
 
-  @media(max-width:900px){ .hero { grid-template-columns:132px minmax(0,1fr) 210px; column-gap:12px; } #girl { height:170px; } .brandLogo .mascot { width:56px; } .brandLogo .word { font-size:44px; } .hbtns { grid-template-columns:repeat(3,92px); gap:10px; } .hbtns > * { height:98px; font-size:17px; border-radius:22px; } .hbtns img { height:52px; width:70px; }
+  @media(max-width:900px){ .mission { gap:16px; padding-left:20px; } #mSay { font-size:25px; } #mGift { width:92px; height:92px; } #mGift img { width:66px; height:66px; } .hero { grid-template-columns:132px minmax(0,1fr) 210px; column-gap:12px; } #girl { height:170px; } .brandLogo .mascot { width:56px; } .brandLogo .word { font-size:44px; } .hbtns { grid-template-columns:repeat(3,92px); gap:10px; } .hbtns > * { height:98px; font-size:17px; border-radius:22px; } .hbtns img { height:52px; width:70px; }
     #go .row { font-size:23px; min-height:52px; } .decks { grid-template-columns:1fr; } .info { flex-wrap:wrap; gap:7px 8px; } .meta { order:3; flex:1 0 100%; } .stk { margin-left:auto; } }
   @media(max-width:620px){ body { gap:24px; } header { padding:max(12px,env(safe-area-inset-top)) 14px 46px; }
     .hero { grid-template-columns:104px minmax(0,1fr); grid-template-areas:"brand brand" "girl go" "dock dock"; gap:12px 8px; } #girl { height:156px; margin-bottom:0; } .brandLogo .mascot { width:48px; } .brandLogo .word { font-size:40px; }
     #go { border-radius:24px; padding:6px; box-shadow:0 6px 0 #f59a12,0 12px 18px rgba(20,60,40,.25); } #go .pic { aspect-ratio:4/2.65; border-radius:18px; } #go .row { min-height:48px; margin-top:6px; font-size:22px; border-radius:17px; }
     .hbtns { justify-self:stretch; grid-template-columns:repeat(3,1fr); gap:10px; } .hbtns > * { height:84px; } .hbtns img { height:44px; } .hbtns b { right:-3px; }
+    .mission { width:calc(100% - 28px); grid-template-columns:minmax(0,1fr) auto; gap:10px 12px; padding:12px 14px 18px; border-radius:24px; } #mSay { font-size:24px; } #mSay small { font-size:17px; margin-top:4px; } #mGift { width:70px; height:70px; } #mGift img { width:50px; height:50px; } #mSlots { grid-column:1/-1; grid-row:2; gap:10px; } #mSlots a { flex:1 1 0; border-radius:16px; padding:4px; } #mSlots img { border-radius:12px; } #mSlots .tk { width:36px; height:36px; right:-5px; }
     .block { padding:0 14px; } .subj { padding:8px 10px 12px; } .subj > div { gap:7px; } .subj button { flex-direction:column; gap:5px; border-radius:17px; min-height:68px; font-size:17px; } .subj button i { font-size:15px; padding:6px 7px 4px; min-width:32px; border-radius:9px; } .subj button i img { height:24px; } .subj button[data-f=all] i { padding:5px 0 3px; } .subj .toParents { display:none; }
     .sectitle { font-size:25px; } .sectitle img { height:38px; }
     .games { grid-template-columns:repeat(2,1fr); gap:18px 12px; } .card { border-radius:22px; padding:6px; } .thumb { border-radius:17px; } .info { padding:9px 4px 5px; } .badge { font-size:15px; padding:6px 9px 7px; } .meta { font-size:16px; } .tag { font-size:13px; right:6px; bottom:6px; padding:4px 9px 5px; }
     .deck { padding:12px 10px 15px; border-radius:24px; } .lv,.decks.one .lv { gap:7px; } .lv a { border-radius:18px; } .lv .pp,.lv .pp img,.decks.one .lv .pp,.decks.one .lv .pp img { height:62px; } .lv .w { font-size:17px; } .lv .l { font-size:23px; } }
   @media(max-height:480px) and (orientation:landscape){ .subj { position:static; } }
-  @media(prefers-reduced-motion:reduce){ #girl { animation:none; } .card,.cover,#go { transition:none; } }
+  @media(prefers-reduced-motion:reduce){ #girl,#mGift img { animation:none !important; } .card,.cover,#go { transition:none; } }
 
   /* 廣告位 */
   .ad-zone { z-index:1; width:100%; max-width:760px; }
@@ -191,6 +203,9 @@
   </header>
 
   <main>   <!-- 科目列只會喺呢個範圍黐頂，去到家長專區就唔再遮住 -->
+  <section class="mission" id="mission" aria-label="今日任務" hidden>
+    <button id="mSay">今日任務<small></small></button><div id="mSlots"></div><button id="mGift"><img src="assets/art/3d/w-gift.webp?v=2" alt=""></button>
+  </section>
   <nav class="subj" aria-label="揀科目"><div id="subj">
     <button data-f="all" aria-pressed="true"><i><img src="assets/art/3d/w-rainbow.webp?v=2" alt=""></i>全部</button>
     <button data-f="zh" class="c-zh" aria-pressed="false"><i>字</i>中文</button>
@@ -396,7 +411,7 @@
   </script>
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261230a"></script>
+  <script src="games/shared/kidfun.js?v=20261230b"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
@@ -415,9 +430,28 @@
     }
     // 房間掣上面嘅數字 = 仲未入房睇過嘅新獎品（同 room.js 一樣用 wg_room.seen）
     function news(){ var seen=[]; try{ seen=JSON.parse(localStorage.getItem('wg_room')).seen||[]; }catch(e){}
-      var o=K.owned(), n=0; K.PAGES.forEach(function(p){ if(p.id!=='shop') p.items.forEach(function(i){ if(o.indexOf(i[0])>=0 && seen.indexOf('p-'+i[2].toLowerCase().replace(/ /g,'-'))<0) n++; }); });
+      var o=K.owned(), n=0; K.gifts().forEach(function(k){ if(seen.indexOf('g-'+k)<0) n++; }); K.PAGES.forEach(function(p){ if(p.id!=='shop') p.items.forEach(function(i){ if(o.indexOf(i[0])>=0 && seen.indexOf('p-'+i[2].toLowerCase().replace(/ /g,'-'))<0) n++; }); });
       var b=document.getElementById('roomNew'); b.hidden=!n; b.textContent=n; }
-    paint(); news(); window.addEventListener('pageshow', function(){ paint(); news(); });
+    /* 今日任務：玩過嘅遊戲打星，其餘格建議一個中文、一個英文、一個數學（日日唔同）。玩邊個都計 */
+    var ms=document.getElementById('mission'), mg=document.getElementById('mGift'), slots=document.getElementById('mSlots'), cards=[].slice.call(document.querySelectorAll('.card')), any=cards.concat([].slice.call(document.querySelectorAll('.lv a')));
+    function idOf(a){ return a.getAttribute('href').split('/')[1]; }
+    function find(id){ return any.filter(function(a){ return idOf(a)===id; })[0]; }
+    function subjOf(a){ return a.dataset.s||(/-en-/.test(idOf(a))?'en':'zh'); }
+    function mission(){
+      var s=K.day(), y=s.d.split('-'), n=Math.floor(Date.UTC(+y[0],y[1]-1,+y[2])/864e5), done=s.g.map(find).filter(Boolean).slice(0,K.NEED), show=done.slice(), subs=['zh','en','math'].filter(function(x){ return !done.some(function(a){ return subjOf(a)===x; }); });
+      subs.concat(['zh','en','math']).forEach(function(x,i){ if(show.length>=K.NEED) return; var l=cards.filter(function(a){ return a.dataset.s===x && show.indexOf(a)<0; }); if(l.length) show.push(l[(n+i*Math.floor(n/3))%l.length]); });
+      slots.innerHTML=show.map(function(a){ var ok=done.indexOf(a)>=0, nm=a.querySelector('.name'), c=a.dataset.cover||a.querySelector('.cover').getAttribute('src');
+        return '<a class="'+(ok?'ok':'')+'" href="'+a.getAttribute('href')+'" aria-label="'+(nm?nm.textContent:a.getAttribute('aria-label'))+(ok?'，玩咗':'')+'"><img src="'+c+'" alt="">'+(ok?'<img class="tk" src="assets/art/3d/star.webp?v=2" alt="">':'')+'</a>'; }).join('');
+      var full=done.length>=K.NEED, got=s.got; mg.className=got?'got':full?'ready':''; mg.setAttribute('aria-label',got?'今日嘅禮物':full?'開禮物':'禮物，仲未開得');
+      mg.firstElementChild.src=got&&got!=='sticker'?K.giftSrc(got):'assets/art/3d/'+(got?'star':'w-gift')+'.webp?v=2';
+      document.querySelector('#mSay small').textContent=got?'聽日再玩！':full?'撳禮物！':'玩 3 個遊戲'; ms.hidden=false; return { left:K.NEED-done.length, got:got };
+    }
+    function tell(){ var m=mission(); K.say(m.got?'今日任務完成喇！聽日又有新禮物':m.left>0?'今日任務：再玩'+['','一','兩','三'][m.left]+'個遊戲，就有禮物！':'任務完成！撳開份禮物！','zh'); }
+    document.getElementById('mSay').addEventListener('click', tell);
+    mg.addEventListener('click', function(){ var m=mission(); if(m.got||m.left>0){ tell(); return; } K.openGift().then(function(){ mission(); paint(); news(); }); mission(); news(); });
+    slots.addEventListener('click', function(e){ var a=e.target.closest('a'); if(a) try{ localStorage.setItem('wg_last', a.getAttribute('href')); }catch(x){} });
+    function all(){ paint(); news(); mission(); }
+    all(); window.addEventListener('pageshow', all); document.addEventListener('visibilitychange', function(){ if(!document.hidden) all(); });
   })();
   </script>
 

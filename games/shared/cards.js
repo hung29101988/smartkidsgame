@@ -106,7 +106,7 @@ async function quiz(g){
   for(const q of mix(mine).slice(0,2)) await ask(q, mix([q,...mix(pool.filter(i=>i!==q)).slice(0,NOPT-1)]));
   $("fcQuiz").classList.remove("show"); done.add(g);
   while(resting()) await wait(500);   // 抖緊就等抖完先派貼紙
-  if(done.size%2===0) await KidFun.award(HOME,en?{lang:"en"}:undefined); else { KidFun.banner(en?"Great!":"叻叻！",1200); await wait(900); }
+  KidFun.played(); if(done.size%2===0) await KidFun.award(HOME,en?{lang:"en"}:undefined); else { KidFun.banner(en?"Great!":"叻叻！",1200); await wait(900); }
   girls();   // 啱啱解鎖新衫就即刻換
 }
 function ask(q,opts){ return new Promise(res=>{

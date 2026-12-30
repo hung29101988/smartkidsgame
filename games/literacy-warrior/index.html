@@ -425,7 +425,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261230a"></script>
+<script src="../shared/kidfun.js?v=20261230b"></script>
 <script>
 "use strict";
 
@@ -836,7 +836,7 @@ async function winBattle(){
     return;
   }
   state.level++;
-  KidFun.reach("literacy", state.level);
+  KidFun.reach("literacy", state.level); KidFun.played();
   await showVictory();   // 慶祝畫面
   if(state.level % 2 === 0) await KidFun.award("literacy");   // 每兩關一張貼紙
   startBattle();         // 新敵人出場

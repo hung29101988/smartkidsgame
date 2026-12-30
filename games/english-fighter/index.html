@@ -276,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261230a"></script>
+<script src="../shared/kidfun.js?v=20261230b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -522,7 +522,7 @@ async function winBattle(){
   const opp=$("oppSprite");
   opp.classList.remove("idle","hurt"); opp.parentElement.classList.add("faint"); girlPose("win");
   sfx.win(); burstFx(opp,"⭐",8); KidFun.banner("K.O.!",1300); KidFun.confetti(24); fansCheer();
-  await wait(1300);
+  await wait(1300); KidFun.played();
   if(state.level===1 || state.level>=state.levels.length-1) await KidFun.award("english",{lang:"en"});   // 打完第 2、第 4 關有貼紙
   if(state.level>=state.levels.length-1){ showResult(true); return; }
   state.level++;

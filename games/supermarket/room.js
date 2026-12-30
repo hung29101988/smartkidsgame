@@ -8,8 +8,9 @@ const GIFT=["bear","football"];   // 未買過嘢都有兩件玩具可以玩
 let R; try{ R=JSON.parse(localStorage.getItem("wg_room")); }catch(e){}
 R=R&&typeof R==="object"?R:{}; const okKey=k=>typeof k==="string"&&Object.prototype.hasOwnProperty.call(NAME,k);
 const PRIZE={}; KidFun.PAGES.forEach(p=>{ if(p.id!=="shop") p.items.forEach(([e,zh,en])=>{ PRIZE["p-"+en.toLowerCase().replace(/ /g,"-")]={e,zh,en}; }); });
-const nm=k=>PRIZE[k]?PRIZE[k].zh:NAME[k], pic=k=>PRIZE[k]?`<img src="${KidFun.stkSrc(PRIZE[k].e)}" alt="" draggable="false">`:img(k), en=k=>PRIZE[k]?PRIZE[k].en:k==="bear"?"teddy bear":k==="car"?"toy car":k==="rain-umbrella"?"umbrella":k.replace("-"," ");
-const prizes=()=>{ const o=new Set(KidFun.owned()); return Object.keys(PRIZE).filter(k=>o.has(PRIZE[k].e)); }, have=()=>[...prizes(),...R.own];
+KidFun.GIFTS.forEach(([k,zh,en])=>{ PRIZE["g-"+k]={g:k,zh,en}; });   // 今日任務嘅禮物（wg_gifts）
+const nm=k=>PRIZE[k]?PRIZE[k].zh:NAME[k], pic=k=>PRIZE[k]?`<img src="${PRIZE[k].g?KidFun.giftSrc(PRIZE[k].g):KidFun.stkSrc(PRIZE[k].e)}" alt="" draggable="false">`:img(k), en=k=>PRIZE[k]?PRIZE[k].en:k==="bear"?"teddy bear":k==="car"?"toy car":k==="rain-umbrella"?"umbrella":k.replace("-"," ");
+const prizes=()=>{ const o=new Set(KidFun.owned()), g=new Set(KidFun.gifts()); return Object.keys(PRIZE).filter(k=>PRIZE[k].g?g.has(PRIZE[k].g):o.has(PRIZE[k].e)); }, have=()=>[...prizes(),...R.own];
 R.own=[...new Set([...GIFT,...(Array.isArray(R.own)?R.own:[])])].filter(okKey);
 R.put=Object.fromEntries(Object.entries(R.put||{}).filter(([k,p])=>have().includes(k)&&Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))); R.wall=(R.wall|0)%WALLS.length; R.seen=Array.isArray(R.seen)?R.seen.filter(k=>PRIZE[k]):[];
 const save=()=>{ try{ localStorage.setItem("wg_room",JSON.stringify(R)); }catch(e){} };
@@ -66,6 +67,7 @@ function drawTray(){
 const boxOf=k=>box.querySelector(`[data-k="${k}"]`);
 const P=a=>new Set(a.split(" ").map(x=>"p-"+x)), BIG=P("castle ferris-wheel elephant giraffe whale dinosaur t-rex dragon rocket"),
   FLY=P("rocket helicopter flying-saucer balloon dragon satellite comet"), DRIVE=new Set([...P("fire-engine police-car tractor sailing-boat moon-car"),"car"]), SPIN=new Set([...P("ferris-wheel basketball football star medal crystal-ball diamond magic-wand planet earth screwdriver spanner"),"football"]), TUNE={"p-guitar":[330,392,494,659],"p-drum":[110,110,165,110],"p-trumpet":[523,659,784,1047]};
+["school","house","rainbow","bath","tram","steam-train","bicycle"].forEach(k=>BIG.add("g-"+k)); ["plane","kite","butterfly","bird","owl"].forEach(k=>FLY.add("g-"+k)); ["steam-train","bicycle","tram","snail"].forEach(k=>DRIVE.add("g-"+k)); ["top-hat","blocks"].forEach(k=>SPIN.add("g-"+k)); TUNE["g-telephone"]=[988,784,988,784,988,784];
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function hopItem(k,tap){   // 擺低 = 彈一彈；撳 = 每樣有自己嘅把戲（飛、開車、轉、奏樂）
   const b=boxOf(k); if(!b) return; const i=b.firstElementChild; i.getAnimations().forEach(a=>a.cancel());

@@ -1,6 +1,6 @@
 /* KidFun — 全站遊戲共用嘅「好玩」零件（冇 build step，直接 <script src>）
    貼紙簿 / 背景音樂 / 三連擊 / 關卡地圖 / 場景佈置 / 紙碎同大字
-   資料只存喺瀏覽器 localStorage：wg_stickers、wg_music、wg_lv_<game> */
+   資料只存喺瀏覽器 localStorage：wg_stickers、wg_music、wg_lv_<game>、wg_day、wg_gifts */
 (function(){
 "use strict";
 const store = {
@@ -59,6 +59,10 @@ css.textContent = `
 .kfMap button em{ position:absolute; right:-1vmin; bottom:-1vmin; width:4.4vmin; height:4.4vmin; border-radius:50%; font:800 2.9vmin/4.4vmin 'Baloo 2',sans-serif;
   background:#5fbf3f; color:#fff; }
 
+.kfDay{ position:fixed; z-index:160; left:50%; top:max(1.4vmin,env(safe-area-inset-top)); transform:translateX(-50%); display:flex; align-items:center; gap:1vmin; padding:1vmin 2.6vmin; border-radius:50vmax; background:#fff; box-shadow:0 .8vmin 0 #f59a12,0 1.6vmin 3vmin rgba(40,30,80,.35); color:#8a3d00; font:900 max(16px,4.4vmin)/1 'Chiron GoRound TC',"PingFang HK",sans-serif; white-space:nowrap; pointer-events:none; animation:kfDay .5s cubic-bezier(.34,1.56,.64,1); }
+.kfDay img{ display:block; width:max(26px,7vmin); height:max(26px,7vmin); object-fit:contain; } .kfDay i:not(.on) img{ filter:grayscale(1); opacity:.3; } .kfDay b{ margin-left:.8vmin; } @keyframes kfDay{ from{ transform:translate(-50%,-160%); } }
+.kfGo{ display:flex; align-items:center; gap:3vmin; } .kfGo a,.kfGo button{ height:max(56px,13vmin); border:.8vmin solid #fff; border-radius:50vmax; color:#fff; font:900 max(20px,5.4vmin)/1 'Chiron GoRound TC',"PingFang HK",sans-serif; cursor:pointer; } .kfGo a{ display:flex; align-items:center; gap:1.4vmin; padding:0 4vmin; text-decoration:none; background:#e0487f; box-shadow:0 1vmin 0 #9c2453; } .kfGo a img{ height:9vmin; width:auto; } .kfGo button{ width:max(56px,13vmin); padding:0; background:#8b7fb0; box-shadow:0 1vmin 0 #5b5080; }
+@media (prefers-reduced-motion: reduce){ .kfDay{ animation:none; } }
 .kfOver{ position:fixed; inset:0; z-index:150; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3vmin;
   background:radial-gradient(circle at 50% 42%,#fff6d0 0%,#ffdf8a 48%,#ffb95e 100%); font-family:'Baloo 2',"PingFang HK","PingFang TC",sans-serif; overflow:hidden; }
 .kfOver .rays{ position:absolute; left:50%; top:46%; width:200vmax; height:200vmax; margin:-100vmax 0 0 -100vmax;
@@ -453,6 +457,7 @@ function backdrop(box, name, horizon){
 function preload(names){ const go=()=>names.forEach(n=>{ new Image().src=ART+n+Q; }); document.readyState==="complete"?setTimeout(go,300):addEventListener("load",()=>setTimeout(go,300)); }
 /* 結算畫面：彩帶標題 + 角色 + 光芒 */
 function endSkin(screen, o){
+  played();   // 輸咗都算玩過
   screen.classList.add("kfEnd"); screen.classList.toggle("lose",!!o.lose); screen.querySelectorAll(":scope > .kfRays, :scope > .kfRibbon, :scope > .kfHero").forEach(e=>e.remove());
   screen.querySelectorAll(".endEmoji,#resultEmoji,.stitle,.endTitle").forEach(e=>e.style.display="none");
   const r=mk("kfRays"), t=mk("kfRibbon"), h=mk("kfHero",`<img src="${ART}${o.img.includes("/")?o.img:"spr-"+o.img}${Q}" alt=""><span>${o.lose?"💪":pic3("w-trophy")}</span>`); t.textContent=o.title; dress(h.querySelector("img"),o.img); screen.prepend(r,t,h);
@@ -530,8 +535,41 @@ function openFits(){
   paint(); FITS.forEach(f=>{ if(n>=f[3]) new Image().src=fitSrc(f[0],"win"); }); el.querySelector(".kfX").focus({preventScroll:true});
 }
 
+/* ================= 今日任務 =================
+   每日玩 3 個唔同遊戲（過一關就算）就有份禮物擺入「我的房間」。冇連續日數，漏咗一日唔會失去任何嘢。
+   wg_day = {d:日子, g:[玩過嘅遊戲資料夾名], got:今日攞咗嘅禮物}；wg_gifts = [禮物 id]。id 唔好改，改咗小朋友會唔見禮物 */
+const NEED=3, GIFTS=[["telephone","電話","telephone"],["watch","手錶","watch"],["chair","凳仔","chair"],["blocks","積木","blocks"],["steam-train","蒸汽火車","steam train"],["plane","飛機","plane"],["bicycle","單車","bicycle"],["kite","風箏","kite"],["rainbow","彩虹","rainbow"],["snowman","雪人","snowman","prop"],
+  ["penguin","企鵝","penguin"],["owl","貓頭鷹","owl"],["snail","蝸牛","snail"],["butterfly","蝴蝶","butterfly"],["queen","皇后","queen"],["bath","浴缸","bath"],["top-hat","高帽","top hat"],["tulip","鬱金香","tulip","prop"],["cactus","仙人掌","cactus","prop"],["mushroom","蘑菇","mushroom","prop"],
+  ["school","學校","school"],["tram","電車","tram"],["monkey","馬騮","monkey"],["bird","雀仔","bird"],["tiger","老虎","tiger"],["mouse","老鼠","mouse"],["chick","雞仔","chick"],["word-machine","拼字機","word machine"],["house","小屋","house","prop"],["sheep","綿羊","sheep"]];
+const giftSrc=k=>{ const g=GIFTS.find(g=>g[0]===k); return `${ART}3d/${g&&g[3]||"w"}-${k}.webp?v=${g&&g[3]?1:2}`; };
+const today=()=>{ const d=new Date(), z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); };
+const readJ=k=>{ try{ return JSON.parse(store.get(k)); }catch(e){ return null; } };
+function day(){ const r=readJ("wg_day"), t=today(); return r&&r.d===t&&Array.isArray(r.g)?{ d:t, g:r.g.filter(x=>typeof x==="string"), got:r.got||"" }:{ d:t, g:[], got:"" }; }
+function gifts(){ const a=readJ("wg_gifts"); return Array.isArray(a)?GIFTS.map(g=>g[0]).filter(k=>a.includes(k)):[]; }
+// 過咗一關就叫一次；同一個遊戲一日只計一次
+function played(){
+  const m=location.pathname.match(/\/games\/([\w-]+)\//), s=day(); if(!m||s.g.includes(m[1])||s.g.length>=NEED) return;
+  s.g.push(m[1]); store.set("wg_day",JSON.stringify(s)); const n=s.g.length;
+  const t=mk("kfDay",pic3("w-gift")+Array.from({length:NEED},(_,i)=>`<i class="${i<n?"on":""}">${pic3("star")}</i>`).join("")+(n>=NEED?"<b>返主頁開禮物！</b>":""),document.body); t.setAttribute("role","status"); t.setAttribute("aria-label",`今日任務 ${n}/${NEED}`); setTimeout(()=>t.remove(),n>=NEED?6000:4200);
+}
+/* 主頁開任務禮物。先儲存，再播動畫：中途閂咗都唔會唔見 */
+function openGift(){
+  const s=day(); if(s.g.length<NEED||s.got) return Promise.resolve(null);
+  const have=gifts(), left=GIFTS.filter(g=>!have.includes(g[0]));
+  if(!left.length){ s.got="sticker"; store.set("wg_day",JSON.stringify(s)); return award(""); }   // 30 樣齊晒就送貼紙
+  const g=pick(left); have.push(g[0]); s.got=g[0]; store.set("wg_gifts",JSON.stringify(have)); store.set("wg_day",JSON.stringify(s)); new Image().src=giftSrc(g[0]);
+  return new Promise(res=>{
+    const el=mk("kfOver",`<div class="rays"></div>`,document.body), h=mk("kfTitle","",el), b=document.createElement("button"); el.setAttribute("role","dialog"); el.setAttribute("aria-label","今日任務禮物"); h.textContent="任務完成！";
+    b.className="kfGift"; b.innerHTML=`<img src="${ART}3d/w-gift.webp?v=2" alt="" draggable="false">`; b.setAttribute("aria-label","撳開份禮物"); el.appendChild(b); b.focus({preventScroll:true}); jingle([659,784,988],.1); say("任務完成！撳開份禮物！"); let opened=false;
+    const open=()=>{ if(opened) return; opened=true; const k=mk("kfStk big","",null); k.innerHTML=`<img src="${giftSrc(g[0])}" alt="">`; b.replaceWith(k); h.textContent=g[1]+"！"; jingle([523,659,784,1047,1319,1568],.08); confetti(60); say("送畀你："+g[1]+"！擺入房間啦");
+      const r=mk("kfGo",`<a href="/games/supermarket/#room">${pic3("w-bear")}擺入房間</a><button aria-label="關閉">✕</button>`,el); r.querySelector("button").addEventListener("click",()=>{ el.remove(); res(g[0]); }); };
+    b.addEventListener("click",open); setTimeout(open,6000);
+  });
+}
+
 /* 開禮物攞貼紙。先攞呢隻遊戲嗰頁，齊咗先攞其他頁 */
 function award(id, o){
+  played();
   const en=o&&o.lang==="en", have=owned(), set=new Set(have);
   const left=p=>p.items.filter(([e])=>!set.has(e));
   const mine=left(PAGES.find(p=>p.id===id)||PAGES[0]), rest=PAGES.flatMap(left);
@@ -574,5 +612,5 @@ function bookButton(parent){
   const paint=()=>{ b.innerHTML=pic3("star")+`<span>${owned().length}/${TOTAL}</span>`; }; books.push(paint); paint(); b.addEventListener("click",openBook); return b;
 }
 
-window.KidFun={ pic3, hearts, flagPic, stars, music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, stkSrc, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say };
+window.KidFun={ pic3, hearts, flagPic, stars, music, jingle, banner, flash, shake, confetti, tickle, streak, reach, reached, levelMap, cover, scene, warmScenes, backdrop, art, preload, endSkin, award, stkSrc, openBook, openFits, dress, fit, shot, again, bookButton, owned, pageCount, PAGES, TOTAL, say, played, day, gifts, openGift, giftSrc, GIFTS, NEED };
 })();
