@@ -73,6 +73,11 @@ const COVERS={
    await put(g,A+"of-space-win.webp",195,700,410); await put(g,A+"w-rocket.webp",640,640,345,{rot:18,shadow:0});
    tile(g,"a",395,355,96,"#ff7a59","#b8321c",-10); tile(g,"b",455,470,90,"#ffc02e","#c97a00",7); tile(g,"c",400,585,86,"#4bc56b","#1c7f3c",-5); spark(g,540,330,24); spark(g,905,560,20); spark(g,330,300,18);
    title(g,"拼音小火箭",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1f2f9e"}); vignette(g,"20,10,80"); },
+ async build(g){ sky(g,"#fff0a8","#ffb347","#e8662f"); rays(g,.24); hill(g,585,14,1,"#6d86c9","#34447f");
+   const A="../../../3d/"; await put(g,A+"w-gear.webp",860,300,200,{rot:12,shadow:0}); await put(g,A+"w-gear.webp",78,330,130,{rot:-10,shadow:0});
+   await put(g,A+"of-0-win.webp",185,700,400); await put(g,A+"w-word-machine.webp",735,700,430);
+   tile(g,"日",400,385,118,"#ff7a4d","#b83a12",-9); tile(g,"月",520,455,118,"#3f95f0","#1b58ad",8); spark(g,460,300,26); spark(g,560,350,18); spark(g,350,500,18);
+   title(g,"拼字工場",200,180,{a:"#fffbe0",b:"#ffe14a",edge:"#d98a00",dark:"#1f3f9e"}); vignette(g,"70,20,0"); },
  async k1(g){ sky(g,"#fff8e0","#ffb3c7","#ff6f91"); rays(g,.45); hill(g,600,18,.4,"#ffd0dc","#ff8fab"); await photo(g,"k1a.jpg","",290,480,250,-11); await photo(g,"k1c.jpg","",690,480,250,11); await photo(g,"k1b.jpg","日",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K1 中文字卡",190,132,{a:"#ff6d9a",b:"#f03a72",edge:"#a81546",dark:"#7a1440",arc:18}); vignette(g,"140,0,60"); },
  async k2(g){ sky(g,"#f6fff0","#9be37a","#35a85a"); rays(g,.45); hill(g,600,18,2.4,"#c6f3a4","#5cc56b"); await photo(g,"k2a.jpg","",290,480,250,-11); await photo(g,"k2c.jpg","",690,480,250,11); await photo(g,"k2b.jpg","貓",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K2 中文字卡",190,132,{a:"#5fce5a",b:"#2fa844",edge:"#176b2a",dark:"#0f4a2a",arc:18}); vignette(g,"0,70,20"); },
  async k3(g){ sky(g,"#fbf4ff","#c9a6ff","#7a4be0"); rays(g,.45); hill(g,600,18,1.2,"#e4ccff","#a77bf0"); await photo(g,"k3a.jpg","",290,480,250,-11); await photo(g,"k3c.jpg","",690,480,250,11); await photo(g,"k3b.jpg","高",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K3 中文字卡",190,132,{a:"#b07cff",b:"#7f3fe8",edge:"#4a1f9e",dark:"#2f1470",arc:18}); vignette(g,"50,0,110"); },   // k3a/b/c.jpg = flashcard-k3/img 36、18、50 正方形裁圖
@@ -84,7 +89,7 @@ const COVERS={
  // n0 a、c = 中文 K1 第 17、26 張；en0 a、c = 中文 K2 第 16、19 張
  // en1/2/3 a、c.jpg = flashcard-en-k1 pig、cat；k2 train、frog；k3 kite、panda（正方形裁圖）；b = 中間嗰張字（要有個檔，隨便一張）
 };
-(async()=>{ await Promise.all(["識字小戰士加減大冒險英文擂台守城雄火車排坐中卡日貓高山水＋超市文班大寫字魔法師拼音箭"].map(t=>document.fonts.load("900 80px 'Chiron GoRound TC'",t)).concat(document.fonts.load("800 80px 'Baloo 2'","ABCK123abc"),document.fonts.load("700 80px Andika","dogaplehyct")));
+(async()=>{ await Promise.all(["識字小戰士加減大冒險英文擂台守城雄火車排坐中卡日貓高山水＋超市文班大寫字魔法師拼音箭工場"].map(t=>document.fonts.load("900 80px 'Chiron GoRound TC'",t)).concat(document.fonts.load("800 80px 'Baloo 2'","ABCK123abc日月"),document.fonts.load("700 80px Andika","dogaplehyct")));
   const ONLY=new URLSearchParams(location.search).get("only");   // covers.html?only=en1,en2 = 淨係砌呢幾個
   for(const k in COVERS){ if(ONLY&&!ONLY.split(',').includes(k)) continue; const c=canvas(W,H); await COVERS[k](c.getContext("2d")); LOGOS[k]=LOGO; c.id=k; c.style.width="390px"; document.body.appendChild(c); } document.title="done"; })().catch(e=>{document.body.append(e.stack)});
 

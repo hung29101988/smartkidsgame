@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset="utf-8"><title>loading</title>
+<!-- 拼字工場：將每個字切開兩部分，出一張 512×256 圖（左格 = 第一部分，右格 = 第二部分）。字體：Chiron GoRound TC（OFL，香港字形） -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200;700&display=swap'); body{ font:14px sans-serif; display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin:6px; background:#fff; } canvas{ width:158px; height:79px; background:#eee; display:block; }</style>
+<script>
+// [字, 點切, 位置]：x = 左右、y = 上下、in = 外框包住入面、尸 = 左上包右下
+const W=[["好","x",.50],["林","x",.48],["媽","x",.42],["明","x",.45],["妹","x",.45],["花","y",.33],["草","y",.33],["星","y",.47],["雷","y",.50],["爸","y",.47],
+["汁","x",.34],["冰","x",.30],["杯","x",.46],["桃","x",.40],["球","x",.42],["貓","x",.42],["狗","x",.36],["鴨","x",.44],["蛙","x",.46],["獅","x",.32],
+["雲","y",.50],["蛋","y",.50],["筆","y",.38],["飯","x",[[0,.485],[.45,.475],[.7,.468],[.8,.457],[.9,.405],[1,.38]]],["梨","y",.52],["園","in"],["問","in"],["閃","in"],["屋","c"],["店","c"]];
+const side=(p,k,i)=>{ const S=256, x=i%S/S, y=(i/S|0)/S; let u=k==="x"?y:x, v=k==="x"?x:y, L=p; if(Array.isArray(p)){ L=p[p.length-1][1]; for(let j=0;j<p.length-1;j++) if(u<=p[j+1][0]){ const [a,b]=p[j],[c,d]=p[j+1]; L=u<a?b:b+(d-b)*(u-a)/(c-a); break; } } return v<L?0:1; };   // p 可以係折線 [[y,x],…]（上下切就 [[x,y],…]）
+const S=256, N=S*S; window.out={};
+function cut([c,k,p]){
+  const v=document.createElement("canvas"); v.width=v.height=S; const g=v.getContext("2d",{willReadFrequently:true}); const ren=w=>{ g.clearRect(0,0,S,S); g.font=`${w} ${S*.92}px 'Chiron GoRound TC'`; g.textAlign="center"; g.textBaseline="alphabetic"; g.fillText(c,S/2,S*.845); return g.getImageData(0,0,S,S).data; };
+  const a=ren(200), b7=ren(700), A=i=>a[i*4+3], B=i=>b7[i*4+3], lab=new Int32Array(N), cs=[]; 
+  for(let i=0;i<N;i++) if(A(i)>90&&!lab[i]){ const id=cs.length+1, st=[i], q={id,n:0,sx:0,sy:0,x0:S,x1:0,y0:S,y1:0}; lab[i]=id; while(st.length){ const j=st.pop(), x=j%S, y=j/S|0; q.n++; q.sx+=x; q.sy+=y; q.x0=Math.min(q.x0,x); q.x1=Math.max(q.x1,x); q.y0=Math.min(q.y0,y); q.y1=Math.max(q.y1,y); for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=x+dx,Y=y+dy,m=Y*S+X; if(X>=0&&Y>=0&&X<S&&Y<S&&A(m)>90&&!lab[m]){ lab[m]=id; st.push(m); } } } cs.push(q); }
+  let warn=""; const big=cs.reduce((m,q)=>(q.x1-q.x0)*(q.y1-q.y0)>(m.x1-m.x0)*(m.y1-m.y0)?q:m,cs[0]);
+  cs.forEach(q=>{ const lo=k==="x"?q.x0:q.y0, hi=k==="x"?q.x1:q.y1, L=(Array.isArray(p)?p[p.length>>1][1]:p)*S;
+    if(k==="in"){ const cx=(q.x0+q.x1)/2; q.s=q===big||q.x0<S*.17||q.x1>S*.83?0:1; }
+    else if(k==="c") q.s=q===big?0:1;
+    else if(Array.isArray(p)&&q.n>S*8&&q.x0<S*.3&&q.x1>S*.6) q.s=-1;   // 黐住咗：跟折線切
+    else q.s=side(p,k,Math.round(q.sy/q.n)*S+Math.round(q.sx/q.n)); });
+  const near=new Int8Array(N).fill(-1); for(let i=0;i<N;i++) if(lab[i]){ const q=cs[lab[i]-1]; near[i]=q.s>=0?q.s:side(p,k,i); }
+  const near0=near.slice(); for(let r=0;r<40;r++){ const c0=near.slice(); for(let i=0;i<N;i++) if(near[i]<0&&(B(i)||r<3)) for(const d of r%2?[1,-1,S,-S,S+1,S-1,1-S,-S-1]:[1,-1,S,-S]) if(c0[i+d]>=0){ near[i]=c0[i+d]; break; } }
+  { const seen=new Uint8Array(N); for(let i=0;i<N;i++) if(B(i)>90&&!seen[i]){ const st=[i], px=[]; seen[i]=1; const t=[0,0]; while(st.length){ const j=st.pop(); px.push(j); if(lab[j]) t[near0[j]]++; for(const d of [1,-1,S,-S]) if(B(j+d)>90&&!seen[j+d]){ seen[j+d]=1; st.push(j+d); } }
+    const w=t[0]>t[1]?0:1; if(Math.min(...t)<Math.max(...t)*.02) px.forEach(j=>{ near[j]=w; [1,-1,S,-S,S+1,S-1,-S+1,-S-1,2,-2,2*S,-2*S].forEach(d=>{ if(B(j+d)&&B(j+d)<=90) near[j+d]=w; }); }); } }   // 粗字入面冇黐埋嘅件：成件一齊歸邊
+  const RR=6, disc=[]; for(let y=-RR;y<=RR;y++) for(let x=-RR;x<=RR;x++) if(x*x+y*y<=RR*RR+2) disc.push(y*S+x);   // 執走黐埋嚟嘅碎屑（開運算），還返畀另一邊
+  for(const s of [0,1]){ const m=new Uint8Array(N), e=new Uint8Array(N), o2=new Uint8Array(N); for(let i=0;i<N;i++) m[i]=near[i]===s&&B(i)>90?1:0; for(let i=0;i<N;i++) if(m[i]&&disc.every(d=>m[i+d])) e[i]=1; for(let i=0;i<N;i++) if(e[i]) disc.forEach(d=>o2[i+d]=1);
+    for(let i=0;i<N;i++) if(m[i]&&!o2[i]){ let other=false; for(const d of [1,-1,S,-S,2,-2,2*S,-2*S,3,-3,3*S,-3*S,5,-5,5*S,-5*S,8,-8,8*S,-8*S]) if(near[i+d]===1-s&&B(i+d)>90) other=true; if(other) near[i]=1-s; } }
+  const both=new Uint8Array(N); if(c==="屋") for(let i=0;i<N;i++) if(near[i]===1&&i%S<S*.25) near[i]=0;   // 尸：補返被「至」食咗嘅缺口
+  const o=document.createElement("canvas"); o.width=S*2; o.height=S; const h=o.getContext("2d"), im=h.createImageData(S*2,S), bb=[[S,S,0,0],[S,S,0,0]];
+  for(let i=0;i<N*2;i++){ const second=i>=N, i0=second?i-N:i; if(second&&!both[i0]) continue; const s=second?0:near[i0]; if(s<0||!B(i0)) continue; const x=i0%S,y=i0/S|0,j=(y*S*2+x+s*S)*4; im.data[j]=im.data[j+1]=im.data[j+2]=255; im.data[j+3]=B(i0); const b=bb[s]; if(B(i0)>90){ b[0]=Math.min(b[0],x); b[1]=Math.min(b[1],y); b[2]=Math.max(b[2],x); b[3]=Math.max(b[3],y); } }
+  h.putImageData(im,0,0); out[c]={ cv:o, bb:bb.map(b=>b.map(v=>Math.round(v/S*1000)/10)), n:cs.length, warn };
+  const d=document.createElement("div"), s=document.createElement("canvas"); s.width=S*2; s.height=S; const z=s.getContext("2d"); z.drawImage(o,0,0); z.globalCompositeOperation="source-atop"; z.fillStyle="#d33"; z.fillRect(0,0,S,S); z.fillStyle="#22c"; z.fillRect(S,0,S,S); d.append(s,c+" "+cs.length+warn); document.body.append(d);
+}
+addEventListener("load",async()=>{ await document.fonts.load("200 200px 'Chiron GoRound TC'",W.map(w=>w[0]).join("")); await document.fonts.load("700 200px 'Chiron GoRound TC'",W.map(w=>w[0]).join("")); await document.fonts.ready; document.body.dataset.font=document.fonts.check("700 200px 'Chiron GoRound TC'",W.map(w=>w[0]).join("")); W.forEach(cut); document.title="done"; });
+async function save(){ const L=[]; let i=0; for(const w of W){ i++; const o=out[w[0]], b=await new Promise(r=>o.cv.toBlob(r,"image/webp",.9)); await fetch("http://127.0.0.1:8746/bld-"+String(i).padStart(2,"0"),{method:"POST",mode:"no-cors",body:b}); L.push([w[0],o.bb]); } await fetch("http://127.0.0.1:8746/bld-data",{method:"POST",mode:"no-cors",body:JSON.stringify(L)}); return L.length; }
+</script><body></body>
