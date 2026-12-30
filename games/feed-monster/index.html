@@ -79,7 +79,7 @@
 <div id="winScreen" class="screen"><div id="learned"></div><button class="endBtn" id="againBtn" aria-label="返去揀關">↺</button></div>
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20261230b"></script>
+<script src="../shared/kidfun.js?v=20261230c"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=n=>Math.floor(Math.random()*n);
@@ -165,7 +165,7 @@ async function yum(r,now){
 function hearts(){ const M=$("mon").getBoundingClientRect(); for(let i=0;i<(calm?2:8);i++){ const e=document.createElement("div"); e.className="bit"; e.textContent=["💖","⭐","💛"][i%3]; e.style.cssText=`left:${M.left+M.width*(.2+Math.random()*.6)}px;top:${M.top+M.height*.3}px;font-size:${5+Math.random()*4}vmin`; document.body.append(e); e.animate([{transform:"scale(.3)",opacity:1},{transform:`translate(${(Math.random()-.5)*90}px,${-M.height*.35}px) scale(1.1)`,opacity:0}],{duration:1200+i*110,easing:"ease-out"}).onfinish=()=>e.remove(); } }
 async function finish(r){
   if(lv<LEVELS.length-1) KidFun.reach("feed",lv+1); map.draw();
-  await KidFun.award("shop"); while(resting()) await wait(400); if(r!==run) return;
+  await KidFun.award("feed"); while(resting()) await wait(400); if(r!==run) return;
   $("learned").innerHTML=[...new Set(eaten)].slice(0,5).map(k=>`<button data-k="${k}"><img src="${src(k)}" alt="">${FOOD[k][0]}</button>`).join("");
   KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:lv<LEVELS.length-1?"小怪獸飽喇！":"餵食大師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！小怪獸食得好飽喇！");
 }

@@ -733,34 +733,69 @@ def build(name):
                 for x,h in ((.55,2.62),(1.02,2.40)): cyl((x,.25,(h+1.5)/2),.17,h-1.5,RED,r2=.14); cyl((x,.25,h),.19,.14,WH,w=.03)
                 [ball((x,.2,z),(r_,)*3,WH,seg=24) for x,z,r_ in ((.50,2.86,.15),(.34,3.04,.19),(.08,3.14,.14),(1.02,2.62,.12),(1.14,2.78,.15))]
                 slab([(-.24,.24),(.24,.24),(.24,.52)]+arc(0,.52,.24,0,180,12)+[(-.24,.52)],-.62,-.54,mat("dr","#7a4a26",rough=.6),.02); [box((s*.86,-.56,1.12),(.46,.10,.46),WH,.05) for s in (-1,1)]; [box((s*.86,-.60,1.12),(.34,.08,.34),GLASS,.03) for s in (-1,1)]; upd(); face(1.34,.21,.105,k=.9)
-        elif n[:7]=="monster":   # 餵餵小怪獸：monster 0–5 idle/open/chew/win
-            _,i_,ps=n.split(" "); i_=int(i_); upd=bpy.context.view_layer.update
-            c1,c2,lt,ac=(("#2fae4e","#9be86a","#e9ffd0","#ffb52e"),("#e8559a","#ffa9cf","#ffe6f2","#ffd84a"),("#2f86e0","#86ccff","#e0f4ff","#ff9a3c"),("#f07a1a","#ffc05a","#fff0cc","#e8434f"),("#7a45d8","#bd93ff","#efe4ff","#5fd6c0"),("#f0b400","#ffe76a","#fffad0","#ff7a4a"))[i_]
-            m=G(c1,c2,.2,2.3,.38,.4); L_=mat("lt",lt,rough=.45,coat=.2); AC=mat("ac",ac,rough=.3,coat=.6); up=ps in("open","win"); q=1.05 if ps=="chew" else 1
+        elif "monster" in n:   # 餵餵小怪獸：monster 0–5 idle/open/chew/win；其餘 = 貼紙（顏色, 表情, 頭頂）
+            MS={"chef monster":(3,"win",-1),"sleepy monster":(4,"sleep",-1),"birthday monster":(1,"win",-1),"monster egg":(0,"idle",0),"ice cream monster":(5,"idle",5),"swimming monster":(2,"win",2),"winter monster":(6,"idle",-1),"monster king":(7,"idle",-1)}
+            i_,ps,tp=MS[n] if n in MS else (int(n.split(" ")[1]),n.split(" ")[2],int(n.split(" ")[1])); upd=bpy.context.view_layer.update
+            c1,c2,lt,ac=(("#2fae4e","#9be86a","#e9ffd0","#ffb52e"),("#e8559a","#ffa9cf","#ffe6f2","#ffd84a"),("#2f86e0","#86ccff","#e0f4ff","#ff9a3c"),("#f07a1a","#ffc05a","#fff0cc","#e8434f"),("#7a45d8","#bd93ff","#efe4ff","#5fd6c0"),("#f0b400","#ffe76a","#fffad0","#ff7a4a"),("#6fc4e6","#eafaff","#ffffff","#3f9fd0"),("#cf2f45","#ff8d84","#ffe6dc","#ffcf3a"))[i_]
+            m=G(c1,c2,.2,2.3,.38,.4); L_=mat("lt",lt,rough=.45,coat=.2); AC=mat("ac",ac,rough=.3,coat=.6); up=ps in("open","win"); one=n in("ice cream monster","monster king"); q=1.05 if ps=="chew" else 1
             ball((0,0,1.22),(1.04*q,.90,1.02/q),m,seg=96); [ball((sx*.42,-.20,.16),(.30,.40,.18),m,seg=48) for sx in (-1,1)]; [ball((sx*.42+t*.15,-.56,.13),(.07,.06,.07),L_,seg=20) for sx in (-1,1) for t in (-1,0,1)]
             for sx in (-1,1):
-                sh=Vector((sx*.88,-.10,1.20)); h=sh+(Vector((sx*.36,-.16,.52)) if up else Vector((sx*.22,-.42,-.26))); tube([sh,(sh+h)/2+Vector((sx*.10,0,0)),h],.13,m); ball(h,(.17,.16,.17),m,seg=32)
-            if i_==0: [tube([(sx*.42,0,2.02),(sx*.56,0,2.30),(sx*.52,-.02,2.58)],.15,AC,rads=[1.1,.8,.25]) for sx in (-1,1)]
-            elif i_==1: [(tube([(sx*.30,0,2.1),(sx*.38,0,2.42),(sx*.54,0,2.62)],.045,m),ball((sx*.56,0,2.68),(.14,)*3,AC,seg=32)) for sx in (-1,1)]
-            elif i_==2: [(ball((sx*.68,.05,2.02),(.31,.20,.31),m,seg=48),ball((sx*.70,-.10,2.03),(.18,.10,.18),AC,seg=32)) for sx in (-1,1)]
-            elif i_==3: [tube([(x,0,z),(x*1.18,0,z+h_)],.17,AC,rads=[1.1,.12]) for x,z,h_ in ((-.58,1.98,.36),(-.20,2.16,.46),(.20,2.16,.46),(.58,1.98,.36))]
-            elif i_==4: tube([(0,-.05,2.12),(.02,-.05,2.42),(0,-.05,2.78)],.19,AC,rads=[1.1,.75,.12]); [ball((sx*.86,.05,1.86),(.26,.12,.17),m,(0,sx*-.6,0),32) for sx in (-1,1)]
-            else: [(ball((sx*.36,.02,2.42),(.17,.12,.46),m,(0,sx*.22,0),48),ball((sx*.36,-.08,2.42),(.09,.06,.32),AC,(0,sx*.22,0),32)) for sx in (-1,1)]
+                sh=Vector((sx*.88,-.10,1.20)); h=sh+(Vector((sx*.36,-.16,.52)) if up or (one and sx>0) else Vector((sx*.22,-.42,-.26))); tube([sh,(sh+h)/2+Vector((sx*.10,0,0)),h],.13,m); ball(h,(.17,.16,.17),m,seg=32)
+            if tp==0: [tube([(sx*.42,0,2.02),(sx*.56,0,2.30),(sx*.52,-.02,2.58)],.15,AC,rads=[1.1,.8,.25]) for sx in (-1,1)]
+            elif tp==1: [(tube([(sx*.30,0,2.1),(sx*.38,0,2.42),(sx*.54,0,2.62)],.045,m),ball((sx*.56,0,2.68),(.14,)*3,AC,seg=32)) for sx in (-1,1)]
+            elif tp==2: [(ball((sx*.68,.05,2.02),(.31,.20,.31),m,seg=48),ball((sx*.70,-.10,2.03),(.18,.10,.18),AC,seg=32)) for sx in (-1,1)]
+            elif tp==3: [tube([(x,0,z),(x*1.18,0,z+h_)],.17,AC,rads=[1.1,.12]) for x,z,h_ in ((-.58,1.98,.36),(-.20,2.16,.46),(.20,2.16,.46),(.58,1.98,.36))]
+            elif tp==4: tube([(0,-.05,2.12),(.02,-.05,2.42),(0,-.05,2.78)],.19,AC,rads=[1.1,.75,.12]); [ball((sx*.86,.05,1.86),(.26,.12,.17),m,(0,sx*-.6,0),32) for sx in (-1,1)]
+            elif tp==5: [(ball((sx*.36,.02,2.42),(.17,.12,.46),m,(0,sx*.22,0),48),ball((sx*.36,-.08,2.42),(.09,.06,.32),AC,(0,sx*.22,0),32)) for sx in (-1,1)]
             upd(); dome(0,.56,.48,.32,L_,.04); upd(); [dome(x,z,r_,r_*.8,AC,.03) for x,z,r_ in ((-.74,1.72,.09),(.78,1.62,.11),(.66,1.86,.07))]
             if ps=="win": [line([(sx*.40-.19,1.58),(sx*.40-.10,1.70),(sx*.40,1.74),(sx*.40+.10,1.70),(sx*.40+.19,1.58)],.045,BLK) for sx in (-1,1)]
+            elif ps=="sleep": [line([(sx*.40-.19,1.64),(sx*.40-.10,1.54),(sx*.40,1.51),(sx*.40+.10,1.54),(sx*.40+.19,1.64)],.045,BLK) for sx in (-1,1)]
             else:
                 for sx in (-1,1): dome(sx*.40,1.62,.27,.30,WHT,.07)
                 upd(); eyes(1.60 if ps!="open" else 1.56,.37,.165)
             if ps=="chew": upd(); [dome(sx*.62,1.12,.27,.24,m,.16) for sx in (-1,1)]; upd(); [dome(sx*.64,1.14,.12,.08,BLU,.02) for sx in (-1,1)]; line([(-.17,1.12),(-.08,1.17),(0,1.11),(.08,1.17),(.17,1.12)],.035,LIP)
             else:
-                [dome(sx*.70,1.24,.12,.08,BLU,.025) for sx in (-1,1)]; w_,h_,z_=dict(idle=(.30,.13,1.16),open=(.54,.40,.98),win=(.42,.26,1.08))[ps]; top=lambda x:z_+h_*.45+h_*.42*(x/w_)**2; bot=lambda x:z_+h_*.87-h_*1.87*math.sqrt(max(0,1-(x/w_)**2))
+                [dome(sx*.70,1.24,.12,.08,BLU,.025) for sx in (-1,1)]; w_,h_,z_=dict(idle=(.30,.13,1.16),sleep=(.15,.13,1.18),open=(.54,.40,.98),win=(.42,.26,1.08))[ps]; top=lambda x:z_+h_*.45+h_*.42*(x/w_)**2; bot=lambda x:z_+h_*.87-h_*1.87*math.sqrt(max(0,1-(x/w_)**2))
                 def patch(w1,lo,hi,mm,ps_,N=30,K=10):      # 貼住塊面嘅一塊：上下兩條線之間
                     pp=[]; 
                     for a in range(N+1):
                         x=-w1+2*w1*a/N; l,u=lo(x),max(lo(x),hi(x)); pp+=[(x,l+(u-l)*b/K) for b in range(K+1)]
                     hh=[hit(*q) for q in pp]; mesh("mo",[tuple(q+nn*ps_) for q,nn in hh],[(a*(K+1)+b,(a+1)*(K+1)+b,(a+1)*(K+1)+b+1,a*(K+1)+b+1) for a in range(N) for b in range(K)],mm,0)
                 patch(w_,bot,top,MTH,.045); patch(w_*.66,lambda x:bot(x)+.02,lambda x:min(top(x)-.03,z_-h_*.52-h_*.35*(x/w_/.66)**2),mat("tg","#ff7f98",rough=.35),.058)
-                [ball(hit(sx*w_*.40,top(sx*w_*.40)-(.05 if ps!="idle" else .03))[0]+Vector((0,-.05,0)),((.08,.05,.09) if ps!="idle" else (.055,.04,.055)),WHT,seg=24) for sx in (-1,1)]
+                [ball(hit(sx*w_*.40,top(sx*w_*.40)-(.05 if ps!="idle" else .03))[0]+Vector((0,-.05,0)),((.08,.05,.09) if ps in("open","win") else (.055,.04,.055)),WHT,seg=24) for sx in (-1,1) if ps!="sleep"]
+            upd(); GO=mat("go","#ffb71c",rough=.16,coat=1,col2="#ffe25a",z0=1.9,z1=2.9); ring=lambda z,R,w_,mm,ry=.88,N=60: tube([(math.cos(t)*R,math.sin(t)*R*ry,z) for t in [k/N*math.tau for k in range(N)]],w_,mm,True); HR=Vector((1.24,-.26,1.72))
+            if n=="chef monster":
+                cyl((0,0,2.30),.50,.44,WH,w=.05); ring(2.13,.51,.06,RED,1); [ball((math.cos(t)*.36,math.sin(t)*.30,2.62),(.32,.32,.27),WH,seg=40) for t in [k/6*math.tau for k in range(6)]]; ball((0,0,2.78),(.36,.34,.26),WH,seg=40)
+                SV=mat("sv","#b9c4d8",rough=.2,coat=.9,col2="#f4f8ff",z0=1.6,z1=2.8); tube([HR+Vector((-.05,-.12,-.34)),HR+Vector((.03,-.12,.62))],.06,SV); ball(HR+Vector((.05,-.13,.82)),(.21,.09,.27),SV,seg=40)
+            elif n=="sleepy monster":
+                c_=G("#2f6fe0","#7fb8ff",2,2.9); ring(2.02,.66,.13,WH,.95); tube([(0,0,1.98),(.02,0,2.30),(.18,-.02,2.58),(.52,-.06,2.70),(.86,-.10,2.52)],.60,c_,rads=[1.08,.92,.62,.34,.14]); ball((.94,-.12,2.40),(.17,)*3,WH,seg=32)
+                [tube([(x+a*q,-.3,z+b*q),(x+(a+c)/2*q,-.3,z+(b+d)/2*q),(x+c*q,-.3,z+d*q)],.32*q,mat("zz","#5b7cf0",rough=.3,coat=.6)) for a,b,c,d in((-1,1,1,1),(1,1,-1,-1),(-1,-1,1,-1)) for x,z,q in ((-1.12,2.02,.12),(-1.34,2.44,.17))]
+            elif n=="birthday monster":
+                P=[(.50,2.10),(0,3.02)]; cyl((0,0,2.52),.46,.96,mat("ph","#2f86e0",rough=.35,coat=.5),r2=.02,w=.01); [ring(z,.46*(1-(z-2.04)/.96)+.012,.045,YE,1) for z in (2.24,2.50,2.74)]; ring(2.06,.47,.07,WH,1); ball((0,0,3.02),(.15,)*3,mat("pp","#ff5f8f",rough=.4),seg=32)
+                [ball((x,-.35,z),(r_,)*3,mat("cf"+str(k),c_,rough=.3,coat=.6),seg=20) for k,(x,z,r_,c_) in enumerate(((-1.30,2.30,.08,"#ffd21f"),(-.92,2.66,.07,"#35b34e"),(1.02,2.62,.08,"#ff9a1f"),(1.40,2.28,.07,"#2f86e0"),(-1.46,1.98,.06,"#e8343f"),(.74,2.94,.06,"#8a4bd6")))]
+            elif n=="monster egg":
+                N=72; v=[]; f=[]; sm=G("#efe0c0","#fffaf0",0,1.1,.4,.3); K=14; rr=lambda z:1.20*math.sqrt(max(0,1-((z-1.05)/1.06)**2))
+                for k in range(K+1):
+                    for i in range(N): t=i/N*math.tau; tri=abs((i/N*12)%1-.5)*2; z=(.0+(.74+.24*tri)*k/K); v.append((math.cos(t)*rr(z),math.sin(t)*rr(z)*.93,z))
+                for k in range(K):
+                    for i in range(N): f.append((k*N+i,k*N+(i+1)%N,(k+1)*N+(i+1)%N,(k+1)*N+i))
+                f.append(tuple(range(N))[::-1]); o=mesh("sh",v,f,sm,0); q=o.modifiers.new("t","SOLIDIFY"); q.thickness=.06; q.offset=1; upd(); [dome(x,z,r_,r_*.85,mat("sp"+str(k),c_,rough=.4),.03) for k,(x,z,r_,c_) in enumerate(((-.62,.44,.15,"#ff9fc4"),(.10,.40,.17,"#8fd0ff"),(.72,.52,.12,"#ffd84a"),(-.24,.20,.09,"#8fe07c"),(.46,.20,.09,"#c9a4ff")))]
+            elif n=="ice cream monster":
+                h=HR+Vector((.02,-.14,0)); cyl(h+Vector((0,0,.10)),.04,.62,mat("cn","#d9923f",rough=.6,col2="#f5c27a",z0=1.5,z1=2.2),r2=.25,w=.01); [ball(h+Vector((x,0,z)),(r_,r_,r_*.9),mat("ic"+str(k),c_,rough=.35,coat=.4),seg=40) for k,(x,z,r_,c_) in enumerate(((0,.50,.28,"#ff9cc6"),(0,.82,.24,"#fff6e0"),(0,1.05,.08,"#e8343f")))]; dome(-.08,.96,.10,.09,mat("dr","#ff9cc6",rough=.3),.03)
+            elif n=="swimming monster":
+                N=96; R=1.10; w_=.25
+                for k in range(8): t0=k/8*math.tau; tube([(math.cos(t)*R,math.sin(t)*R*.92,.70) for t in [t0+j/12*math.tau/8 for j in range(13)]],w_,mat("rg"+str(k%2),("#ff4b5c","#ffffff")[k%2],rough=.25,coat=.8))
+                [(ring_:=tube([(sx*.30+math.cos(t)*.22,-.62-.02,2.02+math.sin(t)*.17) for t in [k/32*math.tau for k in range(32)]],.05,mat("gg","#ffb71c",rough=.25,coat=.8),True),ball((sx*.30,-.60,2.02),(.20,.06,.15),GLASS,seg=32)) for sx in (-1,1)]
+            elif n=="winter monster":
+                kn=G("#d8323f","#ff6b6b",2,2.8,.7,.05); ball((0,0,2.04),(.74,.68,.52),kn,seg=64); ring(2.02,.76,.14,WH,.93); ball((0,0,2.68),(.22,)*3,WH,seg=32); sc_=mat("sf","#d8323f",rough=.75); ring(.80,.98,.17,sc_,.90); tube([(.42,-.86,.78),(.50,-.98,.50),(.48,-1.0,.26)],.17,sc_); ring_=tube([(.29,-1.03,.40),(.46,-1.17,.40),(.66,-1.03,.40)],.05,WH)
+                [ball((x,-.3,z),(r_,)*3,WH,seg=20) for x,z,r_ in ((-1.24,2.36,.09),(-1.44,1.86,.07),(1.22,2.48,.08),(1.42,2.02,.10),(-.86,2.78,.06))]
+            elif n=="monster king":
+                N=60; v=[]; f=[]
+                for k in range(2):
+                    for i in range(N): t=i/N*math.tau; tri=abs((i/N*6)%1-.5)*2; v.append((math.cos(t)*(.56+.08*k),math.sin(t)*(.52+.08*k),2.08+k*(.26+.34*tri)))
+                for i in range(N): f.append((i,(i+1)%N,N+(i+1)%N,N+i))
+                o=mesh("cr",v,f,GO,0); q=o.modifiers.new("t","SOLIDIFY"); q.thickness=.07; ring(2.11,.60,.07,GO,.93); [ball((math.cos(t)*.64,math.sin(t)*.60,2.72),(.085,)*3,mat("j"+str(k),("#ff4b5c","#4fb8ff","#5fe08a")[k%3],rough=.1,coat=1),seg=20) for k,t in enumerate([(k+0)/6*math.tau for k in range(6)])]
+                tube([HR+Vector((0,-.12,-.9)),HR+Vector((0,-.12,.55))],.055,GO); ball(HR+Vector((0,-.12,.72)),(.19,)*3,mat("orb","#4fb8ff",rough=.08,coat=1,col2="#b8ecff",z0=2.2,z1=2.7),seg=40)
         elif n in("gear","word machine"):   # 拼字工場
             upd=bpy.context.view_layer.update
             def cog(c,r_,m,m2,T=10,y0=-.16,y1=.16):
@@ -896,9 +931,9 @@ def build(name):
         else: return False
         return True
     if not (fruit() or animal() or things()): raise SystemExit("冇呢個字："+n)
-    root.rotation_euler=(rad(14),0,0) if n=="basket" else (rad(8),0,0) if n=="cash register" else (0,0,rad(7)) if n[:7]=="monster" else (0,0,rad(16)); bpy.context.view_layer.update()
+    root.rotation_euler=(rad(14),0,0) if n=="basket" else (rad(8),0,0) if n=="cash register" else (0,0,rad(7)) if "monster" in n else (0,0,rad(16)); bpy.context.view_layer.update()
     pt=[o.matrix_world@Vector(c) for o in bpy.data.objects if o.type in("MESH","CURVE") for c in o.bound_box]; x0,x1=min(p.x for p in pt),max(p.x for p in pt); z0,z1=min(p.z for p in pt),max(p.z for p in pt)
-    if n[:7]=="monster": x0,x1,z0,z1=-1.45,1.45,0,2.92   # 四個表情同一大細，換圖唔會跳
+    if n[:8] in("monster "+c for c in "012345"): x0,x1,z0,z1=-1.45,1.45,0,2.92   # 四個表情同一大細，換圖唔會跳
     def area(loc,e,sz,col,tgt=(0,0,1.1)): l=bpy.data.lights.new("l","AREA"); l.energy=e; l.size=sz; l.color=col; o=bpy.data.objects.new("l",l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); sc.collection.objects.link(o)
     area((-3.2,-4.2,4.6),240,2.8,(1,.97,.9)); area((4,-3.6,2),105,4,(.88,.94,1)); area((2.6,3.4,4),330,2,(1,.95,.85)); area((-3.4,2.6,2.4),180,2,(1,.95,.85))
     w=bpy.data.worlds.new("w"); sc.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.9,.95,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.55
