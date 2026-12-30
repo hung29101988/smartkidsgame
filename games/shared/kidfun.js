@@ -477,6 +477,7 @@ function scene(box, before, items, o){
 const PAGES = [
   { id:"literacy", zh:"識字小戰士", items:[["🦊","狐狸","fox"],["🐼","熊貓","panda"],["🐨","樹熊","koala"],["🦁","獅子","lion"],["🦒","長頸鹿","giraffe"],["🦓","斑馬","zebra"],["🐘","大笨象","elephant"],["🦄","獨角獸","unicorn"]] },
   { id:"write", zh:"寫字魔法師", items:[["🪄","魔法棒","magic wand"],["🖍️","蠟筆","crayon"],["📖","魔法書","spell book"],["🖌️","毛筆","brush"],["📏","間尺","ruler"],["🧽","擦膠","eraser"],["🖋️","墨水","ink"],["🎒","書包","school bag"]] },
+  { id:"build", zh:"拼字工場", items:[["🔨","錘仔","hammer"],["🔧","士巴拿","spanner"],["🪛","螺絲批","screwdriver"],["🧰","工具箱","toolbox"],["⛑️","安全帽","safety helmet"],["🧲","磁石","magnet"],["🏗️","天秤","crane"],["🏭","工廠","factory"]] },
   { id:"math", zh:"加減大冒險", items:[["👑","皇冠","crown"],["💎","鑽石","diamond"],["🏅","獎牌","medal"],["🔮","水晶球","crystal ball"],["🎈","氣球","balloon"],["🌟","星星","star"],["🏰","城堡","castle"],["🐲","小龍","dragon"]] },
   { id:"english", zh:"英文大擂台", items:[["🥊","拳套","boxing glove"],["⚽","足球","football"],["🏀","籃球","basketball"],["🎸","結他","guitar"],["🥁","鼓","drum"],["🎺","喇叭","trumpet"],["🎨","顏料","paint"],["🏆","獎盃","trophy"]] },
   { id:"phonics", zh:"拼音小火箭", items:[["🪐","行星","planet"],["👽","外星人","alien"],["🛰️","人造衛星","satellite"],["🔭","望遠鏡","telescope"],["☄️","彗星","comet"],["🌍","地球","earth"],["🧑‍🚀","太空頭盔","space helmet"],["🚙","月球車","moon car"]] },

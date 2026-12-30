@@ -396,14 +396,14 @@
   </script>
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20261229d"></script>
+  <script src="games/shared/kidfun.js?v=20261230a"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
     var b=document.getElementById('stickerBtn'); b.hidden=false;
     b.addEventListener('click', K.openBook);
     var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/hero');
-    var link={literacy:'literacy-warrior',write:'word-wizard',math:'math-adventure',english:'english-fighter',phonics:'phonics-rocket',castle:'castle-defense',train:'train-sort',shop:'supermarket'};
+    var link={literacy:'literacy-warrior',write:'word-wizard',build:'word-factory',math:'math-adventure',english:'english-fighter',phonics:'phonics-rocket',castle:'castle-defense',train:'train-sort',shop:'supermarket'};
     function paint(){
       var all=document.getElementById('stkAll'), n=K.owned().length; all.hidden=!n; all.textContent=n; b.setAttribute('aria-label','貼紙簿，有 '+n+' 張，一共 '+K.TOTAL+' 張');
       K.PAGES.forEach(function(p){

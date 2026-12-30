@@ -161,7 +161,7 @@
 
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20261229d"></script>
+<script src="../shared/kidfun.js?v=20261230a"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -368,7 +368,7 @@ setInterval(timeTick,1000);
 document.addEventListener("visibilitychange",()=>{ lastTick=0; if(document.visibilityState==="visible") resetIdle(); });
 resetIdle(); if(restUntil>Date.now()) enterRest();
 </script>
-<script src="room.js?v=5"></script>
+<script src="room.js?v=6"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f28d4375be774f74a246a442967a04f9"}'></script>
 </body>
