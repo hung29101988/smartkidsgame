@@ -425,7 +425,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20261230d"></script>
+<script src="../shared/kidfun.js?v=20270101a"></script>
 <script>
 "use strict";
 
@@ -515,12 +515,12 @@ async function explainWord(word){
 }
 
 /* ================= 3D 角色（Blender 圖；原稿喺 assets/art/src/3d）=================
-   女仔 g{裝備0-5}-{idle|atk|hurt|win}；裝備：0=無 1=劍 2=+盾 3=+盔甲 4=+頭盔 5=+披風
+   女仔 n-g{裝備0-5}-{idle|atk|hurt|win}（n- = 新版毛毛帽邊女仔，原稿 girl2.py；其他遊戲仲用緊舊版 g…／f-…）；裝備：0=無 1=劍 2=+盾 3=+盔甲 4=+頭盔 5=+披風
    怪獸 m{1-6}-{idle|attack|hurt}-{傷勢}；傷勢每次加一樣：眼淚→膠布→繃帶→膠布→眼淚 */
 const ART3 = n => `/assets/art/3d/${n}.webp?v=1`;
 const gearOf = lv => Math.min(lv, 5), foeOf = lv => lv % 6 + 1;
-// 著緊衣櫃嘅衫 → 用嗰套（f-衫-姿勢），裝備改喺血量框顯示；平時裝照舊著裝備上身
-const skin = lv => { const f=KidFun.fit(); return f==="0" ? "g"+gearOf(lv) : "f-"+f; };
+// 著緊衣櫃嘅衫 → 用嗰套（n-衫-姿勢），裝備改喺血量框顯示；平時裝照舊著裝備上身
+const skin = lv => { const f=KidFun.fit(); return "n-"+(f==="0" ? "g"+gearOf(lv) : f); };
 const girlPics = lv => ["idle","atk","hurt","win"].map(p=>`${skin(lv)}-${p}`);
 function renderGear(){
   $("plyHpPanel").classList.toggle("fit", KidFun.fit()!=="0");
@@ -892,7 +892,7 @@ async function loseBattle(){
 }
 
 function showResult(won){
-  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/hero-win":"3d/hero-retry", title:won?"識字冠軍！":"再試一次！" });
+  KidFun.endSkin($("resultScreen"), { lose:!won, img:won?"3d/n-main-win":"3d/n-main-retry", title:won?"識字冠軍！":"再試一次！" });
   $("resultStars").innerHTML = KidFun.stars(won ? LEVELS.length : state.level);
   $("resultScore").textContent = "✔ " + state.correctCount;
   const box = $("learnedWords");
@@ -980,7 +980,7 @@ if(inRest()) enterRest();   // 一載入若仲喺休息時段，即刻擋住
 // 輸咗：重玩同一關；全部打贏：返開始畫面自己揀
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); speak("開始"); newGame(map.current()); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); if(state.won){ map.draw(); showScreen("titleScreen"); } else newGame(state.level); });
-KidFun.cover($("titleScreen"), {id:"literacy",left:"3d/hero",right:"3d/foe"});
+KidFun.cover($("titleScreen"), {id:"literacy",left:"3d/n-main",right:"3d/foe"});
 KidFun.bookButton($("titleScreen"));
 KidFun.music("literacy");
 KidFun.tickle($("oppSprite"));

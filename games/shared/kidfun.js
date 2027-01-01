@@ -509,7 +509,7 @@ const SHOT={ chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:
 // 答錯嘅字：隔一題就再問（以前放隊尾，一場未完都輪唔到）
 const again=(queue,pool,item)=>{ if(queue.length<2) queue.push(...pool.filter(p=>p[0]!==item[0]).sort(()=>Math.random()-.5)); queue.splice(1,0,item); };
 const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win","3d/hero-retry":"idle","3d/kung-retry":"idle",
-  "3d/of-0-idle":"idle","3d/of-0-win":"win","3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
+  "3d/of-0-idle":"idle","3d/of-0-win":"win","3d/n-main":"@n-cover-idle","3d/n-main-win":"@n-cover-win","3d/n-main-retry":"@n-cover-idle","3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
 /* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
 function dress(img, name){ if(!DRESS[name]) return; img.dataset.fit=DRESS[name]; img.dataset.base=img.src; paintFit(img); }
 function paintFit(img){ const id=fit(), p=img.dataset.fit; img.src=id==="0"?img.dataset.base:p[0]==="@"?`${ART}3d/${p.slice(1)}-${id}.webp?v=1`:fitSrc(id,p); }
