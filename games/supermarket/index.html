@@ -161,7 +161,7 @@
 
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20270101a"></script>
+<script src="../shared/kidfun.js?v=20270102a"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -214,7 +214,7 @@ const phase=p=>{ $("gameScreen").dataset.p=p; }, say=t=>{ prompt=t; speak(t); };
 const boss=(p,ms)=>{ document.querySelectorAll(".mon").forEach(i=>i.classList.toggle("on",i.dataset.m===p)); if(ms) setTimeout(()=>boss("idle-0"),ms); };
 let skin="", girlT=0;
 function girls(){ const f=KidFun.fit(); if(f===skin) return; skin=f; $("me").querySelectorAll(".girl").forEach(e=>e.remove());
-  $("me").insertAdjacentHTML("afterbegin",["idle","win"].map((p,i)=>`<img class="girl${i?"":" on"}" data-p="${p}" src="/assets/art/3d/of-${f}-${p}.webp?v=1" alt="">`).join("")); }
+  $("me").insertAdjacentHTML("afterbegin",["idle","win"].map((p,i)=>`<img class="girl${i?"":" on"}" data-p="${p}" src="/assets/art/3d/n-cover-${p}-${f}.webp?v=1" alt="">`).join("")); }
 function girl(p,ms){ clearTimeout(girlT); $("me").querySelectorAll(".girl").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); if(ms) girlT=setTimeout(()=>girl("idle"),ms); }
 const combo=KidFun.streak($("top"),$("trips"));
 const drawTrips=()=>{ $("trips").innerHTML=FREE.map((_,i)=>`<i class="${i<trip?"on":i===trip?"now":""}">${KidFun.pic3("w-basket")}</i>`).join(""); };
@@ -328,7 +328,7 @@ function receipt(){ $("receipt").innerHTML=`<h3>🧾 多謝！</h3>`+got.map(g=>
 async function finish(r){
   busy=true; drawTrips(); KidFun.reach("shop",Math.min(lv+1,LEVELS.length-1)); await KidFun.award("shop"); while(resting()) await wait(400); if(!alive(r)) return;
   document.querySelector("#winScreen .endScore").textContent=`🛍️ ${bought.length} 件 ・ $${spent}`; $("bought").innerHTML=bought.map(img).join(""); Room.add(bought);
-  KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:"購物冠軍！" }); map.draw(); showScreen("winScreen"); KidFun.confetti(60); kaching(); speak("買齊晒喇！你好叻呀！");
+  KidFun.endSkin($("winScreen"),{ img:"3d/n-cover-win-0", title:"購物冠軍！" }); map.draw(); showScreen("winScreen"); KidFun.confetti(60); kaching(); speak("買齊晒喇！你好叻呀！");
 }
 function newGame(i){ if(resting()) return; engaged=true; lastTick=Date.now(); run++; lv=i; trip=0; bought=[]; spent=0; counting=scanBusy=false; showScreen("gameScreen"); cashier(); warm(L().goods); startTrip(); }
 // 每關換一隻怪獸做收銀員
@@ -348,7 +348,7 @@ document.addEventListener("gesturestart",e=>e.preventDefault()); document.addEve
 const map=KidFun.levelMap($("startScreen"),null,{ id:"shop", icons:LEVELS.map(l=>l.icon), label:"第", pick:i=>newGame(i) });
 $("playBtn").addEventListener("click",()=>newGame(map.current()));
 $("againBtn").addEventListener("click",()=>{ if(!resting()) showScreen("startScreen"); });
-KidFun.cover($("startScreen"),{ id:"shop", left:"3d/of-0-idle", right:"3d/foe-green" }); KidFun.bookButton($("startScreen")); KidFun.music("shop",{beside:true});
+KidFun.cover($("startScreen"),{ id:"shop", left:"3d/n-cover-idle-0", right:"3d/foe-green" }); KidFun.bookButton($("startScreen")); KidFun.music("shop",{beside:true});
 addEventListener("load",()=>setTimeout(()=>{ [1,2,5].forEach(v=>{ new Image().src=`/assets/art/coin-${v}.webp?v=1`; }); girls(); warm(LEVELS[map.current()].goods); },500));
 
 /* ===== 護眼時間限制（全平台共用）：玩 10 分鐘抖 10 分鐘 ===== */
@@ -368,7 +368,7 @@ setInterval(timeTick,1000);
 document.addEventListener("visibilitychange",()=>{ lastTick=0; if(document.visibilityState==="visible") resetIdle(); });
 resetIdle(); if(restUntil>Date.now()) enterRest();
 </script>
-<script src="room.js?v=7"></script>
+<script src="room.js?v=8"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f28d4375be774f74a246a442967a04f9"}'></script>
 </body>

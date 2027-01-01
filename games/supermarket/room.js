@@ -48,8 +48,8 @@ $("restScreen").insertAdjacentHTML("beforebegin",`<div id="roomScreen" class="sc
 const room=$("room"), tray=$("rTray"), box=$("rItems"), scr=$("roomScreen");
 
 /* 女仔 */
-let gt=0; $("rGirl").innerHTML=["idle","win"].map((p,i)=>`<img class="${i?"":"on"}" data-p="${p}" src="${A}of-0-${p}.webp?v=1" alt="">`).join("");
-$("rGirl").querySelectorAll("img").forEach(i=>KidFun.dress(i,"3d/of-0-"+i.dataset.p));   // 衣櫃一換衫，呢度即刻跟住換
+let gt=0; $("rGirl").innerHTML=["idle","win"].map((p,i)=>`<img class="${i?"":"on"}" data-p="${p}" src="${A}n-cover-${p}-0.webp?v=1" alt="">`).join("");
+$("rGirl").querySelectorAll("img").forEach(i=>KidFun.dress(i,"3d/n-cover-"+i.dataset.p+"-0"));   // 衣櫃一換衫，呢度即刻跟住換
 function pose(p,ms){ clearTimeout(gt); $("rGirl").querySelectorAll("img").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); if(ms) gt=setTimeout(()=>pose("idle"),ms); }
 function hearts(e,n){ for(let i=0;i<n;i++){ const h=document.createElement("div"); h.className="rHeart"; h.textContent=e; h.style.cssText=`left:${50+rand(-8,8)}%;bottom:${46+rand(-4,4)}%`; room.appendChild(h); h.animate([{transform:"translateY(0) scale(.5)",opacity:1},{transform:`translate(${rand(-9,9)}vmin,-24vmin) scale(1.2)`,opacity:0}],{duration:1100+i*120,easing:"ease-out",fill:"forwards"}); setTimeout(()=>h.remove(),1300+i*120); } }
 

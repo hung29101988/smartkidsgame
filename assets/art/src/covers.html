@@ -38,7 +38,7 @@ async function photo(g,n,ch,x,y,s,rot){ const im=await part(n); g.save(); g.tran
 const COVERS={
  async literacy(g){ sky(g,"#e9fbff","#6fd0ff","#1f8fec"); rays(g,.4); cloud(g,130,300,1); cloud(g,850,270,1.1); hill(g,500,26,.6,"#a5e86a","#4db84a"); tree(g,70,540,1.2); tree(g,905,530,1.3); hill(g,590,20,3.4,"#7fd94f","#2f9f43");
    tile(g,"火",432,350,98,"#ff7a59","#c23a20",-12); tile(g,"山",505,440,88,"#46b8ff","#1868c4",9); tile(g,"水",500,572,80,"#b07cff","#6a35c9",5);
-   await put(g,"hero.webp",222,695,430); await put(g,"foe.webp",765,690,350); spark(g,345,300,26); spark(g,620,330,20); spark(g,590,620,16); title(g,"識字小戰士",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1c4fa8"}); vignette(g,"0,60,140"); },
+   await put(g,"hero2.webp",222,695,430); await put(g,"foe.webp",765,690,350); spark(g,345,300,26); spark(g,620,330,20); spark(g,590,620,16); title(g,"識字小戰士",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1c4fa8"}); vignette(g,"0,60,140"); },
  async math(g){ sky(g,"#fffbe0","#ffcf5a","#ff8a2b"); rays(g,.5); cloud(g,150,290,.9,.9); cloud(g,840,310,1,.9); hill(g,510,30,2.2,"#ffd98a","#f0a94b"); hill(g,600,16,.2,"#8fdc55","#3aa548");
    for(const [x,y,r] of [[375,345,28],[455,300,31],[545,300,31],[625,345,28]]) coin(g,x,y,r);
    tile(g,"3",432,425,96,"#4fb4ff","#1b63c0",-8); tile(g,"＋",520,440,78,"#ffc02e","#d07c00",4); tile(g,"2",606,425,96,"#ff6f91","#c22f57",8);
@@ -54,7 +54,7 @@ const COVERS={
      for(let i=0;i<14;i++){ const c=["#ff7a6b","#6fc3ff","#8edb6a","#ffd23f","#c79bff"][(i*3+r)%5], x=14+i*69; g.fillStyle=c; g.globalAlpha=.85; g.beginPath(); if((i+r)%3) g.roundRect(x,y-72+(i%2)*14,46,72-(i%2)*14,8); else g.arc(x+23,y-25,25,0,7); g.fill(); g.fillStyle="rgba(255,255,255,.55)"; g.fillRect(x+8,y-38,30,14); g.globalAlpha=1; } }
    const f=g.createLinearGradient(0,560,0,H); f.addColorStop(0,"#ffe2ae"); f.addColorStop(1,"#f0b469"); g.fillStyle=f; g.fillRect(0,560,W,H); g.fillStyle="#b97a3c"; g.fillRect(0,556,W,8);
    for(let i=0;i<W/60;i++){ g.fillStyle=i%2?"#fff":"#ff5a5f"; g.beginPath(); g.roundRect(i*60,-10,60,62,[0,0,30,30]); g.fill(); }
-   await put(g,"shopgirl.webp",180,700,390); await put(g,"green.webp",665,650,290); await put(g,"cash-register.webp",835,700,240); await put(g,"milk.webp",400,570,150,{rot:-8,shadow:0}); await put(g,"bread.webp",505,570,135,{rot:8,shadow:0}); await put(g,"basket.webp",450,705,230);
+   await put(g,"../../../3d/n-cover-win-0.webp",205,712,415); await put(g,"green.webp",665,650,290); await put(g,"cash-register.webp",835,700,240); await put(g,"milk.webp",400,570,150,{rot:-8,shadow:0}); await put(g,"bread.webp",505,570,135,{rot:8,shadow:0}); await put(g,"basket.webp",450,705,230);
    tile(g,"$5",395,345,92,"#4fb4ff","#1b63c0",-8); tile(g,"＋",492,330,70,"#ffc02e","#d07c00",3); tile(g,"$2",590,345,92,"#ff6f91","#c22f57",8); spark(g,320,440,22); spark(g,880,350,20);
    title(g,"小小超市",205,166,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#a3230f"}); vignette(g,"140,50,0"); },
  // 寫字板嘅「火」用番遊戲字庫 words.js
@@ -66,20 +66,20 @@ const COVERS={
    const ink=(q,c,dy=0,w=0)=>{ g.fillStyle=c; g.beginPath(); q.forEach(e=>{ const r=Math.max(.05,e[2]/2+w)*u, x=bx+e[0]*u, y=by+(e[1]+dy)*u; g.moveTo(x+r,y); g.arc(x,y,r,0,7); }); g.fill(); };
    ink(st[3],"#d5ccf5"); st.slice(0,3).forEach(q=>ink(q,"#3a239a",1.5)); st.slice(0,3).forEach(q=>{ ink(q,"#7453e6"); ink(q,"#9c82f5",-.9,-1.9); });
    const h=st[3].slice(0,Math.floor(st[3].length*.6)), e=h[h.length-1]; ink(h,"#d9700a",1.5); ink(h,"#ff9d1f"); ink(h,"#ffc55c",-.9,-1.9); ink([[e[0],e[1],20]],"rgba(255,190,40,.45)"); ink([[e[0],e[1],14]],"#fff"); ink([[e[0],e[1],11.5]],"#22ad4e");
-   const A="../../../3d/"; await put(g,A+"of-wizard-win.webp",205,700,425); await put(g,A+"w-fire.webp",868,690,210); await put(g,A+"star.webp",850,370,110,{shadow:0,rot:10}); spark(g,385,250,24); spark(g,380,640,20); spark(g,905,470,20);
+   const A="../../../3d/"; await put(g,A+"n-cover-win-wizard.webp",205,700,425); await put(g,A+"w-fire.webp",868,690,210); await put(g,A+"star.webp",850,370,110,{shadow:0,rot:10}); spark(g,385,250,24); spark(g,380,640,20); spark(g,905,470,20);
    title(g,"寫字魔法師",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#3a1f94"}); vignette(g,"40,10,110"); },
  async phonics(g){ sky(g,"#b98bff","#4a35b8","#17123f"); rays(g,.16); if(!BG) for(let i=0;i<70;i++){ g.fillStyle=`rgba(255,255,255,${.35+(i%5)*.13})`; g.beginPath(); g.arc((i*197)%W,(i*89)%560,1.5+i%4,0,7); g.fill(); } hill(g,600,16,1,"#9a6cf0","#4b2f9f");
    const A="../../../3d/"; await put(g,A+"w-moon.webp",835,455,170,{shadow:0}); g.save(); g.strokeStyle="rgba(255,255,255,.8)"; g.lineWidth=9; g.lineCap="round"; g.setLineDash([4,24]); g.beginPath(); g.moveTo(500,668); g.quadraticCurveTo(650,640,770,455); g.stroke(); g.restore();
-   await put(g,A+"of-space-win.webp",195,700,410); await put(g,A+"w-rocket.webp",640,640,345,{rot:18,shadow:0});
+   await put(g,A+"n-cover-win-space.webp",195,700,410); await put(g,A+"w-rocket.webp",640,640,345,{rot:18,shadow:0});
    tile(g,"a",395,355,96,"#ff7a59","#b8321c",-10); tile(g,"b",455,470,90,"#ffc02e","#c97a00",7); tile(g,"c",400,585,86,"#4bc56b","#1c7f3c",-5); spark(g,540,330,24); spark(g,905,560,20); spark(g,330,300,18);
    title(g,"拼音小火箭",200,158,{a:"#fff27a",b:"#ffc21f",edge:"#e08600",dark:"#1f2f9e"}); vignette(g,"20,10,80"); },
  async feed(g){ sky(g,"#8fe0ff","#d6f7c8","#7fd06a"); rays(g,.26); hill(g,560,16,1,"#8fdc6a","#3f9e3a");
-   const A="../../../3d/"; await put(g,A+"of-0-win.webp",165,700,350); await put(g,A+"mon-0-open.webp",560,712,520,{shadow:.35});
+   const A="../../../3d/"; await put(g,A+"n-cover-win-0.webp",165,700,350); await put(g,A+"mon-0-open.webp",560,712,520,{shadow:.35});
    await put(g,A+"w-apple.webp",318,410,125,{rot:-10}); await put(g,A+"w-cake.webp",835,395,130,{rot:10}); await put(g,A+"w-strawberry.webp",868,600,115,{rot:-8}); spark(g,300,250,22); spark(g,780,290,20);
    title(g,"餵餵小怪獸",190,170,{a:"#fffbe0",b:"#ffe14a",edge:"#d98a00",dark:"#1f6b2c"}); vignette(g,"10,60,10"); },
  async build(g){ sky(g,"#fff0a8","#ffb347","#e8662f"); rays(g,.24); hill(g,585,14,1,"#6d86c9","#34447f");
    const A="../../../3d/"; await put(g,A+"w-gear.webp",860,300,200,{rot:12,shadow:0}); await put(g,A+"w-gear.webp",78,330,130,{rot:-10,shadow:0});
-   await put(g,A+"of-0-win.webp",185,700,400); await put(g,A+"w-word-machine.webp",735,700,430);
+   await put(g,A+"n-cover-win-0.webp",185,700,400); await put(g,A+"w-word-machine.webp",735,700,430);
    tile(g,"日",400,385,118,"#ff7a4d","#b83a12",-9); tile(g,"月",520,455,118,"#3f95f0","#1b58ad",8); spark(g,460,300,26); spark(g,560,350,18); spark(g,350,500,18);
    title(g,"拼字工場",200,180,{a:"#fffbe0",b:"#ffe14a",edge:"#d98a00",dark:"#1f3f9e"}); vignette(g,"70,20,0"); },
  async k1(g){ sky(g,"#fff8e0","#ffb3c7","#ff6f91"); rays(g,.45); hill(g,600,18,.4,"#ffd0dc","#ff8fab"); await photo(g,"k1a.jpg","",290,480,250,-11); await photo(g,"k1c.jpg","",690,480,250,11); await photo(g,"k1b.jpg","日",490,500,270,-2); spark(g,130,330,24); spark(g,850,320,24); title(g,"K1 中文字卡",190,132,{a:"#ff6d9a",b:"#f03a72",edge:"#a81546",dark:"#7a1440",arc:18}); vignette(g,"140,0,60"); },

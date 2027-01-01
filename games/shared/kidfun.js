@@ -99,8 +99,8 @@ css.textContent = `
 @media (max-aspect-ratio:1/1){ .kfFit{ flex-direction:column; background:radial-gradient(circle at 50% 26%,#fff7d6 0,#ffd3ea 34%,#b79bff 100%); } .kfFit .stage{ flex:0 1 46%; } .kfFit .side{ flex:1; justify-content:flex-start; padding:3vmin; } .kfFit .stage img{ width:58vmin; } .kfFit .grid button{ height:min(26vmin,15vh); } }
 @media (min-aspect-ratio:16/9){ .kfFit .stage img{ width:56vmin; } }
 .kfOver .kfNew{ width:62vmin; height:auto; animation:kfWear .7s cubic-bezier(.34,1.56,.64,1); }
-.kfStage img[data-fit][src*="/of-"]{ width:40vmin; max-width:40vmin !important; height:auto !important; } .kfHero img[src*="/of-"]{ height:30vmin; } #resultScreen .kfHero img[src*="/of-"]{ height:25vmin; }
-@media (max-aspect-ratio:3/4){ .kfStage img[data-fit][src*="/of-"]{ width:33vmin; max-width:33vmin !important; } }
+.kfStage img[data-fit][src*="/of-"], .kfStage img[data-fit][src*="/n-cover-"]{ width:40vmin; max-width:40vmin !important; height:auto !important; } .kfHero img[src*="/of-"], .kfHero img[src*="/n-cover-"]{ height:30vmin; } #resultScreen .kfHero img[src*="/of-"], #resultScreen .kfHero img[src*="/n-cover-"]{ height:25vmin; }
+@media (max-aspect-ratio:3/4){ .kfStage img[data-fit][src*="/of-"], .kfStage img[data-fit][src*="/n-cover-"]{ width:33vmin; max-width:33vmin !important; } }
 @media (prefers-reduced-motion: reduce){ .kfFit *, .kfOver .kfNew{ animation:none !important; } }
 .kfSheet{ position:fixed; inset:0; z-index:150; background:#fff3cf; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y;
   font-family:'Baloo 2',"PingFang HK","PingFang TC",sans-serif; padding:16px 16px 40px; color:#5b4a32; }
@@ -501,18 +501,18 @@ function pageCount(id){ const s=new Set(owned()), p=PAGES.find(p=>p.id===id); re
 const books=[]; const paintBooks=()=>books.forEach(f=>f());
 
 /* ================= 衣櫃 =================
-   [id, 中文, 英文, 要幾多張貼紙]。圖：3d/of-id-idle.webp、of-id-win.webp（原稿 girl.py）。著緊邊件存喺 wg_outfit */
+   [id, 中文, 英文, 要幾多張貼紙]。圖：3d/n-cover-idle-id.webp、n-cover-win-id.webp（原稿 girl2.py）；未換新女仔嘅遊戲用舊圖 of-id-*。著緊邊件存喺 wg_outfit */
 const FITS=[["0","平時裝","my jacket",0],["chef","廚師","chef",0],["fire","消防員","firefighter",2],["princess","公主","princess",4],["doctor","醫生","doctor",7],["pirate","海盜","pirate",11],["space","太空人","astronaut",16],["hero","超級英雄","superhero",22],["wizard","魔法師","wizard",30]];
-const fitSrc=(id,pose)=>`${ART}3d/of-${id}-${pose||"idle"}.webp?v=1`;
+const fitSrc=(id,pose)=>`${ART}3d/n-cover-${pose||"idle"}-${id}.webp?v=1`;
 const fit=()=>{ const id=store.get("wg_outfit"), f=FITS.find(f=>f[0]===id); return f&&owned().length>=f[3]?id:"0"; };
 const SHOT={ chef:"🍕", fire:"💦", princess:"💖", doctor:"❤️", pirate:"⚓", space:"🚀", hero:"⚡", wizard:"🔮" }, shot=()=>SHOT[fit()]||"";   // 每套衫自己嘅招式
 // 答錯嘅字：隔一題就再問（以前放隊尾，一場未完都輪唔到）
 const again=(queue,pool,item)=>{ if(queue.length<2) queue.push(...pool.filter(p=>p[0]!==item[0]).sort(()=>Math.random()-.5)); queue.splice(1,0,item); };
-const DRESS={ "3d/hero":"idle","3d/runner":"idle","3d/kung":"idle","3d/hero-win":"win","3d/kung-win":"win","3d/hero-retry":"idle","3d/kung-retry":"idle",
-  "3d/of-0-idle":"idle","3d/of-0-win":"win","3d/n-main":"@n-cover-idle","3d/n-main-win":"@n-cover-win","3d/n-main-retry":"@n-cover-idle","3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
+const DRESS={ "3d/runner":"~idle","3d/kung":"~idle","3d/hero-win":"~win","3d/kung-win":"~win","3d/hero-retry":"~idle","3d/kung-retry":"~idle",   // ~ = 舊女仔 of-*（嗰個遊戲仲未換新女仔）
+  "3d/n-cover-idle-0":"idle","3d/n-cover-win-0":"win","3d/n-main":"@n-cover-idle","3d/n-main-win":"@n-cover-win","3d/n-main-retry":"@n-cover-idle","3d/castle-girl":"@castle-girl","3d/castle-win":"@castle-win","3d/train":"@train" };   // @ = 成幅合成圖：3d/名-衫.webp
 /* 將角色圖換成著緊嗰件衫；冇換衫就用返原圖 */
 function dress(img, name){ if(!DRESS[name]) return; img.dataset.fit=DRESS[name]; img.dataset.base=img.src; paintFit(img); }
-function paintFit(img){ const id=fit(), p=img.dataset.fit; img.src=id==="0"?img.dataset.base:p[0]==="@"?`${ART}3d/${p.slice(1)}-${id}.webp?v=1`:fitSrc(id,p); }
+function paintFit(img){ const id=fit(), p=img.dataset.fit; img.src=id==="0"?img.dataset.base:p[0]==="~"?`${ART}3d/of-${id}-${p.slice(1)}.webp?v=1`:p[0]==="@"?`${ART}3d/${p.slice(1)}-${id}.webp?v=1`:fitSrc(id,p); }
 function wear(id){ store.set("wg_outfit",id); document.querySelectorAll("img[data-fit]").forEach(paintFit); }
 /* 新衫！自動著上身 */
 function newFit(f, en){ return new Promise(res=>{

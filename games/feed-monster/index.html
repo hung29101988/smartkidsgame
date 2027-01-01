@@ -63,13 +63,13 @@
 
 <div id="startScreen" class="screen show kfCover">
   <h1 class="title">餵餵小怪獸</h1>
-  <div class="kfStage"><img id="coverGirl" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/mon-0-open.webp?v=2" alt=""></div>
+  <div class="kfStage"><img id="coverGirl" src="/assets/art/3d/n-cover-idle-0.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/mon-0-open.webp?v=2" alt=""></div>
 </div>
 
 <div id="gameScreen" class="screen">
   <div id="top"><div id="stars" aria-hidden="true"></div><button id="sayBtn" aria-label="讀多次">🔊</button></div>
   <div id="play">
-    <div id="me"><img class="on" data-p="idle" src="/assets/art/3d/of-0-idle.webp?v=1" alt=""><img data-p="win" src="/assets/art/3d/of-0-win.webp?v=1" alt=""></div>
+    <div id="me"><img class="on" data-p="idle" src="/assets/art/3d/n-cover-idle-0.webp?v=1" alt=""><img data-p="win" src="/assets/art/3d/n-cover-win-0.webp?v=1" alt=""></div>
     <div id="mon"></div>
     <div id="ask"><button id="hint" aria-label="讀多次"></button><button id="okBtn" hidden>夠喇！</button></div>
     <div id="belt"></div>
@@ -79,7 +79,7 @@
 <div id="winScreen" class="screen"><div id="learned"></div><button class="endBtn" id="againBtn" aria-label="返去揀關">↺</button></div>
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20270101a"></script>
+<script src="../shared/kidfun.js?v=20270102a"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=n=>Math.floor(Math.random()*n);
@@ -169,7 +169,7 @@ async function finish(r){
   if(lv<LEVELS.length-1) KidFun.reach("feed",lv+1); map.draw();
   await KidFun.award("feed"); while(resting()) await wait(400); if(r!==run) return;
   $("learned").innerHTML=[...new Set(eaten)].slice(0,5).map(k=>`<button data-k="${k}"><img src="${src(k)}" alt="">${FOOD[k][0]}</button>`).join("");
-  KidFun.endSkin($("winScreen"),{ img:"3d/of-0-win", title:lv<LEVELS.length-1?"小怪獸飽喇！":"餵食大師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！小怪獸食得好飽喇！");
+  KidFun.endSkin($("winScreen"),{ img:"3d/n-cover-win-0", title:lv<LEVELS.length-1?"小怪獸飽喇！":"餵食大師！" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); speak("好叻呀！小怪獸食得好飽喇！");
 }
 function newGame(i){ if(resting()) return; run++; drop(); wi=0; lv=i; eaten=[]; bag=[]; $("mon").innerHTML=["idle","open","chew","win","no","blink"].map(p=>`<img data-p="${p}" src="${mon(i,p)}" alt="">`).join(""); KidFun.backdrop($("gameScreen"),L().bg,66); engaged=true; lastTick=Date.now(); showScreen("gameScreen"); startAsk(); }
 
@@ -192,7 +192,7 @@ $("learned").addEventListener("click",e=>{ const b=e.target.closest("button"); i
 ["gesturestart","contextmenu","dragstart"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 
 document.body.dataset.kf="feed"; $("startScreen").style.backgroundImage=KidFun.art("bg-literacy"); KidFun.music("shop"); KidFun.bookButton($("startScreen"));
-KidFun.dress($("coverGirl"),"3d/of-0-idle"); $("me").querySelectorAll("img").forEach(i=>KidFun.dress(i,"3d/of-0-"+i.dataset.p));
+KidFun.dress($("coverGirl"),"3d/n-cover-idle-0"); $("me").querySelectorAll("img").forEach(i=>KidFun.dress(i,"3d/n-cover-"+i.dataset.p+"-0"));
 
 /* ===== 護眼時間限制（全平台共用）：玩 10 分鐘抖 10 分鐘 ===== */
 const LIMIT=10*60*1000, get=k=>{ try{ return Number(localStorage.getItem(k))||0; }catch(e){ return 0; } }, put=(k,v)=>{ try{ localStorage.setItem(k,String(v)); }catch(e){} };

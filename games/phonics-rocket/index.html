@@ -58,12 +58,12 @@
 
 <div id="startScreen" class="screen show kfCover">
   <h1 class="title">拼音小火箭<small>Phonics Rocket</small></h1>
-  <div class="kfStage"><img src="/assets/art/3d/of-space-idle.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/w-rocket.webp?v=2" alt=""></div>
+  <div class="kfStage"><img src="/assets/art/3d/n-cover-idle-space.webp?v=1" alt=""><button id="playBtn" aria-label="開始">▶</button><img src="/assets/art/3d/w-rocket.webp?v=2" alt=""></div>
 </div>
 
 <div id="gameScreen" class="screen">
   <div id="game">
-    <div id="me"><img class="on" data-p="idle" src="/assets/art/3d/of-space-idle.webp?v=1" alt=""><img data-p="win" src="/assets/art/3d/of-space-win.webp?v=1" alt=""></div>
+    <div id="me"><img class="on" data-p="idle" src="/assets/art/3d/n-cover-idle-space.webp?v=1" alt=""><img data-p="win" src="/assets/art/3d/n-cover-win-space.webp?v=1" alt=""></div>
     <div id="mid"><div id="card" role="button" aria-label="再聽一次"></div><div id="slots"></div><div id="ans"></div></div>
     <div id="track" aria-hidden="true"><img id="moon" src="/assets/art/3d/w-moon.webp?v=2" alt=""><div id="ship"><img src="/assets/art/3d/w-rocket.webp?v=2" alt=""></div></div>
   </div>
@@ -72,7 +72,7 @@
 <div id="winScreen" class="screen"><div id="learned"></div><button class="endBtn" id="againBtn" aria-label="返去揀關">↺</button></div>
 <div id="restScreen" class="screen"><span>🌙</span><h2>抖一抖</h2><p>合埋眼，休息吓</p><div id="restTimer">10:00</div></div>
 
-<script src="../shared/kidfun.js?v=20270101a"></script>
+<script src="../shared/kidfun.js?v=20270102a"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms)), rand=n=>Math.floor(Math.random()*n);
@@ -176,7 +176,7 @@ async function finish(r){
   hush(); KidFun.confetti(50); play("q-off"); if(!calm) $("ship").animate([{transform:"none"},{transform:"translateY(3vmin)",offset:.2},{transform:"translateY(-130vh)"}],{duration:1500,easing:"ease-in"}); puffs(); await wait(1400); if(r!==run) return;
   if(lv<LEVELS.length-1) KidFun.reach("phonics",lv+1); map.draw(); await KidFun.award("phonics",{lang:"en"}); while(resting()) await wait(400); if(r!==run) return;
   const L=LEVELS[lv]; $("learned").innerHTML=(L.find?seg(L.find).map(l=>[l,EX[l]]):(L.blend||L.spell||L.mix).map(w=>["",w])).map(([l,w])=>`<button data-l="${l}" data-w="${w}"><img src="${src(w)}" alt="">${l||w}</button>`).join("");
-  KidFun.endSkin($("winScreen"),{ img:"3d/of-space-win", title:"You did it!" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); play("q-win");
+  KidFun.endSkin($("winScreen"),{ img:"3d/n-cover-win-space", title:"You did it!" }); showScreen("winScreen"); engaged=false; KidFun.confetti(60); play("q-win");
 }
 function newGame(i){ if(resting()) return; run++; hush(); lv=i; qs=build(); qi=0; engaged=true; lastTick=Date.now(); showScreen("gameScreen"); $("ship").style.bottom="0"; qs.forEach(q=>{ new Image().src=src(q.w); load("w-"+q.w); seg(q.l||q.w).forEach(l=>load("ph-"+l)); }); show(); }
 

@@ -124,9 +124,10 @@
   .decks.one .lv { gap:16px; } .decks.one .lv .pp,.decks.one .lv .pp img { height:130px; }
 
   @media(max-width:900px){ .mission { gap:16px; padding-left:20px; } #mSay { font-size:25px; } #mGift { width:92px; height:92px; } #mGift img { width:66px; height:66px; } .hero { grid-template-columns:132px minmax(0,1fr) 210px; column-gap:12px; } #girl { height:170px; } .brandLogo .mascot { width:56px; } .brandLogo .word { font-size:44px; } .hbtns { grid-template-columns:repeat(3,92px); gap:10px; } .hbtns > * { height:98px; font-size:17px; border-radius:22px; } .hbtns img { height:52px; width:70px; }
+  @media(max-width:740px) and (orientation:landscape){ #girl { height:140px; } }
     #go .row { font-size:23px; min-height:52px; } .decks { grid-template-columns:1fr; } .info { flex-wrap:wrap; gap:7px 8px; } .meta { order:3; flex:1 0 100%; } .stk { margin-left:auto; } }
   @media(max-width:620px){ body { gap:24px; } header { padding:max(12px,env(safe-area-inset-top)) 14px 46px; }
-    .hero { grid-template-columns:104px minmax(0,1fr); grid-template-areas:"brand brand" "girl go" "dock dock"; gap:12px 8px; } #girl { height:156px; margin-bottom:0; } .brandLogo .mascot { width:48px; } .brandLogo .word { font-size:40px; }
+    .hero { grid-template-columns:104px minmax(0,1fr); grid-template-areas:"brand brand" "girl go" "dock dock"; gap:12px 8px; } #girl { height:132px; margin-bottom:0; } .brandLogo .mascot { width:48px; } .brandLogo .word { font-size:40px; }
     #go { border-radius:24px; padding:6px; box-shadow:0 6px 0 #f59a12,0 12px 18px rgba(20,60,40,.25); } #go .pic { aspect-ratio:4/2.65; border-radius:18px; } #go .row { min-height:48px; margin-top:6px; font-size:22px; border-radius:17px; }
     .hbtns { justify-self:stretch; grid-template-columns:repeat(3,1fr); gap:10px; } .hbtns > * { height:84px; } .hbtns img { height:44px; } .hbtns b { right:-3px; }
     .mission { width:calc(100% - 28px); grid-template-columns:minmax(0,1fr) auto; gap:10px 12px; padding:12px 14px 18px; border-radius:24px; } #mSay { font-size:24px; } #mSay small { font-size:17px; margin-top:4px; } #mGift { width:70px; height:70px; } #mGift img { width:50px; height:50px; } #mSlots { grid-column:1/-1; grid-row:2; gap:10px; } #mSlots a { flex:1 1 0; border-radius:16px; padding:4px; } #mSlots img { border-radius:12px; } #mSlots .tk { width:36px; height:36px; right:-5px; }
@@ -188,7 +189,7 @@
 
   <header>
     <div class="hero">
-      <img id="girl" src="assets/art/3d/hero.webp?v=1" alt="">
+      <img id="girl" src="assets/art/3d/n-main.webp?v=1" alt="">
       <h1 class="brandLogo">
         <img class="mascot" src="assets/mascot.png?v=20260921" alt="" width="150" height="136">
         <span class="word"><span class="s1">Smart</span> <span class="s2">Kids</span></span>
@@ -198,7 +199,7 @@
         <a id="roomLink" href="games/supermarket/#room"><img src="assets/art/3d/w-bear.webp?v=2" alt="">房間<b id="roomNew" hidden></b></a>
         <button id="stickerBtn" hidden><img src="assets/art/3d/star.webp?v=2" alt="">貼紙簿<b class="n" id="stkAll" hidden></b></button>
       </div>
-      <a id="go" href="games/literacy-warrior/"><img class="pic" src="assets/art/cover-literacy.webp?v=20261228b" alt=""><span class="row">開始玩</span><span class="nm">識字小戰士</span></a>
+      <a id="go" href="games/literacy-warrior/"><img class="pic" src="assets/art/cover-literacy.webp?v=20270102" alt=""><span class="row">開始玩</span><span class="nm">識字小戰士</span></a>
     </div>
   </header>
 
@@ -218,15 +219,15 @@
     <h2 class="sectitle" id="hGames"><img src="assets/art/3d/w-blocks.webp?v=2" alt="">遊戲</h2>
     <div class="games">
     <a class="card c-zh" data-s="zh" href="games/literacy-warrior/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-literacy.webp?v=20261228b" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-literacy.webp?v=20270102" alt="" loading="lazy" width="960" height="720"></span>
       <span class="info"><span class="name">識字小戰士</span><span class="badge">中文</span><span class="meta">6 個關卡</span></span>
     </a>
     <a class="card c-zh" data-s="zh" href="games/word-wizard/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-write.webp?v=1" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-write.webp?v=20270102" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
       <span class="info"><span class="name">寫字魔法師</span><span class="badge">中文</span><span class="meta">用手指寫 30 個字</span></span>
     </a>
     <a class="card c-zh" data-s="zh" href="games/word-factory/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-build.webp?v=1" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-build.webp?v=20270102" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
       <span class="info"><span class="name">拼字工場</span><span class="badge">中文</span><span class="meta">日 + 月 = 明</span></span>
     </a>
     <a class="card c-en" data-s="en" href="games/english-fighter/">
@@ -234,7 +235,7 @@
       <span class="info"><span class="name">英文大擂台</span><span class="badge">英文</span><span class="meta">4 個回合</span></span>
     </a>
     <a class="card c-en" data-s="en" href="games/phonics-rocket/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-phonics.webp?v=1" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-phonics.webp?v=20270102" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
       <span class="info"><span class="name">拼音小火箭</span><span class="badge">英文</span><span class="meta">聽聲學 phonics</span></span>
     </a>
     <a class="card c-math" data-s="math" href="games/math-adventure/">
@@ -246,11 +247,11 @@
       <span class="info"><span class="name">守城小英雄</span><span class="badge">英文</span><span class="meta">6 座城堡</span></span>
     </a>
     <a class="card c-math" data-s="math" href="games/feed-monster/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-feed.webp?v=2" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-feed.webp?v=20270102" alt="" loading="lazy" width="960" height="720"><span class="tag">新遊戲</span></span>
       <span class="info"><span class="name">餵餵小怪獸</span><span class="badge">數學</span><span class="meta">聽一聽，數一數</span></span>
     </a>
     <a class="card c-math" data-s="math" href="games/supermarket/">
-      <span class="thumb"><img class="cover" src="assets/art/cover-shop.webp?v=20261228" alt="" loading="lazy" width="960" height="720"></span>
+      <span class="thumb"><img class="cover" src="assets/art/cover-shop.webp?v=20270102" alt="" loading="lazy" width="960" height="720"></span>
       <span class="info"><span class="name">小小超市</span><span class="badge">數學</span><span class="meta">用港幣買嘢</span></span>
     </a>
     <a class="card c-math" data-s="math" href="games/train-sort/">
@@ -419,13 +420,13 @@
   </script>
 
   <!-- 貼紙簿：玩遊戲攞到嘅貼紙（只存喺呢部機）-->
-  <script src="games/shared/kidfun.js?v=20270101a"></script>
+  <script src="games/shared/kidfun.js?v=20270102a"></script>
   <script>
   (function(){
     var K=window.KidFun; if(!K) return;
     var b=document.getElementById('stickerBtn'); b.hidden=false;
     b.addEventListener('click', K.openBook);
-    var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/hero');
+    var f=document.getElementById('fitBtn'), girl=document.getElementById('girl'); f.hidden=false; f.addEventListener('click', K.openFits); girl.addEventListener('click', K.openFits); K.dress(girl,'3d/n-main');
     var link={literacy:'literacy-warrior',write:'word-wizard',build:'word-factory',math:'math-adventure',feed:'feed-monster',english:'english-fighter',phonics:'phonics-rocket',castle:'castle-defense',train:'train-sort',shop:'supermarket'};
     function paint(){
       var all=document.getElementById('stkAll'), n=K.owned().length; all.hidden=!n; all.textContent=n; b.setAttribute('aria-label','貼紙簿，有 '+n+' 張，一共 '+K.TOTAL+' 張');
