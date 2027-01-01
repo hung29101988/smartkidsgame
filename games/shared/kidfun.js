@@ -493,7 +493,7 @@ const PAGES = [
 ];
 /* 貼紙 3D 圖：emoji 仍然係 localStorage 入面嘅記號（唔好改，改咗小朋友會唔見貼紙），畫面就出圖。預設檔名 w-英文名 */
 const STK_IMG = { "🌟":"star", "🏰":"stk-castle", "🐠":"w-fish", "⛵":"w-boat" };
-const stkSrc=e=>{ const it=PAGES.flatMap(p=>p.items).find(i=>i[0]===e); return `${ART}3d/${STK_IMG[e]||"w-"+it[2].toLowerCase().replace(/ /g,"-")}.webp?v=2`; };
+const stkSrc=e=>{ const it=PAGES.flatMap(p=>p.items).find(i=>i[0]===e); return `${ART}3d/${STK_IMG[e]||"w-"+it[2].toLowerCase().replace(/ /g,"-")}.webp?v=${/monster/.test(it[2])?3:2}`; };
 const stkImg=e=>`<img src="${stkSrc(e)}" alt="" draggable="false" loading="lazy">`;
 const TOTAL = PAGES.reduce((s,p)=>s+p.items.length,0);
 function owned(){ try{ const a=JSON.parse(store.get("wg_stickers")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
