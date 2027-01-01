@@ -276,7 +276,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20270103a"></script>
+<script src="../shared/kidfun.js?v=20270103b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -317,15 +317,16 @@ const WORD_ICON = {};
 BANK.forEach(l=>l.pool.forEach(([w,ic])=>{ WORD_ICON[w]=ic; }));
 
 /* ================= 角色（3D；所有姿勢疊埋，淨係顯示一張，換姿勢唔會閃）================= */
-// 著緊衣櫃嘅衫 → k-衫-姿勢（戴住拳套打）；平時裝 → k-姿勢
-const skin=()=>{ const f=KidFun.fit(); return f==="0"?"k-":`k-${f}-`; };
+// 著緊衣櫃嘅衫 → nk-衫-姿勢（戴住拳套打）；平時裝 → nk-姿勢（原稿 girl2.py）
+const skin=()=>{ const f=KidFun.fit(); return f==="0"?"nk-":`nk-${f}-`; };
 const kung=()=>["fidle","fpunch","fkick","forb","hurt","win"].map(p=>skin()+p);
 const FOES=[{k:2,n:3},{k:3,n:4},{k:5,n:5},{k:6,n:5}];       // 四關對手：八爪魚、刺刺怪、龍牛、大王
 const foeOf=()=>FOES[state.level%4];
 const foePics=f=>{ const a=[]; for(let h=0;h<f.n;h++) a.push(`m${f.k}-idle-${h}`,`m${f.k}-attack-${h}`,`m${f.k}-hurt-${h+1}`); return a; };
 async function cast(box, names){
   const t=document.createElement("template"); t.innerHTML=names.map(n=>pic(n)).join("");
-  const im=[...t.content.children]; await Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))), wait(4000)]);
+  const im=[...document.importNode(t.content,true).children];   // template 入面嘅圖唔會自己載入
+  await Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))), wait(4000)]);
   im[0].classList.add("on"); box.replaceChildren(...im); }
 const show=(box,n)=>{ for(const i of box.children) i.classList.toggle("on",i.dataset.n===n); };
 let poseT={};
@@ -540,7 +541,7 @@ const BACKS=["dojo","bamboo","pier","city"];
 KidFun.preload(BACKS.flatMap(b=>["back-"+b,"floor-"+b]));
 setTimeout(()=>warm([...kung(), ...foePics(FOES[0])]),1000);
 function showResult(won){
-  KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:won?"3d/kung-win":"3d/kung-retry", title:won?"YOU WIN!":"TRY AGAIN!" });
+  KidFun.endSkin($(won?"winScreen":"overScreen"), { lose:!won, img:won?"3d/nk-main-win":"3d/nk-main-retry", title:won?"YOU WIN!":"TRY AGAIN!" });
   const scr = won ? "winScreen" : "overScreen";
   $(won?"winScore":"overScore").textContent = won ? "★ "+state.learned.size : "★ "+state.learned.size;
   document.querySelector("#"+scr+" .endStars").innerHTML = KidFun.stars(won ? state.levels.length : state.level);
@@ -588,7 +589,7 @@ if(inRest()) enterRest();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); newGame(); });
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); startBattle(); });   // 重打同一關
-KidFun.cover($("startScreen"), {id:"english",left:"3d/kung",right:"3d/foe-king"});
+KidFun.cover($("startScreen"), {id:"english",left:"3d/nk-main",right:"3d/foe-king"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("english",{beside:true});
 KidFun.tickle($("oppSprite"));

@@ -168,7 +168,7 @@ def dome(u,v_,ru,rv,m,s=.985,dep=.045):
     n_=H(u,v_).normalized(); M=Vector((0,-1,0)).rotation_difference(n_).to_euler(); return tohead(ball(H(u,v_,s),(ru,dep,rv),m,M,40))
 for sx in (-1,1):
     if P["eye"] in ("dot","fight"):
-        dome(sx*23,-8.5,.142,.168,EYEM,.985,.06); far=sx>0 and P['yaw']>=50; q=H(sx*23,-8.5,1.035 if far else 1.045); [tohead(ball(q+Vector(c_)+(Vector((-.075 if c_[0]>0 else .012,-.004,0)) if far else Vector()),r_,SHINE,seg=32)) for c_,r_ in (((.045,-.012,.066),(.045,.014,.050)),((-.050,-.008,-.058),(.022,.010,.022)),((.050,-.006,-.040),(.011,.008,.011)))]
+        dome(sx*23,-8.5,.142,.168,EYEM,.985,.06); far=sx>0 and P['yaw']>=40; q=H(sx*23,-8.5,1.035 if far else 1.045); [tohead(ball(q+Vector(c_)+(Vector((-.075 if c_[0]>0 else .012,-.004,0)) if far else Vector()),r_,SHINE,seg=32)) for c_,r_ in (((.045,-.012,.066),(.045,.014,.050)),((-.050,-.008,-.058),(.022,.010,.022)),((.050,-.006,-.040),(.011,.008,.011)))]
         tohead(tube([H(sx*23+x_,-8.5+y_,1.022) for x_,y_ in ((-7.2,5.2),(-4,9),(0,10.3),(4,9),(7.2,5.2))],.017,EYE,rads=[.3,.9,1.1,.9,.3]))
         [tohead(tube([H(sx*(23+x_),-8.5+y_,1.022),H(sx*(23+x_+2.2),-8.5+y_+1.9,1.030),H(sx*(23+x_+3.2),-8.5+y_+4.0,1.036)],.012,EYE,rads=[1.1,.8,.15])) for x_,y_ in ((6.0,7.2),)]
     elif P["eye"]=="shut":      # 合埋眼（瞓覺／喊）
@@ -240,10 +240,10 @@ def hand5(h,d,sx,kind):              # 手掌＋四隻手指＋拇指，溶埋�
 for k,sx in (("L",-1),("R",1)):
     h=Vector(P[k]); s0=Vector((sx*.37,.02,1.18)); mid=(s0+h)/2+Vector((sx*.12,.02,-.14)); d=(h-mid).normalized(); w=h-d*.13
     ball(s0,(.19,.19,.19),JACK); limb([s0,mid,w],.185,.165,JACK); tube([w-d*.035,w+d*.035],.168,RIB)
-    hand5(h,d,sx,"open" if (base=="hi" and k=="L") or base in("win","hurt","jump") and not (g and k=="R") and not (GEAR>1 and k=="L") else "fist" if g and k=="R" else "rest")
+    if not(KF or FI): hand5(h,d,sx,"open" if (base=="hi" and k=="L") or base in("win","hurt","jump") and not (g and k=="R") and not (GEAR>1 and k=="L") else "fist" if g and k=="R" else "rest")
     fy,fz=P["lf" if k=="L" else "rf"]; an=Vector((sx*.235,-fy,.27+fz)); hip=Vector((sx*.225,.02,.56)); kn=(hip+an)/2+Vector((sx*.02,-.07-abs(fy)*.18,.02))
     limb([hip,kn,an],.215,.19,JEAN); e=(an-kn).normalized(); tube([an-e*.05,an+e*.02],.205,CUFF)
-    pit=Matrix.Rotation(rad(62 if base=='fkick' and fy>1 else -34 if fy<-.2 else (24 if fy>.2 else 0)),3,"X"); eu=pit.to_euler()
+    pit=Matrix.Rotation(rad(-62 if base=='fkick' and fy>1 else -34 if fy<-.2 else (24 if fy>.2 else 0)),3,"X"); eu=pit.to_euler()
     ball(an+pit@Vector((0,-.10,-.115)),(.185,.285,.135),SHOE,eu); ball(an+pit@Vector((0,-.10,-.205)),(.195,.30,.062),SOLE,eu); ball(an+pit@Vector((0,-.27,-.13)),(.15,.125,.105),SOLE,eu)
     for q in (-.13,-.06): tube([an+pit@Vector((-.075,q-.02,.0+q*.25+.005)),an+pit@Vector((.075,q-.02,.0+q*.25+.005))],.018,SOLE)
 if KF or FI:   # 拳套
@@ -252,7 +252,7 @@ if KF or FI:   # 拳套
         h=Vector(P[k]); s0=Vector((sx*.37,.02,1.18)); d=(h-(s0+h)/2-Vector((sx*.12,.02,-.14))).normalized(); ball(h+d*.07,(.25,.25,.24),GL); up=Vector((-sx,-.35,.35)).normalized(); up=(up-d*up.dot(d)).normalized(); ball(h+up*.17+d*.06,(.11,.11,.12),GL,seg=32); tube([h-d*.19,h-d*.09],.185,SOLE)
 if KF:   # 頭帶、腰帶
     tube([J(math.tau*i/24,.70,.02) for i in range(24)],.05,BELT,True); ball(J(0,.70,.08),(.09,.06,.08),BELT); [tube([J(0,.70,.09),J(sx*.18,.56,.13),J(sx*.30,.40,.12)],.045,BELT) for sx in (-1,1)]
-    BR=Vector((hood.x*1.012,hood.y*1.02,hood.z*1.012)); pt=lambda i:Vector((math.sin(math.tau*i/32)*BR.x*.80,-math.cos(math.tau*i/32)*BR.y*.80+.05,BR.z*.62-math.cos(math.tau*i/32)*.02))
+    BR=Vector((hood.x*1.012,hood.y*1.02,hood.z*1.012)); fw=lambda i:1+.10*min(1,max(0,math.cos(math.tau*i/32)+.15)/.6); pt=lambda i:Vector((math.sin(math.tau*i/32)*BR.x*.80*fw(i),-math.cos(math.tau*i/32)*BR.y*.80*fw(i)+.05,BR.z*.62-math.cos(math.tau*i/32)*.02))
     v=[pt(i)*q+Vector((0,0,dz)) for q,dz in ((1.0,-.10),(1.045,-.09),(1.0,.10),(.93,.115)) for i in range(32)]; tohead(mesh("hb",v,[(j*32+i,j*32+(i+1)%32,(j+1)*32+(i+1)%32,(j+1)*32+i) for j in range(3) for i in range(32)],RED,1)); tohead(ball(pt(0)*1.04,(.10,.03,.10),SOLE)); tohead(ball(pt(0)*1.055,(.055,.03,.055),GOLD))
     [tohead(tube([pt(16)*1.03,pt(16)+Vector((a_,.25,-.12)),pt(16)+Vector((a_*2,.55,-.05+b_))],.055,RED,rads=[.8,1.1,.7])) for a_,b_ in ((-.1,-.3),(-.22,.05))]
 # 字卡道具
