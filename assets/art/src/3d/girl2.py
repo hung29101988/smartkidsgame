@@ -168,7 +168,7 @@ def dome(u,v_,ru,rv,m,s=.985,dep=.045):
     n_=H(u,v_).normalized(); M=Vector((0,-1,0)).rotation_difference(n_).to_euler(); return tohead(ball(H(u,v_,s),(ru,dep,rv),m,M,40))
 for sx in (-1,1):
     if P["eye"] in ("dot","fight"):
-        dome(sx*23,-8.5,.142,.168,EYEM,.985,.06); q=H(sx*23,-8.5,1.045); [tohead(ball(q+Vector(c_),r_,SHINE,seg=32)) for c_,r_ in (((.045,-.012,.066),(.045,.014,.050)),((-.050,-.008,-.058),(.022,.010,.022)),((.050,-.006,-.040),(.011,.008,.011)))]
+        dome(sx*23,-8.5,.142,.168,EYEM,.985,.06); far=sx>0 and P['yaw']>=50; q=H(sx*23,-8.5,1.035 if far else 1.045); [tohead(ball(q+Vector(c_)+(Vector((-.075 if c_[0]>0 else .012,-.004,0)) if far else Vector()),r_,SHINE,seg=32)) for c_,r_ in (((.045,-.012,.066),(.045,.014,.050)),((-.050,-.008,-.058),(.022,.010,.022)),((.050,-.006,-.040),(.011,.008,.011)))]
         tohead(tube([H(sx*23+x_,-8.5+y_,1.022) for x_,y_ in ((-7.2,5.2),(-4,9),(0,10.3),(4,9),(7.2,5.2))],.017,EYE,rads=[.3,.9,1.1,.9,.3]))
         [tohead(tube([H(sx*(23+x_),-8.5+y_,1.022),H(sx*(23+x_+2.2),-8.5+y_+1.9,1.030),H(sx*(23+x_+3.2),-8.5+y_+4.0,1.036)],.012,EYE,rads=[1.1,.8,.15])) for x_,y_ in ((6.0,7.2),)]
     elif P["eye"]=="shut":      # 合埋眼（瞓覺／喊）
@@ -342,7 +342,10 @@ if OF:   # 衣櫃配件
     tl=(rad(-6),0,0)
     LOW=.17 if size<=900 else 0      # 遊戲圖（560）個帽矮少少，唔會出界
     if OF=="chef":
+        B4=set(bpy.data.objects)   # 廚師帽：成頂向後側，唔好切入毛毛帽邊
         lat([(.60,.86),(.66,.90),(.66,1.30),(.60,1.34)],WHITE); [tohead(ball((math.cos(t)*.44,math.sin(t)*.44,1.55-LOW),(.37,.37,.33),WHITE)) for t in [i/7*math.tau for i in range(7)]]; tohead(ball((0,0,1.68-LOW),(.56,.56,.36),WHITE)); lat([(.672,1.0),(.69,1.04),(.69,1.12),(.672,1.16)],RED)
+        bpy.context.view_layer.update()
+        for o in set(bpy.data.objects)-B4: o.matrix_basis=Matrix.Rotation(rad(-13),4,"X")@o.matrix_basis
         tube([J(math.tau*i/24,1.36,.05) for i in range(24)],.085,RED,True); ball(J(0,1.31,.12),(.10,.08,.08),RED); [tube([J(0,1.30,.13),J(s_*.22,1.17,.12)],.06,RED,rads=[1,1.3]) for s_ in (-1,1)]
         [ball(J(s_*rad(34),z,.03),(.04,.03,.04),DARK,seg=20) for s_ in (-1,1) for z in (.72,.88,1.04)]
         ST=mat("ste","#c3cede",rough=.18,coat=.8); tube([h-d*.30,h+d*.55],.045,ST); c_=h+d*.70; lat([(0,-.20),(.15,-.15),(.22,0),(.235,.06),(.20,.06),(.13,-.08),(0,-.10)],ST,tuple(c_),on=0,rot=(rad(55),0,0))

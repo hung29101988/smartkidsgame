@@ -297,7 +297,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20270102a"></script>
+<script src="../shared/kidfun.js?v=20270103a"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -306,19 +306,19 @@ const raf = () => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame
 const rand = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 
 /* ================= 3D 角色（Blender 圖；原稿喺 assets/art/src/3d）=================
-   女仔 g{裝備0-5}-{idle|run0-7|jump|hurt|win}，g5-back0-3 = 入城堡背面；怪獸 m{1-6}-{idle-0|attack-0|hurt-1} */
+   女仔 n-g{裝備0-5}-{idle|run0-7|jump|hurt|win}，n-g5-back0-3 = 入城堡背面（原稿 girl2.py）；怪獸 m{1-6}-{idle-0|attack-0|hurt-1} */
 const pic = n => `<img src="/assets/art/3d/${n}.webp?v=1" data-n="${n}" alt="" draggable="false">`;
 const RUN = [0,1,2,3,4,5,6,7];
-// 著緊衣櫃嘅衫：成場用嗰套（f-衫-姿勢.webp），裝備改為喺上面一行細圖顯示；平時裝就照舊著裝備（g0–g5）
-const skin = g => state.fit!=="0" ? "f-"+state.fit : "g"+g;
+// 著緊衣櫃嘅衫：成場用嗰套（n-衫-姿勢.webp），裝備改為喺上面一行細圖顯示；平時裝就照舊著裝備（g0–g5）
+const skin = g => "n-"+(state.fit!=="0" ? state.fit : "g"+g);
 const tallHat = () => state.fit==="chef" || state.fit==="wizard";
 const girlPics = g => ["idle","jump","hurt","win",...RUN.map(i=>"run"+i),...(g===5||state.fit!=="0"?["back0","back1","back2","back3"]:[])].map(n=>`${skin(g)}-${n}`);
 const FOES = [1,2,3,1,4,2,3,4,5,6];                 // 十隻怪獸，最後一隻係大王
 const foePics = i => { const k=FOES[i%10]; return [`m${k}-idle-0`,`m${k}-attack-0`,`m${k}-hurt-1`]; };
-// 成套圖載好先一次過換入去，之後換姿勢只係換邊張見到 → 唔會閃
+// 成套圖載好先一次過換入去（要 importNode：template 入面嘅圖唔會自己載入），之後換姿勢只係換邊張見到 → 唔會閃
 async function cast(box, names){
   const t=document.createElement("template"); t.innerHTML=names.map(pic).join("");
-  const im=[...t.content.children], id=box._cast=(box._cast||0)+1;
+  const im=[...document.importNode(t.content,true).children], id=box._cast=(box._cast||0)+1;
   await Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))), wait(4000)]);
   if(box._cast!==id) return;
   im[0].classList.add("on"); box.replaceChildren(...im);
@@ -727,7 +727,7 @@ async function gameOver(){
   sfx.lose();
   await wait(1100);
   $("overScore").textContent = "🚩 " + state.idx + "/10";
-  KidFun.endSkin($("overScreen"), { lose:true, img:"3d/hero-retry", title:"再試一次！" });
+  KidFun.endSkin($("overScreen"), { lose:true, img:"3d/n-main-retry", title:"再試一次！" });
   showScreen("overScreen");
 }
 
@@ -735,7 +735,7 @@ function showWin(){
   $("winScore").innerHTML = `🚩 10/10 ・ <i class="coinIco"></i> ${state.coins}`;
   sfx.win(); KidFun.confetti(60);
   document.querySelector("#winScreen .endStars").innerHTML = KidFun.stars(3);
-  KidFun.endSkin($("winScreen"), { img:"3d/hero-win", title:"計數冠軍！" });
+  KidFun.endSkin($("winScreen"), { img:"3d/n-main-win", title:"計數冠軍！" });
   showScreen("winScreen");
 }
 
@@ -769,11 +769,11 @@ if(inRest()) enterRest();
 $("playBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
 $("retryBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(true); });
 $("world").addEventListener("pointerdown", hop);
-KidFun.cover($("startScreen"), {id:"math",left:"3d/runner",right:"3d/foe-green"});
+KidFun.cover($("startScreen"), {id:"math",left:"3d/n-runner",right:"3d/foe-green"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("math");
 KidFun.tickle($("monsterSprite"));
-addEventListener("load", ()=>setTimeout(()=>warm([...girlPics(0),...foePics(0),"chest0","chest1"]), 600));
+addEventListener("load", ()=>setTimeout(()=>{ state.fit=KidFun.fit(); warm([...girlPics(0),...foePics(0),"chest0","chest1"]); }, 600));
 $("againBtn").addEventListener("click", ()=>{ if(inRest()) return; audioInit(); engaged=true; lastTick=Date.now(); runGame(); });
 document.addEventListener("gesturestart", e=>e.preventDefault());
 document.addEventListener("contextmenu", e=>e.preventDefault());
