@@ -93,6 +93,7 @@
   #route i.gift { width:auto; height:auto; background:none; font-style:normal; font-size:3vmin; line-height:1; }
   @media (max-aspect-ratio:1/1){ #route { display:none; } }
   .loco { cursor:pointer; }
+  @media (max-aspect-ratio:1/1){ body .kfHero img[src*="/n-train"] { width:72vmin; height:auto; } }   /* 直度：成架火車 + 獎盃都要見晒 */
   .carriage.good .cbody { box-shadow:inset 0 0 0 .9vmin #43c25a; } .carriage.good .scene { padding:.9vmin; border-radius:2vmin; }
   .carriage.good .cbody::after { content:"✓"; position:absolute; right:.6vmin; bottom:.6vmin; width:5.4vmin; height:5.4vmin; border-radius:50%;
     background:#43c25a; color:#fff; font:900 4vmin/5.4vmin sans-serif; text-align:center; }
@@ -194,7 +195,7 @@
   <div id="restTimer">10:00</div>
 </div>
 
-<script src="../shared/kidfun.js?v=20270104a"></script>
+<script src="../shared/kidfun.js?v=20270104b"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -267,8 +268,8 @@ function preloadImgs(cb){
 }
 
 /* 火車頭：女仔坐喺車廂（平時／開車歡呼兩張疊埋） */
-// 著緊衣櫃嘅衫 → loco-衫-idle/win（上面留多 6.85% 闊度畀高帽，用負 margin 收返，火車位置不變）
-const locoOf=()=>{ const f=KidFun.fit(); return f==="0"?"loco-":`loco-${f}-`; };
+// 著緊衣櫃嘅衫 → n-loco-衫-idle/win（上面留多 6.85% 闊度畀高帽，用負 margin 收返，火車位置不變）
+const locoOf=()=>{ const f=KidFun.fit(); return f==="0"?"n-loco-":`n-loco-${f}-`; };
 const locoHTML=()=>`<img src="${D3}${locoOf()}idle${V3}" alt=""><img class="yeah" src="${D3}${locoOf()}win${V3}" alt="">`;
 [locoOf()+"idle",locoOf()+"win"].forEach(n=>{ new Image().src=D3+n+V3; }); [1,2,3,4,5].forEach(k=>{ new Image().src=D3+"wagon"+k+V3; });
 
@@ -364,7 +365,7 @@ function computeCW(n){
   // 車卡高度唔好頂到上面條 bar：用返實際剩低嘅高度計
   const free = vh - $("topbar").getBoundingClientRect().bottom - Math.max(yardH, vmin*.26) - $("bridge").offsetHeight - vmin*0.05;
   if($("bridge").offsetHeight) cw = Math.min(cw, free/1.1);
-  cw = Math.max(cw, 56);
+  cw = Math.max(cw, Math.min(56, avail/n));          // 細電話：五卡都要成條火車見晒
   document.documentElement.style.setProperty('--cw', cw+'px');
 }
 
@@ -527,7 +528,7 @@ async function check(){
 /* 新火車由右邊入 */
 function enterTrain(){
   const tr=$("train");
-  tr.style.transition="none"; tr.style.transform="translateX(120vw)";
+  tr.style.transition="none"; tr.style.transform="translateX(120vw)"; void tr.offsetWidth;   // 先定好右邊起點，唔係會由左邊彈入
   requestAnimationFrame(()=>{ tr.style.transition="transform .7s ease-out"; tr.style.transform="translateX(0)"; });
   setTimeout(()=>{ tr.style.transition=""; }, 720);
 }
@@ -569,7 +570,7 @@ function startLevel(){
   items = buildItems(LEVELS[0]);
   showScreen("gameScreen"); render(); enterTrain(); speak(LEVELS[0].prompt);
 }
-function win(){ KidFun.endSkin($("winScreen"), { img:"3d/train", title:"到達終點站！" }); showScreen("winScreen"); sfx.win(); KidFun.confetti(60); speak("嘩！你排好晒所有火車，好叻呀！"); }
+function win(){ KidFun.endSkin($("winScreen"), { img:"3d/n-train", title:"到達終點站！" }); showScreen("winScreen"); sfx.win(); KidFun.confetti(60); speak("嘩！你排好晒所有火車，好叻呀！"); }
 
 function showScreen(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show")); $(id).classList.add("show"); }
 
@@ -602,7 +603,7 @@ const sfx = {
 /* ===== 事件 ===== */
 $("playBtn").addEventListener("click", ()=>{ if(inRest())return; ac(); engaged=true; lastTick=Date.now(); startLevel(); });
 $("replayBtn").addEventListener("click", ()=>{ if(inRest())return; startLevel(); });
-KidFun.cover($("startScreen"), {id:"train",wide:"3d/train"});
+KidFun.cover($("startScreen"), {id:"train",wide:"3d/n-train"});
 KidFun.bookButton($("startScreen"));
 KidFun.music("train");
 $("sayBtn").addEventListener("click", (e)=>{ e.stopPropagation(); speak(LEVELS[lvl]?LEVELS[lvl].prompt:""); });
